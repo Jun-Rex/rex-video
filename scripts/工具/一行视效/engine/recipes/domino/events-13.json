@@ -1,0 +1,231 @@
+{
+  "fps": 30,
+  "duration": 9,
+  "engineHz": 4800,
+  "simulatedStepsPerFrame": 21,
+  "slowMotionFactor": 7.619047619047619,
+  "cues": [
+    {
+      "event": "tile",
+      "sourceSeconds": 0.333125,
+      "videoSeconds": 2.538095,
+      "frameNearest": 76,
+      "name": "玻璃珠 → 骨牌1",
+      "a": 0,
+      "b": 1,
+      "firstStepNormalNs": 0.007618254125118256
+    },
+    {
+      "event": "tile",
+      "sourceSeconds": 0.3658333,
+      "videoSeconds": 2.787302,
+      "frameNearest": 84,
+      "name": "骨牌1 → 骨牌2",
+      "a": 1,
+      "b": 2,
+      "firstStepNormalNs": 0.0001606579916551709
+    },
+    {
+      "event": "tile",
+      "sourceSeconds": 0.4020833,
+      "videoSeconds": 3.063492,
+      "frameNearest": 92,
+      "name": "骨牌2 → 骨牌3",
+      "a": 2,
+      "b": 3,
+      "firstStepNormalNs": 0.0027534175291657444
+    },
+    {
+      "event": "tile",
+      "sourceSeconds": 0.4379167,
+      "videoSeconds": 3.336508,
+      "frameNearest": 100,
+      "name": "骨牌3 → 骨牌4",
+      "a": 3,
+      "b": 4,
+      "firstStepNormalNs": 0.00405568890273571
+    },
+    {
+      "event": "tile",
+      "sourceSeconds": 0.47375,
+      "videoSeconds": 3.609524,
+      "frameNearest": 108,
+      "name": "骨牌4 → 骨牌5",
+      "a": 4,
+      "b": 5,
+      "firstStepNormalNs": 0.0024152506515383717
+    },
+    {
+      "event": "tile",
+      "sourceSeconds": 0.51,
+      "videoSeconds": 3.885714,
+      "frameNearest": 117,
+      "name": "骨牌5 → 骨牌6",
+      "a": 5,
+      "b": 6,
+      "firstStepNormalNs": 0.002842730060219765
+    },
+    {
+      "event": "tile",
+      "sourceSeconds": 0.5460417,
+      "videoSeconds": 4.160317,
+      "frameNearest": 125,
+      "name": "骨牌6 → 骨牌7",
+      "a": 6,
+      "b": 7,
+      "firstStepNormalNs": 0.0006630268692970275
+    },
+    {
+      "event": "tile",
+      "sourceSeconds": 0.581875,
+      "videoSeconds": 4.433333,
+      "frameNearest": 133,
+      "name": "骨牌7 → 骨牌8",
+      "a": 7,
+      "b": 8,
+      "firstStepNormalNs": 0.0021799206733703613
+    },
+    {
+      "event": "tile",
+      "sourceSeconds": 0.6172917,
+      "videoSeconds": 4.703175,
+      "frameNearest": 141,
+      "name": "骨牌8 → 骨牌9",
+      "a": 8,
+      "b": 9,
+      "firstStepNormalNs": 0.0008621906116604804
+    },
+    {
+      "event": "tile",
+      "sourceSeconds": 0.6527083,
+      "videoSeconds": 4.973016,
+      "frameNearest": 149,
+      "name": "骨牌9 → 骨牌10",
+      "a": 9,
+      "b": 10,
+      "firstStepNormalNs": 0.00426782414317131
+    },
+    {
+      "event": "tile",
+      "sourceSeconds": 0.6877083,
+      "videoSeconds": 5.239683,
+      "frameNearest": 157,
+      "name": "骨牌10 → 骨牌11",
+      "a": 10,
+      "b": 11,
+      "firstStepNormalNs": 0.0012760484218597413
+    },
+    {
+      "event": "tile",
+      "sourceSeconds": 0.7229167,
+      "videoSeconds": 5.507937,
+      "frameNearest": 165,
+      "name": "骨牌11 → 骨牌12",
+      "a": 11,
+      "b": 12,
+      "firstStepNormalNs": 0.004148228019475937
+    },
+    {
+      "event": "tile",
+      "sourceSeconds": 0.7579167,
+      "videoSeconds": 5.774603,
+      "frameNearest": 173,
+      "name": "骨牌12 → 骨牌13",
+      "a": 12,
+      "b": 13,
+      "firstStepNormalNs": 0.0028258075565099714
+    },
+    {
+      "event": "water",
+      "sourceSeconds": 0.8616121,
+      "videoSeconds": 6.564664,
+      "frameNearest": 197,
+      "name": "骨牌13 → 浅水",
+      "centerVelocityMps": [
+        0.4747995185852051,
+        -1.0354990768432617,
+        0.0021433331072330474
+      ]
+    },
+    {
+      "event": "basin",
+      "sourceSeconds": 0.8764583,
+      "videoSeconds": 6.677778,
+      "frameNearest": 200,
+      "name": "池底接触",
+      "a": 13,
+      "b": -2,
+      "firstStepNormalNs": 0.0009875339269638061
+    },
+    {
+      "event": "lens",
+      "sourceSeconds": 0.9351122,
+      "videoSeconds": 7.124664,
+      "frameNearest": 214,
+      "name": "镜头水滴 · 特效"
+    },
+    {
+      "event": "lens",
+      "sourceSeconds": 0.9429872,
+      "videoSeconds": 7.184664,
+      "frameNearest": 216,
+      "name": "镜头水滴 · 特效"
+    },
+    {
+      "event": "lens",
+      "sourceSeconds": 0.9469247,
+      "videoSeconds": 7.214664,
+      "frameNearest": 216,
+      "name": "镜头水滴 · 特效"
+    },
+    {
+      "event": "lens",
+      "sourceSeconds": 0.9534871,
+      "videoSeconds": 7.264664,
+      "frameNearest": 218,
+      "name": "镜头水滴 · 特效"
+    },
+    {
+      "event": "lens",
+      "sourceSeconds": 0.9705497,
+      "videoSeconds": 7.394664,
+      "frameNearest": 222,
+      "name": "镜头水滴 · 特效"
+    },
+    {
+      "event": "lens",
+      "sourceSeconds": 0.9784247,
+      "videoSeconds": 7.454664,
+      "frameNearest": 224,
+      "name": "镜头水滴 · 特效"
+    },
+    {
+      "event": "lens",
+      "sourceSeconds": 0.9902372,
+      "videoSeconds": 7.544664,
+      "frameNearest": 226,
+      "name": "镜头水滴 · 特效"
+    },
+    {
+      "event": "lens",
+      "sourceSeconds": 0.9981121,
+      "videoSeconds": 7.604664,
+      "frameNearest": 228,
+      "name": "镜头水滴 · 特效"
+    },
+    {
+      "event": "lens",
+      "sourceSeconds": 0.9994247,
+      "videoSeconds": 7.614664,
+      "frameNearest": 228,
+      "name": "镜头水滴 · 特效"
+    },
+    {
+      "event": "lens",
+      "sourceSeconds": 1.0046746,
+      "videoSeconds": 7.654664,
+      "frameNearest": 230,
+      "name": "镜头水滴 · 特效"
+    }
+  ]
+}

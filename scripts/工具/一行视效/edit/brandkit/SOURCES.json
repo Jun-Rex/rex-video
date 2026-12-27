@@ -1,0 +1,20 @@
+{
+  "sources": [
+    {
+      "name": "webgl-noise",
+      "repository": "https://github.com/stegu/webgl-noise",
+      "revision": "22434e04d7753f7e949e8d724ab3da2864c17a0f",
+      "revision_date_utc": "2025-04-27T07:51:16Z",
+      "file": "src/noise2D.glsl",
+      "url": "https://github.com/stegu/webgl-noise/blob/22434e04d7753f7e949e8d724ab3da2864c17a0f/src/noise2D.glsl",
+      "sha256": "b0f27c923227e8b2d7618f09dc666e2397f608ca7929f798da632647c3f41884",
+      "license": "MIT",
+      "license_file": "LICENSE.webgl-noise",
+      "license_url": "https://github.com/stegu/webgl-noise/blob/22434e04d7753f7e949e8d724ab3da2864c17a0f/LICENSE",
+      "license_sha256": "bdafce1bb01517c9ae6c4f3620c01340790b5e9d039ae9e356347d1174250916",
+      "copyright": "Copyright (C) 2011 by Ashima Arts (Simplex noise)",
+      "adaptation": "逐点转写二维单纯形噪声，Python math，无着色器；组合多频纸纤维撕边、胶片边缘透光与颗粒。"
+    }
+  ],
+  "assets": "所有几何、版式、纸张和光晕在本地绘制，未附带图片、字体、音视频。字体取自本地，字体文件不随包分发。"
+}

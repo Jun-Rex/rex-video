@@ -1,0 +1,41 @@
+[
+  {
+    "project": "heygen-com/hyperframes",
+    "commit": "8e8987097b96183d5635bb5c200e2ed1b0e70a0f",
+    "commit_date": "2026-12-27",
+    "file": "registry/components/slot-machine-roll/slot-machine-roll.html",
+    "url": "https://raw.githubusercontent.com/heygen-com/hyperframes/8e8987097b96183d5635bb5c200e2ed1b0e70a0f/registry/components/slot-machine-roll/slot-machine-roll.html",
+    "sha256": "09cea60604866f23c303bc35f2b5e13620a44689122fd52e30f3aaaf72b0fab6",
+    "license": "Apache-2.0",
+    "license_file": "LICENSE.hyperframes.txt",
+    "license_url": "https://raw.githubusercontent.com/heygen-com/hyperframes/8e8987097b96183d5635bb5c200e2ed1b0e70a0f/LICENSE",
+    "license_file_sha256": "4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8",
+    "used": "移植按方向决定的双行滚轴、蒙版、基线与行高联动，改用实际文案字素，去掉补零和 GSAP，逐格按绝对时间求值。"
+  },
+  {
+    "project": "heygen-com/hyperframes",
+    "commit": "8e8987097b96183d5635bb5c200e2ed1b0e70a0f",
+    "commit_date": "2026-12-27",
+    "file": "packages/parsers/src/springEase.ts",
+    "url": "https://raw.githubusercontent.com/heygen-com/hyperframes/8e8987097b96183d5635bb5c200e2ed1b0e70a0f/packages/parsers/src/springEase.ts",
+    "sha256": "31dd54f79411cea65dc477ba8596c7781c71c98a4c153dd721a7b207223cd5a8",
+    "license": "Apache-2.0",
+    "license_file": "LICENSE.hyperframes.txt",
+    "license_url": "https://raw.githubusercontent.com/heygen-com/hyperframes/8e8987097b96183d5635bb5c200e2ed1b0e70a0f/LICENSE",
+    "license_file_sha256": "4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8",
+    "used": "取 Wobbly 欠阻尼分支，改为逐帧求位移，用于弹性字排的联动挤压。"
+  },
+  {
+    "project": "jauderho/sloteffect",
+    "commit": "0251f644ee77c71cd5c565595ee2bda80050a581",
+    "commit_date": "2026-12-23",
+    "file": "src/reel.ts",
+    "url": "https://raw.githubusercontent.com/jauderho/sloteffect/0251f644ee77c71cd5c565595ee2bda80050a581/src/reel.ts",
+    "sha256": "4a9332e1f3b356faa935dc97b93350d758b617831ede7644795da164205b52c3",
+    "license": "MIT",
+    "license_file": "LICENSE.sloteffect.txt",
+    "license_url": "https://raw.githubusercontent.com/jauderho/sloteffect/0251f644ee77c71cd5c565595ee2bda80050a581/LICENSE",
+    "license_file_sha256": "2725fbf04574fe0debbd9791cc36593fbd8b57e0025f9cd5427ee449a2d9c6ae",
+    "used": "移植 SLOT_EASING 61 点采样表，替代 Web Animations 计时，按当前帧线性插值。"
+  }
+]

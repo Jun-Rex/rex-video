@@ -1,0 +1,56 @@
+{
+  "scene": "liquid",
+  "checked": "2026-12-27",
+  "code": [
+    {
+      "name": "rex-vfx / dive-into-a-word",
+      "url": "https://github.com/Jun-Rex/rex-vfx/blob/b9b2e0f05d70f09ea5d96dd3d7f95eeffc41d115/skills/dive-into-a-word/source/src/mkui.py",
+      "commit": "b9b2e0f05d70f09ea5d96dd3d7f95eeffc41d115",
+      "file": "skills/dive-into-a-word/source/src/mkui.py",
+      "sha256": "4a3f51110643409de2d198a0bad1db7d8524c241fab7c063d9b7f8d437c56764",
+      "via": {
+        "file": "../../engine/recipes/word/scene.mjs",
+        "function": "raster",
+        "commit": "49a340044dfe56fddecdb5dfa6e6490b6c9efc15",
+        "sha256": "ece020535c46d4e679bb87ad83fa99c23998fa46c6bf3ea36b26ba3e75c11faa"
+      },
+      "credit": "Copyright (c) 2026 Rex",
+      "license": "MIT",
+      "licenseFile": "LICENSE-rex-vfx.txt",
+      "licenseSource": "LICENSE",
+      "licenseSha256": "22d185be9581ebc322761b5a176f5f032fc1abbb3710c5562a660c8ce264fdb0",
+      "changes": "以自有 word 镜头的 raster 为基础，复用按字面边界居中和读取字模 Alpha 的步骤。改为按整段短名和画幅生成字模，驱动水滴落点、成字表面和掠光。"
+    },
+    {
+      "name": "@mapbox/tiny-sdf",
+      "packageVersionAtCommit": "2.3.0",
+      "url": "https://github.com/mapbox/tiny-sdf/blob/81da9d8c66bbaa55018296d00cc1f11755a0e004/index.js",
+      "commit": "81da9d8c66bbaa55018296d00cc1f11755a0e004",
+      "file": "index.js",
+      "sha256": "3f76162ff40f5813e4cbc89823939a5f8f06f7be2483625b27b61908581175bd",
+      "credit": "Copyright (c) 2016-2024 Mapbox, Inc.",
+      "license": "BSD-2-Clause",
+      "licenseFile": "LICENSE-tiny-sdf.txt",
+      "licenseSource": "LICENSE.txt",
+      "licenseSha256": "4f78063c6c0757df950aa3440cef9a2a6bd1c552c994c32237c3acc283e72ee6",
+      "changes": "保留 alphaTable、edt 和 edt1d。重写内外距离初始化、整行栅格读取、圆角平滑与半浮点纹理输出。"
+    },
+    {
+      "name": "@daniluk/liquid-glass",
+      "packageVersionAtCommit": "0.0.1",
+      "url": "https://github.com/ptu14/liquid-glass/blob/c90ff9f098aea4b9705edf3ac83dabf3d98704d7/packages/core/src/shaders.ts",
+      "commit": "c90ff9f098aea4b9705edf3ac83dabf3d98704d7",
+      "file": "packages/core/src/shaders.ts",
+      "sha256": "d09cbb79c88ebf8cf9f25e63fa4fc3ec5364dcfdbb195ecbc0d4459695099ab5",
+      "credit": "Copyright (c) 2026 Mateusz Daniluk",
+      "license": "MIT",
+      "licenseFile": "LICENSE-liquid-glass.txt",
+      "licenseSource": "packages/core/LICENSE",
+      "licenseSha256": "5d6f5c5250fdd295976b7ec19ba822fa4b7c18f8aaa1fcd7456f5d0b6878d88a",
+      "changes": "移植 smin 以及片元着色器第 3 段的四次曲线、坡度和折射位移。加入梯度及厚度混合、球面轮廓和色散。未引入 DOM、组件、蒙层或上游高光段。"
+    }
+  ],
+  "runtime": "Rex Video engine/studio 内置 Three.js，见 ../../engine/vendor/three/LICENSE",
+  "assets": [],
+  "assetNotes": "笔画取自用户输入，经运行机器本地字体光栅化。无随包字体、外部模型、贴图、商标图、音视频或音乐。水面、反射、灯带、微粒均由程序生成。"
+}

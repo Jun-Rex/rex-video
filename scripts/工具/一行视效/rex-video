@@ -1,0 +1,11 @@
+#!/bin/bash
+set -eu
+base="$(dirname "$0")"
+case "${1:-}" in
+  mcp) shift; exec "${MCP_PY:-python3}" -IB "$base/mcp_stdio.py" "$@" ;;
+  run|schema|catalog|doctor|result) exec python3 -IB "$base/agent_cli.py" "$@" ;;
+  auto) shift; exec python3 -IB "$base/creative/auto.py" "$@" ;;
+  forge) shift; exec python3 -EBP "$base/creative/forge_run.py" "$@" ;;
+  inspect) shift; exec python3 -IB "$base/creative/review/revise.py" "$@" ;;
+esac
+exec python3 -IB "$(dirname "$0")/director_main.py" "$@"

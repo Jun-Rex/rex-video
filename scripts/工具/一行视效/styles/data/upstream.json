@@ -1,0 +1,37 @@
+[
+  {
+    "origin": "https://github.com/d3/d3-array/blob/24c015e4d894ee44af6cf6a2cc9e300b1885b0d9/LICENSE",
+    "sha256": "2a6d2d5f32ba0b755ddbc1c833f766e30cdbe6ebe9a6d4e3e24427721f0b63d3",
+    "git_blob": "a8918c41d974616d6c8d3e31d76af1923028083a"
+  },
+  {
+    "origin": "https://github.com/d3/d3-array/blob/24c015e4d894ee44af6cf6a2cc9e300b1885b0d9/src/ticks.js",
+    "sha256": "79eac11e378fd34364801fd59534cfb3b34f46e54693537ad65c06c93bcb9a0f",
+    "git_blob": "5868d8d20b312bd901fd3bc595d2ea9afdae2a37"
+  },
+  {
+    "origin": "https://github.com/d3/d3-ease/blob/4a37057588130cd791ebaaaf079f1a8f9be2b88e/LICENSE",
+    "sha256": "82f2a38e51f9013690c0cea086e901b33e51b5f0c3ba837941d7a58073c72917",
+    "git_blob": "ef7db9daa24e81aca5d844e1ffa1ae8e5ecd924a"
+  },
+  {
+    "origin": "https://github.com/d3/d3-ease/blob/4a37057588130cd791ebaaaf079f1a8f9be2b88e/src/cubic.js",
+    "sha256": "c1262a47a090970879a63c9827076ab3a3a384c0c448b42383542be27c7bd837",
+    "git_blob": "bad3a7caad3720303622ffb800f303545ecf710b"
+  },
+  {
+    "origin": "https://github.com/hatemhosny/racing-bars/blob/6cdb043b6a179c9ef6955be33596d39c5b42e5bc/LICENSE",
+    "sha256": "f9c46e600fe21f326d881bf8226a4652ca52b8c4ba8b4a9707f339dba606b132",
+    "git_blob": "2fb98c6c42910f662deb3a714c4f8dc9c18a35de"
+  },
+  {
+    "origin": "https://github.com/hatemhosny/racing-bars/blob/6cdb043b6a179c9ef6955be33596d39c5b42e5bc/src/lib/utils/data.ts",
+    "sha256": "bfa4afb0d30ef814c81ae4eceb174c789e19ca0dd5c6aba6575f36961f874943",
+    "git_blob": "6637d75cf5f10956ac09e3cb6ac6ba9658dd1ff7"
+  },
+  {
+    "origin": "https://github.com/hatemhosny/racing-bars/blob/6cdb043b6a179c9ef6955be33596d39c5b42e5bc/src/lib/renderer/calculate-dimensions.ts",
+    "sha256": "759045dbaf4715040dc624d51ed2c12f90389a6355fe57e621d2f083bb1d1756",
+    "git_blob": "2983c9aa64bb91bba7a49e9c3704d0c7b5f66c8c"
+  }
+]

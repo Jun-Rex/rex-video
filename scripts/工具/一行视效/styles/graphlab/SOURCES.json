@@ -1,0 +1,62 @@
+[
+  {
+    "project": "d3/d3-array",
+    "tag": "v3.2.5",
+    "commit": "24c015e4d894ee44af6cf6a2cc9e300b1885b0d9",
+    "release_date": "2026-11-03",
+    "file": "src/ticks.js",
+    "url": "https://raw.githubusercontent.com/d3/d3-array/24c015e4d894ee44af6cf6a2cc9e300b1885b0d9/src/ticks.js",
+    "sha256": "79eac11e378fd34364801fd59534cfb3b34f46e54693537ad65c06c93bcb9a0f",
+    "license": "ISC",
+    "license_url": "https://raw.githubusercontent.com/d3/d3-array/24c015e4d894ee44af6cf6a2cc9e300b1885b0d9/LICENSE",
+    "license_file": "LICENSE.d3-array",
+    "license_file_sha256": "2a6d2d5f32ba0b755ddbc1c833f766e30cdbe6ebe9a6d4e3e24427721f0b63d3",
+    "used": "内嵌 D3 tickSpec、ticks。移除导出和未用接口，用于横纵轴主刻度。",
+    "assets": "无外部素材"
+  },
+  {
+    "project": "ManimCommunity/manim",
+    "tag": "v0.22.1",
+    "commit": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+    "release_date": "2026-10-27",
+    "file": "manim/utils/rate_functions.py",
+    "url": "https://raw.githubusercontent.com/ManimCommunity/manim/16ea443e2a5f1d79db0a721161411ce916d6e733/manim/utils/rate_functions.py",
+    "sha256": "3e0ca0021e72685e0c9d276b59ddc614c974b398ced0b79adb74905575d46c93",
+    "license": "MIT",
+    "license_url": "https://raw.githubusercontent.com/ManimCommunity/manim/16ea443e2a5f1d79db0a721161411ce916d6e733/LICENSE",
+    "license_file": "LICENSE.manim",
+    "license_file_sha256": "c6a922fc1cfaed7ac0f87aa1dc77ebf5a3c8d1ccc5ab01da33153f0d013bf019",
+    "used": "将 smooth、there_and_back_with_pause 移植至 JS，供镜头推进与跟随回落。",
+    "assets": "无外部素材"
+  },
+  {
+    "project": "ManimCommunity/manim",
+    "tag": "v0.22.1",
+    "commit": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+    "release_date": "2026-10-27",
+    "file": "manim/mobject/graphing/coordinate_systems.py",
+    "url": "https://raw.githubusercontent.com/ManimCommunity/manim/16ea443e2a5f1d79db0a721161411ce916d6e733/manim/mobject/graphing/coordinate_systems.py",
+    "sha256": "92297e7b9897c55c151a1d6128eb859449ef4afa7fc60a0e78297c5e76e412a6",
+    "license": "MIT",
+    "license_url": "https://raw.githubusercontent.com/ManimCommunity/manim/16ea443e2a5f1d79db0a721161411ce916d6e733/LICENSE",
+    "license_file": "LICENSE.manim",
+    "license_file_sha256": "c6a922fc1cfaed7ac0f87aa1dc77ebf5a3c8d1ccc5ab01da33153f0d013bf019",
+    "used": "移植 get_area 的区间闭合及 get_secant_slope_group 的直角折线构造。增补正负分色和端点插值，改以一阶导数定位切线。",
+    "assets": "无外部素材"
+  },
+  {
+    "project": "motion-canvas/motion-canvas",
+    "tag": "v3.17.2",
+    "commit": "e735a995aa738ca682feb4204a39ee7db7b5d279",
+    "release_date": "2024-12-14",
+    "file": "packages/core/src/tweening/timingFunctions.ts",
+    "url": "https://raw.githubusercontent.com/motion-canvas/motion-canvas/e735a995aa738ca682feb4204a39ee7db7b5d279/packages/core/src/tweening/timingFunctions.ts",
+    "sha256": "375e30d2bbac8c989938a5f969f3695b629572c337009c4b4783be099b692bf7",
+    "license": "MIT",
+    "license_url": "https://raw.githubusercontent.com/motion-canvas/motion-canvas/e735a995aa738ca682feb4204a39ee7db7b5d279/LICENSE",
+    "license_file": "LICENSE.motion-canvas",
+    "license_file_sha256": "b3f12201916c5d478263cd210cf17f3d0c007d03bd574e0b77cac6307953068e",
+    "used": "把 easeInOutSine 和 easeOutCubic 转为 0–1 JavaScript 函数，控制扫描及发光脉冲。",
+    "assets": "无外部素材"
+  }
+]

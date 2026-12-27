@@ -1,0 +1,73 @@
+{
+  "module": "toon",
+  "checked": "2026-12-27",
+  "code": [
+    {
+      "name": "Three.js",
+      "version": "r186",
+      "project": "https://github.com/mrdoob/three.js/tree/r186",
+      "raw": "https://raw.githubusercontent.com/mrdoob/three.js/r186/",
+      "credit": "three.js authors",
+      "license": "MIT",
+      "notice": "LICENSE-three.txt",
+      "sha256": {
+        "examples/jsm/effects/OutlineEffect.js": "de63c6fb974db81c9e919f8fba8005158ab4b0d17ef18e15a7c0544bb81ccb98",
+        "src/materials/MeshToonMaterial.js": "9073be856c2c0355b3b2e5f56f39f57ccf1f91d311a19a1d756484bde10f95a0",
+        "examples/jsm/geometries/RoundedBoxGeometry.js": "c5feab96123858ed8823c889b238dc8734adab7e760e3cfd21e7f3f2f3e348e3",
+        "build/three.module.js": "9052042d676cb0fdc1ddfefe193053f34b7ac0513a616fdac4535d49987812ea",
+        "build/three.core.js": "9edde002b066a9a05676a6127f67735b62baf399bdea529f2f7e31657da769e6",
+        "LICENSE": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+      },
+      "use": "scene.mjs adapts the OutlineEffect projected backface expansion to per-mesh pixel widths. The existing Rex Video runtime supplies WebGLRenderer, MeshToonMaterial, and RoundedBoxGeometry. No additional runtime import."
+    },
+    {
+      "name": "motion-pack",
+      "commit": "33f36b3f1a3c69a12352cf2a55e29b446cfeb991",
+      "project": "https://github.com/ANVEAI/motion-pack/tree/33f36b3f1a3c69a12352cf2a55e29b446cfeb991/camera",
+      "credit": "Anveshana Futurecorp Pvt Ltd (ANVE)",
+      "license": "MIT",
+      "notice": "LICENSE-motion-pack.txt",
+      "local_sha256": {
+        "cam3d.js": "5ee471e812a783d76a1b7ad4740543ca62da7c31bb3fa1aa658819ca72b01bff",
+        "ease.js": "3e3443e37376e4f0b313bf675ce8f98a7ff3dec2819a2a75a8737aede601fad8",
+        "LICENSE": "7080ba63a1a2efb210a00aa00b9ec6c1026f5bffe5c71db7f48622674b52e96d"
+      },
+      "use": "Calls the existing Rex Video kit view, smooth, clamp, lerp, TAU and deterministic random helpers. No changes to the shared engine."
+    }
+  ],
+  "assets": [
+    {
+      "name": "KayKit Medieval Hexagon Pack 1.0",
+      "credit": "Kay Lousberg",
+      "project": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0/tree/84fa4e91af6a88989be7c99e0891cede11f2ca38",
+      "commit": "84fa4e91af6a88989be7c99e0891cede11f2ca38",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "notices": [
+        "LICENSE-KayKit.txt",
+        "LICENSE-CC0.txt"
+      ],
+      "sha256": {
+        "LICENSE.txt": "881e50d3629fba90629bedc65e9e6f47cfab3609598c296dcb7f70ea83174360",
+        "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/nature/tree_single_A.gltf": "ac913af6eaed6f15d26a2b75a877aa8dd10de90f26298f3f953abad86a4b4606",
+        "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/nature/tree_single_A.bin": "437deac68f35338bb309b01e4d346dd4be37557d7a2f033d04765f63e1b88825",
+        "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/nature/tree_single_B.gltf": "1c038591301947c485937e9fdbab182c813ef32df48c02fad3daeb2f1f0421e0",
+        "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/nature/tree_single_B.bin": "c6a7423ce62f61216f7d8c77e1bd1d8665cbbee59718e59e0e42485f9acfca36",
+        "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/nature/cloud_small.gltf": "581f5a9227488ef1b377c527764bd8f009d670bf229def04460e569ad8c46684",
+        "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/nature/cloud_small.bin": "5d3bb56004b2a5535e2f9594b33df95cb9509bef2cf6da39fd9042a2336939b6",
+        "addons/kaykit_medieval_hexagon_pack/Assets/gltf/decoration/nature/hexagons_medieval.png": "5301a06866ba3be68dcc14cc429bd6d0f69004b72884283715d7e233f2e9782e"
+      },
+      "intermediate": "styles/diorama/scene.mjs from Rex Video, fixed point data for tree_single_A, tree_single_B, cloud_small",
+      "intermediate_sha256": "e80288608d6efa9e4c38802a07c552d4fcca2d4abe58eb488333b8fb6642cd38",
+      "packed_json_sha256": "f31187248b7afbe806a17f81cb0da5f7ca0b2e42414f9955a6fabafa76efdb7a",
+      "use": "scene.mjs embeds only the three already packed meshes. Recolored vertices, custom sizes, rotations, moving four-part cloud clusters. LICENSE-KayKit.txt is the local whitespace-normalized notice."
+    }
+  ],
+  "local_notices_sha256": {
+    "LICENSE-CC0.txt": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "LICENSE-KayKit.txt": "893a2b22391f4589070ba416f2cdb11bc5f54ad9a543d4f59f6d22b19072f39c",
+    "LICENSE-motion-pack.txt": "7080ba63a1a2efb210a00aa00b9ec6c1026f5bffe5c71db7f48622674b52e96d",
+    "LICENSE-three.txt": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+  },
+  "original": "The robot, star, gestures, analytic joint solver, flower instancing, trajectory, expressions, effects and shot design were authored for this scene."
+}

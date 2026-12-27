@@ -1,0 +1,86 @@
+{
+  "adaptations": [
+    {
+      "repository": "https://github.com/pixijs/filters",
+      "revision": "bbad64db7384b166315612aa7babdf27afc891b0",
+      "commitDate": "2026-12-07T01:56:18Z",
+      "sourcePackageVersion": "6.1.5",
+      "checkedRelease": "https://github.com/pixijs/filters/releases/tag/v6.1.5",
+      "releasePublished": "2025-11-29T01:55:34Z",
+      "destination": "__init__.py",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2013-2025 Mathew Groves, Chad Engler",
+      "licenseFile": "LICENSE-PixiFilters",
+      "licenseUrl": "https://github.com/pixijs/filters/blob/bbad64db7384b166315612aa7babdf27afc891b0/LICENSE",
+      "licenseSha256": "d554721b2cd409d9bc075d743bb34f960e05ba55de1818a62fa60caf21ca6188",
+      "files": [
+        {
+          "file": "src/dot/dot.frag",
+          "url": "https://github.com/pixijs/filters/blob/bbad64db7384b166315612aa7babdf27afc891b0/src/dot/dot.frag",
+          "sha256": "b3ade9eace9ece54c8bd305884079aced2302d6d92aedac46ca18ee1afeb23f8",
+          "license": "MIT",
+          "adapted": "印刷半调与漫画波普沿用旋转纹理坐标和正弦乘积。改为按短边选网距、全片缓存网版、用 lut2 做亮度调制，加入连续灰阶和轮廓。"
+        },
+        {
+          "file": "src/glitch/glitch.frag",
+          "url": "https://github.com/pixijs/filters/blob/bbad64db7384b166315612aa7babdf27afc891b0/src/glitch/glitch.frag",
+          "sha256": "b28227c12c6669986c03686c830a45113cd5a41e91829581bcac4c4159a0863e",
+          "license": "MIT",
+          "adapted": "磁带故障取水平分支，以动态按行偏移图和 displace 代替纹理查找，固定边缘钳制，通道拆分改用 rgbashift。"
+        }
+      ]
+    },
+    {
+      "repository": "https://github.com/evanw/glfx.js",
+      "revision": "86ae72acfffcd50774507eb7b69887ba2493dc35",
+      "commitDate": "2022-01-10T17:03:52Z",
+      "license": "MIT",
+      "licenseFile": "LICENSE-glfx",
+      "copyright": "Copyright (C) 2011 by Evan Wallace",
+      "licenseUrl": "https://github.com/evanw/glfx.js/blob/86ae72acfffcd50774507eb7b69887ba2493dc35/LICENSE",
+      "licenseSha256": "223d9247d30f9d8f842cca7de8e2454d104edb435674305ef3df473bae17d44b",
+      "destination": "__init__.py",
+      "files": [
+        {
+          "file": "src/filters/fun/dotscreen.js",
+          "url": "https://github.com/evanw/glfx.js/blob/86ae72acfffcd50774507eb7b69887ba2493dc35/src/filters/fun/dotscreen.js",
+          "sha256": "6479a970fa317d7aed2e93420ba1caf90d89aee01d512c4d19e92568d1f34bd1",
+          "license": "MIT",
+          "adapted": "经 Pixi DotFilter 沿用旋转正弦网屏，见上述 dot.frag 的移植说明。未另引入 glfx.js 运行时。"
+        }
+      ]
+    }
+  ],
+  "externalTools": [
+    {
+      "repository": "https://github.com/FFmpeg/FFmpeg",
+      "version": "n9.0.1",
+      "revision": "bf1b838f2ab88b4f8fd83443325c782ea0e0f7fa",
+      "file": "libavfilter/vf_lut2.c",
+      "url": "https://github.com/FFmpeg/FFmpeg/blob/bf1b838f2ab88b4f8fd83443325c782ea0e0f7fa/libavfilter/vf_lut2.c",
+      "sha256": "912407ec834f3735d81425409769548aef6863a0af9e64487d44ff4224060127",
+      "sourceFileLicense": "LGPL-2.1-or-later",
+      "localCliLicense": "GPL-3.0-or-later",
+      "adapted": "核对算子语义。本机命令行调用，未分发 FFmpeg 代码或二进制。"
+    },
+    {
+      "repository": "https://github.com/FFmpeg/FFmpeg",
+      "version": "n9.0.1",
+      "revision": "bf1b838f2ab88b4f8fd83443325c782ea0e0f7fa",
+      "file": "libavfilter/vf_displace.c",
+      "url": "https://github.com/FFmpeg/FFmpeg/blob/bf1b838f2ab88b4f8fd83443325c782ea0e0f7fa/libavfilter/vf_displace.c",
+      "sha256": "77fb8270c954520b696d7f0bbbc09f0fc60b0648771a7720025ec38eab6d819b",
+      "sourceFileLicense": "LGPL-2.1-or-later",
+      "localCliLicense": "GPL-3.0-or-later",
+      "adapted": "核对算子语义。本机命令行调用，未分发 FFmpeg 代码或二进制。"
+    }
+  ],
+  "assets": [],
+  "lineage": {
+    "file": "src/dot/DotFilter.ts",
+    "url": "https://github.com/pixijs/filters/blob/bbad64db7384b166315612aa7babdf27afc891b0/src/dot/DotFilter.ts",
+    "sha256": "ba756feb9cf103fe3ff1d47f5d0a0f091750fe9f9d83f8294017cee1ece527e3",
+    "license": "MIT",
+    "note": "Pixi DotFilter 在源码注明基于 glfx.js 的 Dot Screen。保留原作者 MIT 文本。"
+  }
+}

@@ -1,0 +1,15 @@
+.DS_Store
+.env
+.env.*
+.venv/
+.runtime/
+__pycache__/
+*.pyc
+node_modules/
+cuts/
+jobs/
+local.json
+*.safetensors
+*.mp4
+*.wav
+*.mov

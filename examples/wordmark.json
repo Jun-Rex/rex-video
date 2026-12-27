@@ -1,0 +1,18 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "scenes": [
+    {
+      "route": "wordmark",
+      "prompt": "先「海」占满画面，再缩回组成「山海录」，纸伞衬底，朱红、青绿或靛蓝",
+      "seconds": 7,
+      "start": 0,
+      "end": 7,
+      "speed": 1,
+      "transition": "cut",
+      "caption": "",
+      "en": ""
+    }
+  ]
+}

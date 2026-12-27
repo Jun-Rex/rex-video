@@ -1,0 +1,33 @@
+{
+  "checked": "2026-12-27",
+  "code": [
+    {
+      "name": "PySceneDetect",
+      "release": "v0.7.4",
+      "released_utc": "2026-12-05",
+      "commit": "714943f0d2bc736d46b478086ec77f7f582827cf",
+      "source": "https://github.com/Breakthrough/PySceneDetect/blob/714943f0d2bc736d46b478086ec77f7f582827cf/scenedetect/detectors/adaptive_detector.py#L113-L140",
+      "file_sha256": "78471a94e4cc4390060e18ecf3a8f0c640803e3c80952415494330a63dcdf8d2",
+      "license": "BSD-3-Clause",
+      "license_source": "https://raw.githubusercontent.com/Breakthrough/PySceneDetect/714943f0d2bc736d46b478086ec77f7f582827cf/LICENSE",
+      "license_file": "LICENSE.PySceneDetect",
+      "license_sha256": "e855ca89e457a7d0b6b7c92ad475d1120a9a5b5bf4e5048c706b1b3889fbc349",
+      "copyright": ["Copyright (C) 2014, Brandon Castellano", "Copyright (C) 2021 Brandon Castellano"],
+      "use": "Adapted AdaptiveDetector.process_frame rolling ratio and threshold rule in analyze.py _isolated. New input is an FFmpeg-derived difference array. Mark isolated impulses for median suppression instead of creating cuts. No external Python libraries, upstream assets or assets from dependencies included."
+    }
+  ],
+  "runtime_only": [
+    {
+      "name": "FFmpeg",
+      "release": "n9.0.1",
+      "commit": "bf1b838f2ab88b4f8fd83443325c782ea0e0f7fa",
+      "source": "https://github.com/FFmpeg/FFmpeg/blob/bf1b838f2ab88b4f8fd83443325c782ea0e0f7fa/libavfilter/vf_signalstats.c",
+      "file_sha256": "3ca06efff28e71f7acdf8e7a9100a8fe43401a9f37057fb48c9de2daab3ec052",
+      "license_source": "https://github.com/FFmpeg/FFmpeg/blob/bf1b838f2ab88b4f8fd83443325c782ea0e0f7fa/LICENSE.md",
+      "source_license": "LGPL-2.1-or-later",
+      "tested_cli_license": "GPL-3.0-or-later",
+      "use": "Invoke an existing local executable. No FFmpeg binary, library or source bundled. signalstats used for full-frame and centered pixel statistics."
+    }
+  ],
+  "assets": []
+}

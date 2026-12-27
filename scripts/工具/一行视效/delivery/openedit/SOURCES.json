@@ -1,0 +1,75 @@
+{
+  "module": "delivery/openedit",
+  "checked": "2026-12-27",
+  "own_work": {
+    "files": [
+      "__init__.py",
+      "__main__.py",
+      "vse.py",
+      "test_openedit.py"
+    ],
+    "scope": "Rex Video 帧表读取、字幕与字框、原生 Blender VSE 多轨工程、母带与净片对照、保存和双进程复核。",
+    "shared_source": "delivery/exchange.py",
+    "shared_version": "0.7",
+    "shared_at_commit": "edc703ea943fe78c32547bfbbb8aa5bd7056580b",
+    "shared_sha256": "d1d262b44163551a781eadb15c22b3f93a8e8034ed836a48e78491854a2fad5e",
+    "shared_source_caption_test_sha256": "291c783224468829317e4c141d902707aaa8cf31e69bb70dedaf5a3a968f9b71",
+    "shared_source_caption_note": "追加测试采用主线含 source_captions 校验的同名模块，区别于初测提交。"
+  },
+  "adapted_code": [
+    {
+      "project": "Theorvane/OpenScene",
+      "repository": "https://github.com/Theorvane/OpenScene",
+      "commit": "64adc6cc371377ef5e8f9fad00c8902bb73088ad",
+      "commit_utc": "2026-12-27T03:37:28Z",
+      "file": "src/shared/timelineClipGeometry.ts",
+      "url": "https://github.com/Theorvane/OpenScene/blob/64adc6cc371377ef5e8f9fad00c8902bb73088ad/src/shared/timelineClipGeometry.ts",
+      "sha256": "164dc0344d59f4be1b05f689af84fbd10a4f7002c03fd45ef2f9d39f5b91cfa2",
+      "local": "__init__.py::_clip_geometry",
+      "scope": "将原版 clipSourceSpanMs、clipDurationMs 和 sourceTimeMsAt 的源时刻与播放速度逻辑移植为 Python 有理数秒，按 Rex Video 帧栅格分别映射到音视频。原始 TypeScript 在外置实验中直接执行作交叉核对，无运行时 Node 依赖。",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Theorvane",
+      "license_file": "LICENSE-OpenScene",
+      "license_url": "https://github.com/Theorvane/OpenScene/blob/64adc6cc371377ef5e8f9fad00c8902bb73088ad/LICENSE",
+      "license_sha256": "7805234ed16728df695e3bb2a554a43e014f90f3fde96e409a61985f4c40aa09",
+      "notices_reviewed": "https://github.com/Theorvane/OpenScene/blob/64adc6cc371377ef5e8f9fad00c8902bb73088ad/THIRD_PARTY_NOTICES.md",
+      "notices_scope": "单独的时间计算模块。未取桌面展示组件、OpenCut、rea-video、npm 依赖、模型、资源或二进制。"
+    }
+  ],
+  "reviewed_only": [
+    {
+      "url": "https://github.com/Theorvane/OpenScene/blob/64adc6cc371377ef5e8f9fad00c8902bb73088ad/src/shared/autoClipPlan.ts",
+      "sha256": "ca04ffbddf3e6c63854913bc9190485e8cbdfcab88d9a023bcdc08f1ec3fc616",
+      "license": "MIT"
+    },
+    {
+      "url": "https://github.com/Theorvane/OpenScene/blob/64adc6cc371377ef5e8f9fad00c8902bb73088ad/src/shared/timelineTransitionLogic.ts",
+      "sha256": "1134d952f1eb073f700757ec963b0aa72608fe8695e671bab11475500159f4f0",
+      "license": "MIT"
+    }
+  ],
+  "external_cli": [
+    {
+      "name": "Blender",
+      "version": "5.3.1",
+      "build_hash": "6dba84d904e6",
+      "observed_executable_sha256": "a12b9bc15c1a0f62c50fac2efef8f3b89040e5bcd11c00c58d7b374e66e0b106",
+      "repository": "https://github.com/blender/blender",
+      "license": "GNU GPL",
+      "license_url": "https://github.com/blender/blender/blob/main/release/text/copyright.txt",
+      "api": "https://docs.blender.org/api/master/bpy.types.StripsTopLevel.html",
+      "scope": "本机 Blender 后台调用自带 Video_Editing 模板和 bpy。未复制程序、模板文件或其源码到本仓。"
+    },
+    {
+      "name": "ffprobe",
+      "version": "9.0.1",
+      "repository": "https://github.com/FFmpeg/FFmpeg",
+      "observed_executable_sha256": "0ecd5e1affb1466b129b4f65bee261e9ab625c4d4a2e7c3e9089f63d44808605",
+      "license": "GNU GPL (observed build)",
+      "license_url": "https://ffmpeg.org/legal.html",
+      "scope": "沿用 delivery/exchange.py 的本地媒体读取。未打包。"
+    }
+  ],
+  "bundled_assets": [],
+  "asset_rights": "仅引用用户本地已获准使用的程序片、拟音与系统可用字体。原始素材和字体不打包，授权不因工程导出而扩大。"
+}

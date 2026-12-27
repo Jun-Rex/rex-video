@@ -1,0 +1,24 @@
+[
+  {
+    "type": "code",
+    "name": "scikit-image",
+    "repository": "https://github.com/scikit-image/scikit-image",
+    "version": "v0.25.2",
+    "commit": "e8a42ba85aaf5fd9322ef9ca51bc21063b22fcae",
+    "checked": "2026-12-27",
+    "license": "BSD-3-Clause",
+    "copyright": "2009-2022 the scikit-image team",
+    "license_file": "LICENSE.scikit-image",
+    "license_url": "https://github.com/scikit-image/scikit-image/blob/e8a42ba85aaf5fd9322ef9ca51bc21063b22fcae/LICENSE.txt",
+    "license_sha256": "611d3207504dcb4a808df209d2e7c9b4f2e89fe690f84735c0d548160966b527",
+    "files": [
+      {
+        "path": "skimage/exposure/histogram_matching.py",
+        "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/e8a42ba85aaf5fd9322ef9ca51bc21063b22fcae/skimage/exposure/histogram_matching.py",
+        "sha256": "43bfcec1e76bb6f0dc3cee0a4d17eaabe8310fa4905ea9b635f84f994661640d"
+      }
+    ],
+    "changes": "移植 _match_cumulative_cdf 的累计分布与插值到 grade.py 的 cdf_curve，改为整条片的亮度统计和 17 个控制点，限制斜率与偏移。色度分段、暖色保护、黑白头尾保护、全局固定 33³ LUT 和视频处理由 Rex Video 编写。",
+    "assets": "未取用第三方图片、影片、预设 LUT、音频或模型。只处理调用方允许使用的本地内容。Pillow、NumPy、FFmpeg 和 ffprobe 为现有本机依赖，未随模块再分发。"
+  }
+]

@@ -1,0 +1,12 @@
+HyperFrames
+Copyright 2026 HeyGen, Inc.
+Licensed under the Apache License, Version 2.0. See LICENSE.HyperFrames.
+
+Upstream: https://github.com/heygen-com/hyperframes/blob/d37b3e291ab9106dddae2f10a08c6039fd4ab981/packages/cli/src/whisper/normalize.ts
+KA changes in ../speech_cuts.py (2026-12-27):
+Adapted the displayWidth, breaksCue and wordsToCues column-budget logic
+to Python. Use Unicode East Asian widths, preserve explicit token and
+aligned transcript spaces, retain KA gap and speaker rules, avoid splitting
+decimal fragments, and keep original timestamps. No upstream media included.
+This attribution is supplied by the KA project. The upstream CLI did not
+include a separate applicable NOTICE file at this revision.

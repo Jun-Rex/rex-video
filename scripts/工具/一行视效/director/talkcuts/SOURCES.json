@@ -1,0 +1,74 @@
+{
+  "checked": "2026-12-27 +08:00",
+  "sources": [
+    {
+      "project": "jiaaro/pydub",
+      "version": "v0.25.1",
+      "commit": "2c8a1034951ea2d210be9057927bc1ff699c4ffc",
+      "stars_observed": 9813,
+      "released_utc": "2021-03-10T02:10:41Z",
+      "release": "https://github.com/jiaaro/pydub/releases/tag/v0.25.1",
+      "file": "pydub/silence.py",
+      "url": "https://github.com/jiaaro/pydub/blob/2c8a1034951ea2d210be9057927bc1ff699c4ffc/pydub/silence.py#L9-L73",
+      "sha256": "17a315d1595a3ba9adba2b232c692cfd447e1959b33b5bfceff34abf3c11737d",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2011 James Robert, http://jiaaro.com",
+      "license_url": "https://github.com/jiaaro/pydub/blob/2c8a1034951ea2d210be9057927bc1ff699c4ffc/LICENSE",
+      "license_file": "LICENSE.pydub",
+      "license_file_sha256": "ae856536224cc7a389e968771fc5f259814bdd0da63539cf72282adbaef6897a",
+      "used": "__init__.py _silent_ranges 改写 detect_silence 的滑窗与区间归并（9-73 行）。_gap 按 split_on_silence 的相邻留白中点规则（147-158 行）改为非对称护栏和整数视频帧。在每声道短窗口分别检查 RMS 与峰值，保留字幕与纠错约束，未引入 AudioSegment、运行库或任何音视频素材。"
+    },
+    {
+      "project": "WyattBlue/auto-editor",
+      "version": "31.13.0",
+      "released_utc": "2026-12-19T21:00:07Z",
+      "commit": "c2a1c6216f7b5863e14334d9d8e21ce7410e501a",
+      "file": "src/analyze/audio.nim",
+      "url": "https://github.com/WyattBlue/auto-editor/blob/c2a1c6216f7b5863e14334d9d8e21ce7410e501a/src/analyze/audio.nim#L145-L167",
+      "git_blob": "5ffbcd93f127b138bc2cee77ee5693b45c5055d6",
+      "sha256": "88f3d8106062d3634da32a548db07ac217323c40f34bde809fc5b83c3f0b5d5d",
+      "license": "Unlicense",
+      "license_url": "https://github.com/WyattBlue/auto-editor/blob/c2a1c6216f7b5863e14334d9d8e21ce7410e501a/LICENSE",
+      "license_file": "LICENSE.auto-editor",
+      "license_file_sha256": "ca2abdf695884c77ea4b4a5b64ca7b732d9d9dbade4eebc1c2e76c53e9e3bc83",
+      "used": "复用 ../pace/detect.py 的 _windows 余差分窗与标量峰值移植，48 kHz PCM16 每声道独立跑 10 ms 包络。未重新拷贝上游代码。",
+      "assets": [],
+      "stars_observed": 6624
+    },
+    {
+      "name": "OpenTimelineIO",
+      "repository": "https://github.com/AcademySoftwareFoundation/OpenTimelineIO",
+      "revision": "8d601ce3c8591942306ffb65d46acddec9c6fb7b",
+      "file": "src/opentime/timeRange.h",
+      "url": "https://github.com/AcademySoftwareFoundation/OpenTimelineIO/blob/8d601ce3c8591942306ffb65d46acddec9c6fb7b/src/opentime/timeRange.h",
+      "sha256": "89b300b4483e91b424152ffcb491bbaca80d65091c5421f33e996ed682158099",
+      "license": "Apache-2.0",
+      "license_file": "LICENSE.OpenTimelineIO",
+      "license_url": "https://github.com/AcademySoftwareFoundation/OpenTimelineIO/blob/8d601ce3c8591942306ffb65d46acddec9c6fb7b/LICENSE.txt",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "notice_file": "NOTICE.OpenTimelineIO",
+      "notice_url": "https://github.com/AcademySoftwareFoundation/OpenTimelineIO/blob/8d601ce3c8591942306ffb65d46acddec9c6fb7b/NOTICE.txt",
+      "notice_sha256": "e5ca061ef053cb9fd1b7146da3b10d4e4f2ec218445c3ba7f7edb32ae9452543",
+      "copyright": "Copyright Contributors to the OpenTimelineIO project",
+      "adaptation": "TimeRange::intersects and clamped adapted in __init__.py _clip. Use exact Python rational or integer half-open endpoints instead of tolerance-based doubles. Clip both original cue boundaries without extending the right edge after a leading trim.",
+      "packaged_notice_sha256": "f62c14c198bef44d852f4014c8529b77086f6a950791ca9218d68f557e82646e",
+      "packaged_notice_change": "Trimmed trailing spaces only. notice_sha256 is the upstream digest.",
+      "used": "复用 ../../edit/captiontrack/__init__.py 的半开区间裁切与按帧投影，严格比对完整原字幕、次序和可见时长。",
+      "stars_observed": 2189
+    }
+  ],
+  "local": [
+    "../speech.py",
+    "../speech_cuts.py",
+    "../remap_captions.py",
+    "../pace/detect.py",
+    "../../edit/assemble.py",
+    "../../edit/captiontrack/__init__.py"
+  ],
+  "external_runtime": [
+    "ffmpeg",
+    "ffprobe"
+  ],
+  "assets": [],
+  "redistribution": "仅文本源码与许可证。调用本机已有 ffmpeg/ffprobe，不分发二进制。原声、原视频、字幕和实测样片均不随工具分发。"
+}

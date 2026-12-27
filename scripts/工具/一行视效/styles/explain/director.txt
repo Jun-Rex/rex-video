@@ -1,0 +1,1 @@
+explain 的 prompt 写一个紧凑 JSON 字符串，内部对象 {"mode":"flow","look":"glass","title":"","nodes":[["原句中的短词","图标id"],["原句中的短词","图标id"]]}。不写 paths。nodes 按关系排序，2–5 个，标签逐字来自原句、各 1–8 字；id 从候选选，无合适的用空串。原句未指定标题时 title 必须留空，指定时逐字保留，最多 16 字。mode 只选一项：flow 依次变换；loop 循环；split 首项分给后面各项；merge 前面各项合到末项（分合至少3项）；exchange 双向交换；compare 并列对照（交换、对照仅2项）。look 选 glass 霓虹玻璃、print 套印、orbit 星球。字幕留空。

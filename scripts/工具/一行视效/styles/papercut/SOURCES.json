@@ -1,0 +1,67 @@
+{
+  "route": "papercut",
+  "checked": "2026-12-27",
+  "code": [
+    {
+      "name": "simplex-noise.js",
+      "author": "Jonas Wagner",
+      "version": "4.0.3",
+      "commit": "6bfff874f5f0efed6375a9bf27fbd39b3cec6b4e",
+      "url": "https://github.com/jwagner/simplex-noise.js/blob/6bfff874f5f0efed6375a9bf27fbd39b3cec6b4e/simplex-noise.ts",
+      "files": {
+        "simplex-noise.ts": "54ed75fe5352210fb47247c38d2cc0e8ab565f469e6515ddcea04e24d44313ea",
+        "LICENSE": "01951c4f7d8e7ce92540c4f575a2aec39738b39d25a06a96059d82ed83fb594e"
+      },
+      "license": "MIT",
+      "notice": "LICENSE-simplex-noise",
+      "usage": "仅在 scene.mjs 移植二维噪声与排列生成器，去掉类型、导出与非确定随机源，加入种子，用两种比例生成纸面纤维与凹凸。源码头保留 2024 版权，项目 LICENSE 保留 2018 版权。"
+    },
+    {
+      "name": "Rex VFX dive-into-a-word",
+      "author": "Rex",
+      "commit": "b9b2e0f05d70f09ea5d96dd3d7f95eeffc41d115",
+      "url": "https://github.com/Jun-Rex/rex-vfx/blob/b9b2e0f05d70f09ea5d96dd3d7f95eeffc41d115/skills/dive-into-a-word/source/src/mkui.py",
+      "via": "Rex Video engine/recipes/word/scene.mjs raster()",
+      "files": {
+        "engine/recipes/word/scene.mjs": "ece020535c46d4e679bb87ad83fa99c23998fa46c6bf3ea36b26ba3e75c11faa",
+        "engine/vendor/rex-vfx/LICENSE": "22d185be9581ebc322761b5a176f5f032fc1abbb3710c5562a660c8ce264fdb0"
+      },
+      "license": "MIT",
+      "notice": "LICENSE-rex-vfx",
+      "usage": "复用 Rex Video 汉字电路取字中的字形边界校正和 8×8 Alpha 均值，改为 144 像素方格、逐字水平居中和同行共用基线。仅在有字时运行。"
+    },
+    {
+      "name": "Three.js",
+      "version": "0.186.0",
+      "url": "https://github.com/mrdoob/three.js/tree/r186",
+      "files": {
+        "build/three.core.js": "9edde002b066a9a05676a6127f67735b62baf399bdea529f2f7e31657da769e6",
+        "build/three.module.js": "9052042d676cb0fdc1ddfefe193053f34b7ac0513a616fdac4535d49987812ea",
+        "LICENSE": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+      },
+      "license": "MIT",
+      "notice": "LICENSE-three",
+      "usage": "Rex Video 运行时提供 Shape.holes、ExtrudeGeometry、CanvasTexture、MeshPhongMaterial、PCFShadowMap，未另行复制引擎。"
+    },
+    {
+      "name": "motion-pack",
+      "url": "https://github.com/ANVEAI/motion-pack/tree/33f36b3f1a3c69a12352cf2a55e29b446cfeb991/camera",
+      "commit": "33f36b3f1a3c69a12352cf2a55e29b446cfeb991",
+      "files": {
+        "engine/vendor/motion-pack/cam3d.js": "5ee471e812a783d76a1b7ad4740543ca62da7c31bb3fa1aa658819ca72b01bff",
+        "engine/vendor/motion-pack/ease.js": "3e3443e37376e4f0b313bf675ce8f98a7ff3dec2819a2a75a8737aede601fad8"
+      },
+      "license": "MIT",
+      "notice": "LICENSE-motion-pack",
+      "usage": "通过 Rex Video studio 使用 applyToThree、E.soft、sstep、seg 和基于种子的随机值。"
+    }
+  ],
+  "assets": [
+    {"name": "纸门、花窗、锦鲤、蝴蝶、花叶、烫金饰件、碎屑及动作", "source": "scene.mjs 手写程序几何与动画", "thirdParty": false},
+    {"name": "纸纹及背光", "source": "scene.mjs 运行时生成，噪声算法见上方许可", "thirdParty": false},
+    {"name": "字体", "source": "系统本机 Songti SC、STSong、Noto Serif CJK SC 或 serif", "redistributed": false},
+    {"name": "祝福", "source": "用户输入原句中的唯一短句", "redistributed": false}
+  ],
+  "externalMedia": [],
+  "hashAlgorithm": "SHA-256"
+}

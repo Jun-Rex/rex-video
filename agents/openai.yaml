@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rex Video"
+  short_description: "从一句话生成短片，或剪辑、修改授权的本地视频并返回可编辑结果"
+  default_prompt: "用 $rex-video 把我的一句中文要求做成一条短片，保留可以修改的工程。"

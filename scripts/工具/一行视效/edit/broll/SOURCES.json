@@ -1,0 +1,36 @@
+{
+  "sources": [
+    {
+      "name": "MoviePy",
+      "version": "v2.2.1",
+      "repository": "https://github.com/Zulko/moviepy",
+      "revision": "f515b100e1fd069da6f29d5b01b1d42b52d8068d",
+      "file": "moviepy/tools.py",
+      "sha256": "00ccc005814d6fc77b25bd056ecdc518d3f995fe9e8b3911f6be593db54b42f4",
+      "license": "MIT",
+      "license_file": "LICENSE.moviepy",
+      "license_url": "https://github.com/Zulko/moviepy/blob/f515b100e1fd069da6f29d5b01b1d42b52d8068d/LICENCE.txt",
+      "license_sha256": "05ecc6144af83d1b87b64f3e36f4367349ac4486afbf29e57341b7c4745dd38a",
+      "copyright": "Copyright (c) 2015 Zulko",
+      "adaptation": "Adapted compute_position in _box. Named corner/center anchors, an inset rectangle above subtitles, normalized custom boxes, even pixel clipping. No MoviePy runtime, clips or other assets."
+    },
+    {
+      "name": "FFmpeg (external executable only)",
+      "version": "n9.0.1",
+      "repository": "https://github.com/FFmpeg/FFmpeg",
+      "revision": "bf1b838f2ab88b4f8fd83443325c782ea0e0f7fa",
+      "reference_files": {
+        "libavfilter/vf_overlay.c": "3e3c15dc3e207a5e990033d233912345d6826c92d955ba5d1205994000c0124a",
+        "libavfilter/vf_fps.c": "c43c3f2d9fe43a9acca07c473ae6af2ce2705e55c73cf39603cf7c1896352c2a"
+      },
+      "license": "GPL-3.0-or-later (host binary, --enable-gpl --enable-version3)",
+      "license_file": "LICENSE.ffmpeg.GPLv3",
+      "license_url": "https://github.com/FFmpeg/FFmpeg/blob/bf1b838f2ab88b4f8fd83443325c782ea0e0f7fa/COPYING.GPLv3",
+      "license_sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "copyright": "FFmpeg developers",
+      "adaptation": "Invoked through ffmpeg and ffprobe. No FFmpeg code, library, binary or media is copied or distributed here. Verification of upstream source is separate from identifying the local build."
+    }
+  ],
+  "assets": [],
+  "local": "Rex Video native layer manifest, split live program, video-only timeline mapping, still image hold, subtitle order and audio hash checks. Caller supplies authorized local assets."
+}

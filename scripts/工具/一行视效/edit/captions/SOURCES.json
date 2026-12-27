@@ -1,0 +1,36 @@
+{
+  "sources": [
+    {
+      "name": "MoviePy",
+      "repository": "https://github.com/Zulko/moviepy",
+      "revision": "211e4b15f6ce4f34a6a9efbfff40590e43a68f77",
+      "revision_date_utc": "2026-08-26T06:17:07Z",
+      "file": "moviepy/video/VideoClip.py",
+      "url": "https://github.com/Zulko/moviepy/blob/211e4b15f6ce4f34a6a9efbfff40590e43a68f77/moviepy/video/VideoClip.py",
+      "sha256": "99c4e5f114326d7271b5a68872e96097fb998c074f4414ae92e14cfcbd69e481",
+      "license": "MIT",
+      "license_file": "LICENSE.moviepy",
+      "license_url": "https://github.com/Zulko/moviepy/blob/211e4b15f6ce4f34a6a9efbfff40590e43a68f77/LICENCE.txt",
+      "license_sha256": "05ecc6144af83d1b87b64f3e36f4367349ac4486afbf29e57341b7c4745dd38a",
+      "copyright": "Copyright (c) 2015 Zulko",
+      "adaptation": "TextClip.__find_optimum_font_size adapted in render.py largest_size. One row at a time, hard lower and upper bounds, exact width and advance checks in ../plates.py. No automatic reflow or retiming."
+    },
+    {
+      "name": "OpenCaptions",
+      "repository": "https://github.com/AmirB22/OpenCaptions",
+      "revision": "f4b5d103b28fb5120651544982a564d2db6c9f37",
+      "revision_date_utc": "2026-11-04T20:57:55Z",
+      "file": "opencaptions/styles.py",
+      "url": "https://github.com/AmirB22/OpenCaptions/blob/f4b5d103b28fb5120651544982a564d2db6c9f37/opencaptions/styles.py",
+      "sha256": "044d9951e74444f42c021e9d0a34dd7efc5b70c92eecca2416045eb2f64914e2",
+      "license": "MIT",
+      "license_file": "LICENSE.opencaptions",
+      "license_url": "https://github.com/AmirB22/OpenCaptions/blob/f4b5d103b28fb5120651544982a564d2db6c9f37/LICENSE",
+      "license_sha256": "9f0ca936fd416f63a48c7bc7c3872d732a03b8f15792ba47721c9bd8a9e0a988",
+      "copyright": "Copyright (c) 2026 opencaptions contributors",
+      "adaptation": "OpenCaptions heavy-caps 88 px / 7 px proportions drive punch. Style.shadow 1.5 sets the cinema shadow offset. Reimplemented in Pillow with original case, local fonts and matching English keyline. No ASR, word highlighting, or bundled assets."
+    }
+  ],
+  "assets": [],
+  "local": "Rex Video bilingual masks, read speed and measurement review, protected regions and automatic horizontal placement. New lower-third design, bilingual sizing, contrasting outlines and soft shadows. Renders using the host fonts configured for Rex Video, with no bundled font files."
+}

@@ -1,0 +1,32 @@
+{
+  "sources": [
+    {
+      "name": "OpenTimelineIO",
+      "repository": "https://github.com/AcademySoftwareFoundation/OpenTimelineIO",
+      "revision": "8d601ce3c8591942306ffb65d46acddec9c6fb7b",
+      "file": "src/opentime/timeRange.h",
+      "url": "https://github.com/AcademySoftwareFoundation/OpenTimelineIO/blob/8d601ce3c8591942306ffb65d46acddec9c6fb7b/src/opentime/timeRange.h",
+      "sha256": "89b300b4483e91b424152ffcb491bbaca80d65091c5421f33e996ed682158099",
+      "license": "Apache-2.0",
+      "license_file": "LICENSE.OpenTimelineIO",
+      "license_url": "https://github.com/AcademySoftwareFoundation/OpenTimelineIO/blob/8d601ce3c8591942306ffb65d46acddec9c6fb7b/LICENSE.txt",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "notice_file": "NOTICE.OpenTimelineIO",
+      "notice_url": "https://github.com/AcademySoftwareFoundation/OpenTimelineIO/blob/8d601ce3c8591942306ffb65d46acddec9c6fb7b/NOTICE.txt",
+      "notice_sha256": "e5ca061ef053cb9fd1b7146da3b10d4e4f2ec218445c3ba7f7edb32ae9452543",
+      "copyright": "Copyright Contributors to the OpenTimelineIO project",
+      "adaptation": "TimeRange::intersects and clamped adapted in __init__.py _clip. Use exact Python rational or integer half-open endpoints instead of tolerance-based doubles. Clip both original cue boundaries without extending the right edge after a leading trim.",
+      "packaged_notice_sha256": "f62c14c198bef44d852f4014c8529b77086f6a950791ca9218d68f557e82646e",
+      "packaged_notice_change": "Trimmed trailing spaces only. notice_sha256 is the upstream digest."
+    }
+  ],
+  "assets": [],
+  "local": [
+    "../../director/remap_captions.py",
+    "../../director/speech_cuts.py",
+    "../../catalog/make_catalog.py",
+    "../assemble.py",
+    "../plates.py",
+    "../captions/render.py"
+  ]
+}

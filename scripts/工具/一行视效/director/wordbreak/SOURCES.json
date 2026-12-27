@@ -1,0 +1,20 @@
+[
+  {
+    "project": "heygen-com/hyperframes",
+    "version": "v0.10.77",
+    "released_utc": "2026-12-27T06:36:30Z",
+    "commit": "d37b3e291ab9106dddae2f10a08c6039fd4ab981",
+    "file": "packages/cli/src/whisper/normalize.ts",
+    "url": "https://github.com/heygen-com/hyperframes/blob/d37b3e291ab9106dddae2f10a08c6039fd4ab981/packages/cli/src/whisper/normalize.ts#L414-L439",
+    "git_blob": "b2a3898a29bce5d56a15341eb75e75d308a8d80a",
+    "sha256": "28337650eb4229ddc04f80ff41157b182e819fa6f57808277ba50ef09942bf42",
+    "license": "Apache-2.0",
+    "copyright": "Copyright 2026 HeyGen, Inc.",
+    "license_url": "https://github.com/heygen-com/hyperframes/blob/d37b3e291ab9106dddae2f10a08c6039fd4ab981/LICENSE",
+    "license_file": "LICENSE.HyperFrames",
+    "license_file_sha256": "4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8",
+    "notice": "NOTICE.HyperFrames",
+    "used": "Python port of displayWidth, breaksCue and wordsToCues 42-column budget (lines 414-439, 504-540). ../speech_cuts.py uses Unicode widths, token and aligned segment whitespace, Rex Video punctuation and silence boundaries and source word times. No runtime import, models or media.",
+    "assets": []
+  }
+]

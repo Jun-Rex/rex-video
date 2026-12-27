@@ -1,0 +1,968 @@
+# 左边是触发词，右边按首选、补充、相关的顺序写实际图标 id
+# 影视与自媒体
+相机 摄影 拍照 拍摄 照相机 | camera aperture
+电影 影片 胶片 大片 影视 电影胶片 | film clapperboard cinema
+剪辑 视频剪辑 剪片 修剪 剪视频 一键剪辑 剪切 剪掉 剪刀 快剪 | scissors film clapperboard timeline
+场记 打板 场记板 开拍 分镜 导演 拍片 开机板 | clapperboard film
+视频 短视频 短片 自媒体 成片 录像 摄像机 摄影机 摄像 | video film camcorder
+字幕 添加字幕 上字幕 双语字幕 字幕条 字幕排版 台词 srt | captions closed-caption
+麦克风 话筒 录音 原声 人声 口播 解说 配音 旁白 播客 | mic mic-vocal mic-audio-lines
+音频 声音 声波 语音 音轨 声道 音画 音效 混音 音量 录音波形 | audio-lines audio-waveform volume-2
+时间轴 时间线 切点 剪辑点 timeline | timeline film
+镜头 镜片 透镜 | lens camera
+摄像头 网络摄像头 | webcam video
+直播 广播 播出 | radio radio-tower
+录屏 屏幕录制 屏幕共享 投屏 | screen-share monitor-play
+素材 素材库 图库 图集 相册 | images folder-open
+照片 图片 图像 配图 插图 画面 | image images
+转场 过渡 | blend film
+播放 播放键 | play circle-play
+导出 输出 | file-output download
+导入 输入 | file-input import
+# 算力与开发
+电脑 笔记本 笔电 计算机 个人电脑 pc | laptop computer monitor
+屏幕 显示器 显示屏 大屏 | monitor monitor-play
+显卡 图形处理器 显存 GPU | gpu
+处理器 中央处理器 算力 运算 计算 CPU | cpu microchip
+芯片 微芯片 半导体 集成电路 | microchip cpu circuit-board
+数据 数据库 数据集 资料库 知识库 sql | database file-database
+文件 文档 文本 稿件 文案 文字 脚本 稿子 提示词 prompt | file-text file
+网络 互联网 联网 网络连接 局域网 组网 | network globe wifi
+服务器 主机 服务端 机房 后端 云服务器 | server server-cog
+存储 硬盘 固态硬盘 磁盘 硬碟 ssd hdd | hard-drive database
+内存 内存条 缓存 ram | memory-stick cpu
+本地 本机 本地电脑 离线 | laptop computer
+人工智能 智能模型 大模型 大语言模型 小模型 语言模型 本地模型 模型 推理 神经网络 深度学习 机器学习 ai llm | brain-circuit cpu-ai bot
+机器人 智能体 助手 代理 agent chatbot | bot bot-message-square
+编程 程序 程序员 代码 源码 开发 软件 | code file-code terminal
+云端 云计算 云服务 云存储 云盘 | cloud server
+# 能源
+阳光 太阳 日光 晴天 白天 | sun sunrise
+太阳能 太阳能板 光伏 光伏板 光伏发电 太阳能发电 solar | solar-panel sun zap
+风能 风力 风电 风力发电 风机 刮风 大风 气流 微风 风 | wind fan
+电池 储能 蓄电池 电量 电瓶 | battery-charging battery-full battery
+充电 充电器 补电 | battery-charging plug-zap
+家庭 家里 房屋 房子 住宅 住户 居民 家庭用电 住房 家 | house house-plug
+工厂 工业 生产线 车间 电厂 发电厂 | factory
+能源 电能 电力 用电 电流 发电 供电 闪电 雷电 电压 能量 能耗 电费 电 | zap plug-zap
+可再生能源 新能源 清洁能源 绿电 | solar-panel wind zap leaf
+电网 输电 电线杆 电缆 输电线 高压线 | utility-pole cable zap
+插头 插座 电源线 | plug plug-zap
+电动车 电动汽车 新能源汽车 电车 | car-plug car-zap
+充电桩 | ev-charger plug-zap
+# 编辑、音乐、声音、传媒
+剪断 裁切 分割 切开 裁剪线 | scissors-line-dashed scissors
+裁剪 裁图 构图 截取 裁掉 | crop frame
+画幅 宽高比 长宽比 横屏 | rectangle-horizontal ratio
+竖屏 | rectangle-vertical smartphone
+画中画 小窗 | picture-in-picture picture-in-picture-2
+抠像 图层 叠加 分层 图层堆叠 | layers layers-2
+添加图层 | layers-plus
+删除图层 | layers-minus
+聚焦 对焦 焦点 | focus crosshair
+光圈 快门 曝光 | aperture camera
+镜头切换 切换镜头 双摄 | switch-camera
+透镜折射 凸透镜 | lens-convex
+凹透镜 | lens-concave
+监控摄像头 闭路电视 | cctv
+关闭摄像头 关闭相机 | camera-off webcam-off
+摄录机 录像机 | camcorder
+录影带 录像带 | videotape
+视频文件 视频素材 | file-video-camera file-play
+音频文件 音乐文件 | file-music file-volume
+插入图片 添加图片 | image-plus
+看图 打开图片 | image
+生成图像 生成图片 生图 绘图 图像生成 文生图 | image-sparkles palette
+放大图片 超分辨率 超分 高清化 | image-upscale hd
+视频生成 生成视频 文生视频 | clapperboard sparkles video
+转码 编码 视频编码 格式转换 | file-cog file-video-camera
+渲染 合成 | layers gpu film
+播放列表 | list-video list-music
+暂停 | pause circle-pause
+停止 停播 | circle-stop square-stop
+快进 倍速 加速播放 | fast-forward
+快退 倒带 | rewind
+前进一帧 下一帧 单帧 | step-forward
+上一帧 回退一帧 | step-back
+跳过 下一首 | skip-forward
+上一首 | skip-back
+循环播放 循环 单曲循环 | repeat repeat-1
+随机播放 随机顺序 | shuffle
+播放量 观看 观众 眼睛 看见 可见 | eye monitor-play
+隐藏 不可见 | eye-off
+静音 消音 禁音 | volume-x volume-off mic-off
+关闭麦克风 麦克风静音 | mic-off
+喇叭 音箱 扬声器 外放 | speaker volume-2
+降低音量 音量小 | volume-1
+耳机 头戴耳机 监听 | headphones earbuds
+耳麦 客服 技术支持 | headset
+入耳式耳机 无线耳机 | earbuds
+波形 波形图 音频波形 音波 | audio-waveform audio-lines
+节拍 节拍器 节奏 节奏感 卡点 | metronome audio-lines
+音乐 配乐 背景音乐 歌曲 音符 乐曲 歌声 bgm music | eighth-notes eighth-note
+高音谱号 | clef-treble
+低音谱号 | clef-bass
+吉他 | guitar
+电吉他 | guitar-electric
+钢琴 琴键 | piano keyboard-music
+鼓点 架子鼓 鼓 | drum
+唱片 黑胶 专辑 | disc-album disc
+唱机 打碟 | turntable
+磁带 录音带 | cassette-tape
+收音机 | radio-receiver boom-box
+信号塔 广播塔 基站 发射塔 | radio-tower antenna
+播音 信号发射 | radio
+投影 投影仪 | projector
+电影票 票根 门票 | ticket tickets
+电影院 影院 | cinema
+剧院 戏剧 | theater drama
+电视 电视机 电视台 | tv tv-minimal
+新闻 报纸 报道 | newspaper
+广告 投放 | ad megaphone
+宣传 推广 宣讲 喊话 公告 流量 | megaphone chart-no-axes-column
+点赞 点赞数 赞 喜欢 拇指 | thumbs-up heart
+点踩 反对 | thumbs-down
+收藏 书签 | bookmark star
+评论 留言 回复 | message-circle message-square-text
+转发 分享 分享链接 | share-2 share
+关注 粉丝 订阅 | user-plus users bell
+通知 消息提醒 提醒 铃铛 | bell bell-ring
+置顶 固定 图钉 | pin
+热搜 火焰 燃烧 温度上升 热门 爆款 火 | flame
+高光 特效 视效 魔法 闪光 星光 | sparkles wand-sparkles
+# 终端硬件、软件和网络
+手机 智能手机 移动端 客户端 手机端 cellphone mobile | smartphone
+手机充电 | smartphone-charging
+平板 平板电脑 | tablet
+电脑主机 台式机 台式电脑 | computer pc-case
+工作站 | monitor-pc computer
+多端 跨平台 多设备 | monitor-smartphone tablet-smartphone
+键盘 键入 打字 | keyboard
+鼠标 | mouse mouse-pointer
+点击 单击 点选 | mouse-pointer-click
+光标 指针 | mouse-pointer text-cursor
+触控板 | touchpad
+手表 智能手表 | watch
+打印机 打印 | printer
+打印模型 三维打印 | printer-3d
+扫描 扫描仪 | scan
+雷达 | radar
+无人机 航拍 | drone
+遥控器 游戏机 玩游戏 游戏 手柄 | gamepad-2 joystick
+操纵杆 摇杆 | joystick
+主板 电路 电路板 线路板 硬件 | circuit-board
+散热 风扇 散热器 | fan
+处理器过载 监视器 性能监控 | monitor-activity gauge
+速度 性能 电表 仪表盘 测速 评测 | gauge
+网络存储 nas | server-nas hard-drive
+备份 数据备份 数据库备份 | database-backup hard-drive-upload
+数据库查询 查询数据 | database-search search
+数据库更新 写入 写入数据 | database-arrow-down database-plus
+读取数据 读取 数据导出 | database-arrow-up database
+云备份 云端备份 | cloud-backup
+同步云盘 云同步 | cloud-sync
+同步 同步数据 刷新 重试 重载 重新加载 重启 | refresh-cw cloud-sync
+上传 数据上传 云上传 | upload cloud-upload
+下载 下载文件 | download cloud-download
+断网 离线网络 网络断开 网络中断 掉线 没网 | wifi-off cloud-off
+路由器 网关 | router
+无线 无线网 无线网络 热点 wi-fi | wifi
+信号 连接信号 | signal antenna
+信号弱 | signal-low wifi-low
+无信号 | signal-zero wifi-zero
+天线 | antenna satellite-dish
+网线 有线网络 | ethernet-port cable
+线缆 连线 接口线 | cable
+接口 api | plug webhook
+端口 | ethernet-port usb-c-port
+浏览器 应用 软件界面 窗口 app | app-window
+网页 网站 网站地址 全球化 全球 worldwide web | globe globe-code
+登录 登入 | log-in
+退出 登出 注销 | log-out
+账户 账号 用户 个人 头像 用户名 | user circle-user-round
+用户管理 权限管理 | user-cog shield-user
+文件夹 目录 | folder folder-open
+文件树 目录树 | folder-tree
+压缩 打包文件 压缩包 | file-archive folder-archive
+归档 档案 档案柜 | archive folder-archive
+保存 存档 | save
+日志 记录 日志文件 | logs file-text
+删除 回收站 丢弃 垃圾桶 | trash
+清理 清扫 扫除 | broom broom-sparkles
+复制 拷贝 副本 | copy files
+粘贴 剪贴板 | clipboard-paste clipboard
+附件 回形针 | paperclip
+映射 跳转 外链 | external-link
+链接 关联 连接 网址 url | link link-horizontal
+断链 链接断开 | link-broken
+刷新缓存 | refresh-ccw
+替换 交换 对换 | replace arrow-left-right
+搜索 查找 搜索引擎 检索 放大镜 | search
+搜索文件 | file-search
+搜索代码 | search-code
+文本搜索 | text-search
+智能搜索 | search-sparkles
+筛选 过滤 漏斗 过滤器 | funnel list-filter
+排序 升序 | list-sort-ascending
+降序 | list-sort-descending
+终端 命令行 命令行窗口 cli | terminal square-terminal
+编程文件 代码文件 | file-code
+源码仓库 仓库代码 代码仓库 | folder-git git-branch
+版本 分支 git | git-branch git-graph
+合并分支 | git-merge
+冲突 | git-merge-conflict
+提交代码 | git-commit-horizontal
+拉取请求 审查代码 | git-pull-request
+叉开 派生 分叉 | git-fork
+对比 比较 差别 差异 差距 | diff columns-2
+合并 汇合 | merge combine
+分流 拆分 分支流程 | split
+流程 工作流 自动化 流程图 管道 步骤 | workflow diagram-flow-horizontal
+桑基图 | diagram-sankey
+数据流 流向 | diagram-flow-horizontal
+关系图 知识图谱 拓扑图 | chart-network graph-hub
+模块 积木 组件 插件 | blocks component puzzle
+容器 容器化 | container
+变量 | variable
+函数 公式 | square-function
+正则表达式 正则 | regex
+二进制 比特 字节 数字化 | binary file-digit
+文本识别 扫描文字 识别文字 ocr | scan-text
+人脸识别 人脸扫描 | scan-face
+语音识别 转录 语音转文字 | mic-audio-lines captions
+故障 异常 错误 漏洞 报错 缺陷 | bug triangle-exclamation-point
+崩溃 宕机 服务器故障 | server-crash
+维修 修复 调试 修理 | wrench screwdriver
+修复漏洞 | bug-off
+工具 工具箱 工具包 | toolbox tool-case
+扳手 | wrench
+锤子 锤头 锤击 | hammer
+螺丝刀 | screwdriver
+齿轮 设置 配置 参数 偏好 | settings cog sliders-horizontal
+调节 调整 滑块 控制 调参 | sliders-horizontal sliders-vertical
+按钮 开关 开启 | toggle-right
+关闭 禁用 关闭开关 | toggle-left
+开机 电源 | power
+关机 断电 停电 | power-off zap-off
+断开连接 拔掉 | unplug
+载入 加载 转圈 等待 | loader-circle hourglass
+机器人手臂 机械臂 机械手 | robot-arm
+聊天机器人 对话模型 | bot-message-square
+对话 聊天 聊天框 交流 沟通 | messages-square message-circle
+问答 提出问题 疑问 问题 问号 | circle-question-mark message-circle-question-mark
+答案 确认 正确 审核通过 验证通过 完成 成功 勾选 | circle-check check
+失败 拒绝 取消 出错 | circle-x x
+警告 告警 注意 风险 危险 | triangle-exclamation-point siren
+禁止 拦截 阻止 | ban
+安全 网络安全 防护 保护 盾牌 | shield-check shield
+防火墙 | brick-wall-shield
+隐私 加密 上锁 保密 密码 锁定 锁 | lock shield-lock
+解锁 | lock-open
+密钥 钥匙 密码钥匙 | key key-round
+指纹 指纹识别 | fingerprint-pattern
+验证 认证 证实 审核 | badge-check shield-check
+身份 身份证 证件 工牌 | id-card id-card-lanyard
+邮件 电子邮件 信封 邮件箱 email | mail
+邮箱 信箱 收件箱 | mailbox inbox
+发邮件 寄出 | mail-send
+发出 发送 纸飞机 | send
+短信 消息 | message-square-text
+电话 拨打 通话 打电话 | phone-call phone
+来电 | phone-incoming
+未接来电 | phone-missed
+联系人 通讯录 | contact book-user
+二维码 二维码图案 | qr-code
+扫码 扫码支付 扫描二维码 | scan-qr-code
+条形码 条码 | barcode
+扫描条码 | scan-barcode
+# 自然、气象、生命与科学
+太空 宇宙 银河 星系 星空 | galaxy orbit
+星球 地球 世界 地球仪 | earth globe
+轨道 公转 环绕 行星 | orbit
+月球 月亮 月光 夜晚 黑夜 夜间 晚上 月牙 | moon moon-star
+日夜 昼夜 | sun-moon
+星星 恒星 星辰 星 | star
+日出 日出时 清晨 早晨 黎明 | sunrise
+日落 傍晚 落日 黄昏 | sunset
+日食 月食 | eclipse
+光线 光照 阳光直射 可见光 | sun
+激光 | laser
+火箭 发射火箭 航天器 飞船 宇宙飞船 | rocket
+卫星 人造卫星 | satellite
+接收器 卫星天线 | satellite-dish
+望远镜 天文 天文观测 | telescope
+双筒望远镜 远眺 | binoculars
+气温 温度 温度计 测温 体温 | thermometer
+升温 高温 炎热 夏天 | thermometer-sun sun
+降温 低温 寒冷 冬天 | thermometer-snowflake snowflake
+冰川 结冰 冰块 冰雪 冰冻 冷冻 雪花 冰 雪 | snowflake
+下雪 大雪 降雪 雪天 暴雪 | cloud-snow snowflake
+下雨 雨里 雨中 降雨 降水 雨滴 雨水 雨天 大雨 暴雨 雨 | cloud-rain droplets
+小雨 毛毛雨 | cloud-drizzle
+雷雨 雷暴 打雷 暴风雨 | cloud-lightning cloud-rain-wind
+冰雹 | cloud-hail
+雾气 大雾 雾霾 迷雾 | cloud-fog haze
+云彩 云层 云朵 云雾 蒸发 水蒸气 云 | cloud cloudy
+阴天 多云 | cloudy cloud-sun
+天气 天气预报 | cloud-sun sun
+彩虹 | rainbow
+台风 狂风 风暴 | wind cloud-rain-wind
+龙卷风 | tornado
+水滴 一滴水 滴水 液滴 水珠 水分 液体 水 | droplet
+凝结 凝聚 水循环 冷凝 | droplets
+海洋 海面 海平面 海上 海浪 大海 水波 波浪 波纹 河流 湖泊 洪水 潮汐 海 waves | waves-horizontal big-wave
+海啸 巨浪 | big-wave
+大坝 水坝 水库 水力发电 水电站 | dam waves-horizontal
+山峰 群山 山脉 高山 大山 登山 山顶 山 | mountain
+雪山 | mountain-snow
+火山 岩浆 火山喷发 | volcano
+石头 岩石 石块 | stone
+树木 森林 树林 林地 | trees tree-deciduous
+大树 树干 树枝 树 | tree-deciduous
+松树 圣诞树 | tree-pine
+椰树 棕榈树 | tree-palm
+叶片 叶子 树叶 绿叶 光合作用 植物 叶 | leaf sprout
+种子 发芽 生长 萌芽 幼苗 嫩芽 芽 | sprout
+开花 花朵 花苞 花瓣 鲜花 花粉 绽放 花 | flower flower-2
+玫瑰 玫瑰花 | rose
+幸运草 四叶草 | clover
+灌木 | shrub
+盆栽 花盆 | plant-pot
+麦子 小麦 农作物 麦穗 粮食 农业 | wheat
+回收 回收利用 可持续 环保 再利用 循环利用 | recycle leaf
+垃圾分类 | trash-leaf recycle
+生态 低碳 绿色能源 | leaf recycle
+气泡 泡泡 泡沫 细胞 微粒 | bubbles
+原子 电子 量子 粒子 核心 原子核 物理 科学 | atom
+基因 遗传 双螺旋 染色体 | dna
+显微镜 微观 观察样本 | microscope
+试管 | test-tube test-tubes
+实验室 实验 化学 研究 烧瓶 | flask-conical flask-round test-tubes
+烧杯 | beaker
+滴管 | pipette
+辐射 放射性 核能 | radiation
+磁铁 磁场 磁力 吸引 | magnet
+人脑 大脑 思考 神经 脑袋 记忆 脑 | brain
+认知 思维 训练模型 | brain-cog
+生物风险 | biohazard
+细菌 微生物 病菌 | germ
+病毒 病毒传播 | virus
+消毒 灭菌 | germ-off virus-off
+# 动物
+猫咪 小猫 橘猫 一只猫 只猫 猫 | cat
+小狗 狗狗 宠物狗 一条狗 条狗 只狗 狗 | dog
+宠物 脚印 爪印 | paw-print
+小鸟 飞鸟 只鸟 鸟 | bird
+鸟巢 鸟屋 | birdhouse
+大熊猫 熊猫 | panda
+兔子 小兔 白兔 兔 | rabbit
+鸭子 小鸭 鸭 | duck
+小鱼 鱼群 条鱼 鱼类 鱼 | fish
+虾仁 龙虾 虾 | shrimp
+乌龟 海龟 龟 | turtle
+蜗牛 | snail
+松鼠 | squirrel
+老鼠 | rat
+虫子 昆虫 | bug worm
+蠕虫 毛毛虫 | worm
+贝壳 海螺 | shell
+羽毛 | feather
+# 商务、传播、金融与物流
+公司 企业 办公楼 写字楼 楼房 大楼 | building building-complex
+城市 都市 街区 社区 小区 | building-complex houses
+银行 政府 法院 机构 金融机构 博物馆 | landmark
+办公室 上班族 工作 职场 业务 商务 招聘 求职 面试 公文包 职业 | briefcase briefcase-business
+简历 求职者 候选人 | file-user
+合同 协议 正式文件 | scroll-text file-pen
+签名 签字 签合同 签署 签约 | signature file-pen-line
+交易 成交 握手 合作 | handshake
+合作伙伴 互助 | heart-handshake
+合同盖章 盖章 印章 | stamp
+证书 资质 执照 | certificate file-badge
+奖章 荣誉 获奖 | award medal
+冠军 胜利 奖杯 夺冠 | trophy
+排名 名次 领奖台 | podium
+皇冠 王冠 第一名 | crown
+目标 靶心 瞄准 目的 达成 | target goal
+旗帜 旗子 终点 红旗 | flag
+里程碑 节点 | milestone
+团队 同事 客户 人群 多人 群体 两个人 | users users-round user-group
+协同 协作 团队协作 | users-collaboration users-round-collaboration
+社交 人际关系 | users-round
+会议 演示 演讲 汇报 幻灯片 ppt | presentation
+看板 任务板 | kanban square-kanban-plus
+任务 待办 待办事项 清单 列表 | list-todo list-checks clipboard-list
+计划 排期 日程 活动日历 | calendar-days calendar-clock
+公告板 便利贴 便签 | sticky-note sticky-notes
+统计 图表 柱状图 数据分析 报表 销量 数据可视化 | chart-column chart-bar chart-no-axes-combined
+条形图 横向柱状图 | chart-bar
+堆叠图 堆积图 | chart-column-stacked chart-bar-stacked
+增长 上涨 增长率 增加 上升 涨价 盈利 增收 | trending-up chart-column-increasing
+下降 下跌 降低 减少 下滑 跌价 亏损 | trending-down chart-column-decreasing
+波动 趋势 折线图 走势 | chart-line trending-up-down
+饼图 占比 比例 分配 百分比 | chart-pie percent
+分布 正态分布 | chart-bell-curve
+坐标 轴 三维坐标 | axis-3d
+散点图 | chart-scatter
+雷达图 | chart-radar
+面积图 | chart-area
+甘特图 进度表 | chart-gantt
+股票 股市 行情 投资 蜡烛图 | chart-candlestick chart-line
+财报 财务报告 分析报告 | file-chart-column-increasing file-chart-line
+账本 表格 电子表格 台账 excel | sheet table file-spreadsheet
+计算器 算账 结算 | calculator
+百分号 利率 折扣 税率 | percent badge-percent
+金钱 钱币 资金 成本 钱 价格 预算 硬币 钱财 收益 收入 现金流 费用 | coins banknote
+钞票 现金 纸币 工资 薪资 薪水 账款 | banknote
+美元 美金 | dollar-sign circle-dollar-sign
+欧元 | euro
+日元 | japanese-yen
+货币 汇率 外汇 | currency
+支付 付款 扣款 信用卡 银行卡 刷卡 | credit-card wallet-cards
+收款 收钱 回款 转账 | hand-coins banknote-arrow-down
+支出 付钱 提现 | banknote-arrow-up
+钱包 余额 | wallet wallet-minimal
+省钱 攒钱 存钱 储蓄 存款 | piggy-bank
+保险箱 保险柜 金库 | vault
+税单 发票 账单 小票 凭证 收据 | receipt receipt-text
+优惠券 促销 | ticket-percent badge-percent
+礼物 礼品 礼盒 赠品 | gift
+商品 产品 实物 包裹 包装 快递 包装盒 打包 物流 货物 | package box
+开箱 拆箱 拆包 开封 | package-open
+签收 已送达 | package-check
+查件 查快递 | package-search
+盒子 箱子 纸箱 纸盒 木箱 包装箱 立方体 方块 | box cuboid
+仓库 库房 货仓 | warehouse
+库存 仓储 堆放 | boxes shelving-unit
+供应链 | boxes-linked truck
+货架 架子 | shelving-unit
+货车 卡车 运送 运输 送货 配送 货运 | truck
+电动卡车 | truck-electric
+厢式货车 面包车 | van
+搬运 手推车 | hand-truck
+叉车 装卸 | forklift
+集装箱 | container
+货轮 货船 海运 | ship-cargo
+购物车 cart | shopping-cart
+加入购物车 加购 | shopping-cart-plus
+购物袋 手提袋 购物 购买 消费 | shopping-bag
+购物篮 | shopping-basket
+网上商城 商城 商店 商家 门店 店铺 小店 超市 电商 | store
+订单 订单号 | receipt-text clipboard-list
+标签 价签 标价 | tag tags
+条款 公平 平衡 权衡 法律 天平 | scale
+法槌 拍卖 裁决 | gavel
+对话框 气泡框 聊天窗口 | message-square message-circle
+提问 发问 | message-circle-question-mark circle-question-mark
+回答 回复消息 | message-square-reply message-circle-reply
+# 交通、旅行与地图
+地图 地形图 | map map-pinned
+经纬度 定位坐标 位置 地点 地址 地标 目的地 标记点 | map-pin locate
+定位 找到 定位器 | locate-fixed locate
+指南针 指南 方向 罗盘 | compass
+导航 导航仪 方位 | navigation
+路线 道路规划 行程 路径 旅程 航线 | route waypoints
+路标 指路牌 | signpost
+道路 马路 公路 高速公路 街道 车道 | road
+桥梁 大桥 桥 | bridge
+交通管制 路锥 | traffic-cone construction
+汽车 轿车 开车 私家车 车子 车辆 车 | car car-front
+出租车 打车 网约车 | car-taxi-front
+方向盘 驾驶 | steering-wheel
+汽油 油价 加油站 燃料 石油 加油 | fuel
+发动机 引擎 马达 | engine
+公交车 公交 巴士 大巴 公共汽车 | bus bus-front
+地铁 有轨电车 轻轨 | tram-front
+火车 列车 铁路 车站 | train-front train-track
+铁轨 轨道交通 | train-track
+高铁 动车 | train-high-speed
+隧道 山洞 | train-front-tunnel
+摩托车 | motorbike
+滑板车 | scooter
+自行车 单车 骑车 骑行 | person-cycling
+拖拉机 | tractor
+房车 | caravan
+缆车 | cable-car
+飞机 客机 机场 航空 航班 | plane
+起飞 出发 | plane-takeoff
+降落 落地 到达 | plane-landing
+机票 登机牌 | tickets-plane
+直升机 | helicopter
+塔台 航站楼 | tower-control
+热气球 | hot-air-balloon
+船只 轮船 游轮 轮渡 小船 船 | ship
+帆船 航海 | sailboat ship-wheel
+船锚 抛锚 | anchor
+船舵 | ship-wheel
+皮划艇 | kayak
+灯塔 | lighthouse
+行李 旅行箱 行李箱 旅行 旅游 | luggage backpack
+行李提取 | baggage-claim
+背包 书包 | backpack
+酒店 住宿 宾馆 旅馆 | hotel
+公园 | park
+露营 营地 帐篷 | tent tent-tree
+登山杖 手杖 | hiking-stick
+摩天轮 | ferris-wheel
+过山车 | roller-coaster
+城堡 | castle
+教堂 | church
+清真寺 | mosque
+# 健康与人物
+人类 一个人 人物 角色 行人 人 | person user
+情侣 牵手 夫妻 伴侣 | persons-holding-hands
+婴儿 宝宝 孩子 儿童 新生儿 | baby
+走路 步行 行走 散步 | person-walking footprints
+跑步 跑动 运动 奔跑 | person-running sport-shoe
+游泳 游泳池 | person-swimming waves-ladder
+身高 高度 | person-height
+坐下 久坐 | person-sitting
+轮椅 无障碍 | person-wheelchair person-wheelchair-mobility
+老年人 老人 | person-walking-cane
+拥抱 张开双臂 | person-arms-spread
+足迹 脚步 | footprints
+爱心 爱情 心形 心脏 心 | heart
+心率 心跳 心电图 心血管 健康 脉搏 | heart-pulse activity
+心碎 失恋 | heart-crack
+关爱 关怀 | hand-heart heart-handshake
+手掌 举手 手势 手 | hand
+拳头 握拳 力量 | hand-fist biceps-flexed
+帮助 援助 帮忙 | hand-helping
+双手合十 祈祷 | hands-folded
+嘴巴 嘴唇 嘴 | mouth
+耳朵 听力 聆听 | ear
+失聪 听不见 | ear-off
+骨头 骨骼 | bone
+骨折 | bone-fracture
+肌肉 健身 锻炼 | biceps-flexed dumbbell
+哑铃 | dumbbell
+体重 重量 称重 | weight
+女性 女人 女生 | venus
+男性 男人 男生 | mars
+男女 性别 | venus-and-mars
+微笑 笑脸 友好 | face-slightly-smiling
+开心 快乐 高兴 大笑 | face-grinning
+难过 伤心 沮丧 | face-slightly-frowning
+生气 愤怒 | face-angry
+平静 中性 | face-neutral
+医院 诊所 医疗 | hospital
+医生 医生问诊 大夫 医师 | user-round-stethoscope
+听诊器 体检 看病 诊断 | stethoscope
+药物 吃药 药品 胶囊 药丸 药片 药 | pill tablets pill-bottle
+药瓶 | pill-bottle
+针筒 针管 注射 疫苗 打针 | syringe
+输液 点滴 | iv-bag
+急救箱 医药箱 | briefcase-medical
+绷带 创可贴 受伤 | bandage
+救护车 急救 | ambulance
+救生圈 救援 | life-buoy
+警报 警笛 警灯 | siren
+灭火器 消防 | fire-extinguisher
+烟雾报警器 | alarm-smoke
+吸烟 香烟 | cigarette
+禁烟 戒烟 | cigarette-off
+# 学习、教育、写作、算术
+教育 学生 大学生 毕业 学习 学历 学位 培训 学员 | graduation-cap book-open
+学校 校园 教室 中学 小学 | school
+大学 学院 | university
+讲台 教学 授课 上课 老师 教师 讲师 | lectern presentation
+图书馆 书架 书库 | library library-big
+借书 书本 一本书 书籍 图书 书 | book
+阅读 看书 读书 翻书 打开书 | book-open book-open-text
+教材 课本 手册 说明书 | book-text
+有声书 听书 | book-audio book-headphones
+查阅 查书 | book-search
+笔记 记笔记 记事本 日记 | notebook notebook-pen notebook-text
+记事 备忘录 | notepad-text
+写字 写作 写稿 编辑 书写 铅笔 笔 | pencil pen-line
+钢笔 笔尖 | pen pen-tool
+标记 荧光笔 重点 | highlighter
+橡皮擦 擦除 | eraser
+标尺 尺寸 尺子 测量 长度 | ruler ruler-dimension-line
+圆规 | drafting-compass
+语言 翻译 外语 双语 | languages
+文本框 字体 文字排版 打字机 | type square-text
+识字 字母 | letters
+数字 数字序列 | numbers
+标题 大标题 | heading-1
+标点 引号 引文 引用 | quote text-quote
+摘要 总结 概括 | summary
+斜体 | italic
+下划线 | underline
+删除线 | strikethrough
+换行 折行 | text-wrap
+居中对齐 | text-align-center
+左对齐 | text-align-start
+右对齐 | text-align-end
+行高 | line-height
+字距 字间距 | letter-spacing
+拼写检查 校对 | spell-check
+文本输入 输入框 | text-cursor-input
+词典 字典 | table-dictionary
+目录页 章节目录 | table-of-contents
+表单 问卷 | form
+投票 选票 | vote
+列表编号 编号 | list-ordered
+勾选框 复选框 | square-check
+加法 加号 相加 | plus circle-plus
+减法 减号 相减 | minus circle-minus
+除法 除号 相除 | divide
+等于 等号 相等 | equal
+约等于 近似 | equal-approximately
+不等于 | equal-not
+无穷 无限 无穷大 | infinity
+求和 总和 求和符号 数学 | sigma
+平方根 开方 | radical
+圆周率 | pi
+角度 夹角 | angle
+切线 | tangent
+直径 | diameter
+半径 | radius
+大括号 | braces
+方括号 | brackets
+圆括号 括号 | parentheses
+# 时间管理、过程和状态
+时间 时钟 钟表 钟面 时针 时间点 延时 | clock
+定时器 秒表 计时 倒计时 时长 耗时 | timer
+超时 时间不足 | clock-exclamation-point
+闹钟 闹铃 起床 | alarm-clock
+沙漏 等候 | hourglass
+截止日期 截止 截止时间 日程表 | calendar-clock
+日历 日期 每天 星期 今天 | calendar calendar-days
+日期范围 周期 每周 | calendar-range
+预约 签到 | calendar-check
+添加日程 | calendar-plus
+往前 向前 下一步 右箭头 向右 | arrow-right
+返回 后退 左箭头 向左 | arrow-left
+上箭头 向上 | arrow-up
+下箭头 向下 | arrow-down
+双向 双向箭头 左右箭头 | arrow-left-right
+左上 | arrow-up-left
+右上 | arrow-up-right
+左下 | arrow-down-left
+右下 | arrow-down-right
+箭头 指向 | arrow-big-right arrow-right
+撤销 撤回 | undo undo-2
+重做 | redo redo-2
+回溯 回到过去 | rotate-ccw-clock
+转动 旋转 顺时针 | rotate-cw
+逆时针 | rotate-ccw
+缩小 | zoom-out
+放大 特写 放大镜头 | zoom-in
+全屏 最大化 | fullscreen maximize
+最小化 | minimize
+压缩尺寸 收缩 缩放 | shrink scaling
+展开 扩展 放大尺寸 | expand
+移动 拖动 位移 | move
+左右移动 | move-horizontal
+上下移动 | move-vertical
+充满电 满电 满格 | battery-full
+低电量 电量不足 亏电 | battery-low battery-exclamation-point
+半电 | battery-medium
+回到首页 主页 首页 | house
+菜单 | menu
+分屏 分栏 双栏 | columns-2
+详情 说明 信息 | info
+# 日常家居、餐饮与衣物
+家具 室内 家居 | sofa armchair
+沙发 | sofa
+椅子 扶手椅 | armchair
+摇椅 | rocking-chair
+床铺 休息 睡眠 睡觉 床 | bed bed-double
+单人床 | bed-single
+衣柜 | wardrobe
+房门 门口 关门 大门 门 | door-closed
+开门 入口 | door-open
+楼梯 | door-stairwell
+上楼 | stairs-arrow-up-right
+下楼 | stairs-arrow-down-left
+电梯 | elevator
+阳台 | balcony
+窗帘 百叶窗 | blinds
+墙壁 墙体 砖墙 | brick-wall
+房屋损坏 地震 | house-crack-ground
+暖气 供暖 加热 | heater
+冷气 空调 通风 | air-vent
+吊灯 | lamp-ceiling
+台灯 书桌灯 | lamp-desk
+壁灯 | lamp-wall-up
+落地灯 | lamp-floor
+灯 灯光 照明 | lamp lightbulb
+一盏灯 点亮 电灯 灯泡 灵感 点子 创意 想法 | lightbulb
+熄灯 关灯 | lightbulb-off
+手电筒 手电 | flashlight
+洗衣机 洗衣服 | washing-machine
+吸尘器 扫地机器人 | robot-vacuum
+拖把 | mop
+洗手液 肥皂 | soap-dispenser-droplet
+擦洗 洗刷 | brush-cleaning
+水龙头 自来水 | faucet
+浴缸 泡澡 | bath
+淋浴 花洒 洗澡 | shower-head
+牙刷 刷牙 | toothbrush
+卫生间 马桶 厕所 | toilet
+镜子 | mirror-round mirror-rectangular
+冰箱 冷藏 | refrigerator
+微波炉 | microwave
+厨房 烹饪 做饭 炒锅 锅 | cooking-pot chef-hat
+厨师 | chef-hat
+餐具 吃饭 餐饮 餐厅 美食 饭店 | utensils utensils-crossed
+筷子 碗 面条 | bowl-chopsticks
+早餐 早饭 | egg-fried croissant coffee
+午饭 晚饭 | utensils cooking-pot
+食物 食品 生鲜 食材 蔬菜 | groceries leafy-green
+咖啡 拿铁 热饮 咖啡杯 茶 | coffee
+水杯 喝水 玻璃杯 饮水 | glass-water
+牛奶 奶瓶 奶制品 | milk
+饮料 汽水 苏打水 可乐 | cup-soda can-soda
+啤酒 | beer
+葡萄酒 红酒 酒杯 酒 | wine bottle-wine
+鸡尾酒 | martini
+苹果 水果 | apple
+香蕉 | banana
+柑橘 橙子 柠檬 | citrus
+芒果 | mango
+樱桃 | cherry
+葡萄 | grape
+牛油果 | avocado
+胡萝卜 萝卜 | carrot
+西兰花 | broccoli
+沙拉 | salad
+坚果 | nut
+豆子 咖啡豆 | bean
+鸡蛋 蛋 | egg
+煎蛋 荷包蛋 | egg-fried
+牛肉 牛排 | beef
+火腿 | ham
+培根 | bacon
+鸡腿 | drumstick
+奶酪 芝士 | cheese
+三明治 | sandwich
+汉堡 | hamburger
+披萨 比萨 | pizza
+面包 羊角包 | croissant
+汤汁 汤 | soup
+蛋糕 生日 生日蛋糕 | cake cake-slice
+甜甜圈 | donut
+甜品 甜点 | dessert cupcake
+糖果 糖 | candy
+棒棒糖 | lollipop
+巧克力 | chocolate-bar
+饼干 | cookie
+冰淇淋 冰激凌 | ice-cream-cone ice-cream-bowl
+冰棍 雪糕 | popsicle
+爆米花 | popcorn
+服装 衣服 衬衫 穿搭 短袖 | shirt
+外套 夹克 | jacket
+眼镜 近视 | glasses
+帽子 棒球帽 | cap
+鞋子 运动鞋 跑鞋 | sport-shoe
+手提包 包包 | handbag
+香水 香水瓶 | perfume-bottle
+护肤品 乳液 | tube-lotion
+雨伞 伞 | umbrella
+遮阳伞 | parasol
+# 设计与图形
+设计 画笔 绘画 画画 美术 艺术 | paintbrush palette
+颜料 调色 调色盘 配色 颜色 色彩 | palette swatch-book
+色卡 色板 | swatch-book
+填色 填充 油漆桶 | paint-bucket
+粉刷 涂漆 | paint-roller
+喷枪 喷漆 | paint-gun
+喷雾 | spray-can
+毛笔 刷子 | brush
+透明 透明度 | opacity
+对比度 黑白 | contrast
+亮度 调亮 | sun-medium
+暗淡 调暗 | sun-dim
+聚光灯 舞台灯 | spotlight
+三维 三维模型 立体 立体图 3d | cuboid axis-3d box
+三维旋转 | rotate-3d
+三维移动 | move-3d
+三维缩放 | scale-3d
+三维文件 | file-axis-3d
+图形 形状 几何 几何图形 | shapes
+矢量 矢量图 锚点 | vector-square vector-polygon
+曲线 贝塞尔曲线 | spline
+网格 格子 九宫格 | grid-3x3 grid-2x2
+四宫格 | grid-2x2
+布局 模板 框架 页面 | layout-template layout-grid
+自由布局 | layout-freeform
+控制面板 仪表板 数据看板 | layout-dashboard
+边框 相框 画框 | frame
+圆形 圆圈 圆 | circle
+圆点 点阵 | dot circle-dot
+虚线圆 虚线圆圈 | circle-dashed
+椭圆 | ellipse
+正方形 方形 | square
+长方形 矩形 | rectangle-horizontal
+圆角矩形 | squircle
+虚线方框 | square-dashed
+三角形 三角 | triangle
+直角三角形 | triangle-right
+菱形 | diamond
+平行四边形 | parallelogram
+五边形 | pentagon
+六边形 蜂巢 | hexagon
+八边形 | octagon
+圆锥 圆锥体 锥体 | cone
+棱锥 金字塔 | pyramid
+长方体 | cuboid
+圆柱体 圆柱 | cylinder
+圆环 环形 | torus
+并集 | squares-unite
+交集 | squares-intersect
+差集 | squares-subtract
+分组 组合 | group combine
+取消分组 | ungroup
+遮罩 套索 | lasso lasso-select
+图钉取消 取消置顶 | pin-off
+图像预览 缩略图 | gallery-thumbnails
+旋转木马 轮播图 | gallery-horizontal
+壁纸 背景图 | wallpaper
+贴纸 | sticker
+折纸 | origami
+拼图 缺口 | puzzle
+# 体育、娱乐、庆祝
+篮球 | basketball
+足球 | football
+棒球 | baseball
+网球 | tennis-ball
+排球 | volleyball
+乒乓球 | table-tennis
+羽毛球 | shuttlecock
+橄榄球 | rugby-ball
+高尔夫 高尔夫球 | golf-ball
+保龄球 | bowling
+冰球 曲棍球 | hockey-stick
+滑冰 冰鞋 | ice-skate
+拳击 拳套 | boxing-glove
+钓鱼 鱼竿 | fishing-rod fishing-hook
+口哨 哨子 | whistle
+国际象棋 棋子 | chess-knight chess-rook chess-pawn
+王后 皇后 | chess-queen
+国王 | chess-king
+扑克牌 牌组 卡牌 | playing-cards playing-cards-fan
+骰子 随机 概率 | dices dice-6
+黑桃 | spade
+梅花牌 | club
+玩具 玩具积木 | toy-brick
+鬼魂 幽灵 | ghost
+骷髅 骨架 | skull
+剑 宝剑 | sword
+战斗 对决 | swords
+弓箭 射箭 箭 | bow-arrow
+奖牌 金牌 | medal
+宝石 钻石 | gem
+丝带 缎带 | ribbon
+派对 庆祝 礼花 烟花 | party-popper balloon
+气球 | balloon
+魔法棒 魔杖 | wand wand-sparkles
+# 建造与制造
+施工 建造 工地 | construction hard-hat
+安全帽 头盔 | hard-hat
+螺丝 螺丝钉 | screw
+螺栓 | bolt
+电钻 钻孔 | drill
+铁砧 | anvil
+斧头 | axe
+铲子 铁锹 | shovel
+挖掘 镐头 | pickaxe
+桶 木桶 油桶 | barrel
+木栅栏 栅栏 围栏 | fence
+工具刀 小刀 | pocket-knife
+碎纸机 销毁 | shredder
+传送带 | briefcase-conveyor-belt
+施工地块 地块 土地 | land-plot
+拼装 组装 装配 | blocks wrench robot-arm
+零件 零部件 机械 | cog component
+自动生产 智能制造 | robot-arm factory
+# 状态词，优先于同词的基础名词
+文件已保存 保存成功 | save-check
+文件校验 文件通过 | file-check
+文件加密 加密文件 | file-lock
+文件损坏 异常文件 | file-exclamation-point
+加密文件夹 | folder-lock
+共享文件夹 | folder-users
+网络文件夹 | folder-network
+服务器设置 | server-cog
+新增服务器 | server-plus
+打开邮件 | mail-open
+邮件已读 | mail-check
+消息已读 | message-circle-check
+静音通知 关闭提醒 | bell-off
+账号安全 身份保护 | user-shield
+锁定账户 账户锁定 | user-lock
+用户认证 | user-check
+删除用户 | user-minus
+统计表 | file-chart-column
+保存全部 | save-all
+云端完成 上传成功 | cloud-check
+数据校验 | database-check
+导入数据 添加数据 | database-plus
+清空数据 删除数据 | database-minus
+电量告急 | battery-exclamation-point
+
+# 英文短语和旧名。产品商标不映射为官方标识。
+home homes residence household | house
+smart-phone mobile-phone cell-phone | smartphone
+devices | monitor-smartphone
+cloud-computing | cloud server
+computing processor | cpu
+graphics-card graphics-processor | gpu
+artificial-intelligence machine-learning deep-learning neural-network neural-net model inference | brain-circuit cpu-ai bot
+robot robotics robots | bot robot-arm
+automation pipeline flowchart | workflow diagram-flow-horizontal
+people team teamwork | users
+human individual | person user
+student | graduation-cap
+doctor | user-round-stethoscope
+teacher | lectern
+science research | microscope flask-conical
+health heartbeat | heart-pulse
+stars | star galaxy
+planet world | earth
+tree | tree-deciduous
+forest | trees
+rain raining rainfall | cloud-rain
+clouds | cloudy
+snow | cloud-snow
+water | droplet
+ocean sea | waves-horizontal
+plant seed | sprout
+wind-turbine wind-power | wind
+solar-energy solar-power | solar-panel sun
+electricity energy power-grid | zap utility-pole
+car-charger | ev-charger
+data | database
+data-center | server
+money price cost | coins
+bank | landmark
+finance | chart-candlestick coins
+office city | building
+transport delivery shipping | truck
+shop | store
+growth | trending-up
+chart bar-chart analytics | chart-column
+pie-chart | chart-pie
+line-chart | chart-line
+time | clock
+hour | clock
+date | calendar
+food | utensils
+photo picture | image
+photos pictures | images
+movie | film
+video-editing editing edit | scissors clapperboard
+video-camera | video camcorder
+subtitles closed-captions | captions closed-caption
+audio sound | audio-lines
+microphone voice | mic
+text document | file-text
+chat | messages-circle
+question | circle-question-mark
+answer | message-square-reply
+warning alert-triangle | triangle-exclamation-point
+success check-circle | circle-check
+error | circle-x
+security | shield-check

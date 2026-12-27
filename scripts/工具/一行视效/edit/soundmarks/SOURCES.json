@@ -1,0 +1,10 @@
+{
+  "repo": "https://github.com/BryceOB13/cutscene",
+  "revision": "f1b011dd253f25dcd2048ab1198321e6c3de7fa5",
+  "blobs": {
+    "src/cutscene/core/beats.py": "45cf6b5d0c44da6eae5a2f4a6d7bed877667f402",
+    "LICENSE": "e8f4a6845d43bfe1c27681d8f40014b3dc8998d0"
+  },
+  "license": "MIT",
+  "scope": "onset.py: _onset_envelope, SR, HOP, NFFT, FPS, LEAD. Local silence / short sample handling. No media."
+}

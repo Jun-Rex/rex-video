@@ -1,0 +1,31 @@
+{
+  "project": "IPedrax/CraftVideo",
+  "repository": "https://github.com/IPedrax/CraftVideo",
+  "commit": "11b92d26a32cd85af0358bfa38f61c9448d6ce30",
+  "commit_date_utc": "2026-10-14T03:27:30Z",
+  "version_at_commit": "1.8.0",
+  "license": "MIT",
+  "license_file": "LICENSE.CraftVideo",
+  "copyright": "Copyright (c) 2026 IPedrax",
+  "files": [
+    {
+      "file": "skills/craft-video/scripts/anchors.py",
+      "url": "https://github.com/IPedrax/CraftVideo/blob/11b92d26a32cd85af0358bfa38f61c9448d6ce30/skills/craft-video/scripts/anchors.py#L27-L29",
+      "sha256": "357fd78140e08bb144709002d1e3264b65c51a278c9016d9b2bba9defcbcbf14",
+      "use": "find_all 逐字复用。Rex Video 以保留中文的字符流定位跨行台词，以原字幕时码复核跨度。"
+    },
+    {
+      "file": "skills/craft-video/scripts/find_clips.py",
+      "url": "https://github.com/IPedrax/CraftVideo/blob/11b92d26a32cd85af0358bfa38f61c9448d6ce30/skills/craft-video/scripts/find_clips.py#L71-L72",
+      "sha256": "312dc90cd8688ba4bc14c4c9c96867b94a4539aaac5213a4fccb96d1fd282e57",
+      "use": "overlap 保留按较短区间归一化公式，改为独立两行，核对事件与素材取段。参考 validate 检查语句边界，不吸附、不覆盖原答。"
+    },
+    {
+      "file": "LICENSE",
+      "url": "https://github.com/IPedrax/CraftVideo/blob/11b92d26a32cd85af0358bfa38f61c9448d6ce30/LICENSE",
+      "sha256": "b22108a358a36ffd5fb20374e1de44b56056f24edc8b4ad0afe65db58f5b3e9a",
+      "use": "原文保存。"
+    }
+  ],
+  "assets": []
+}

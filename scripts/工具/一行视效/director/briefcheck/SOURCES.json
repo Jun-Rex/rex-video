@@ -1,0 +1,37 @@
+{
+  "project": "cutscene",
+  "repository": "https://github.com/BryceOB13/cutscene",
+  "commit": "f1b011dd253f25dcd2048ab1198321e6c3de7fa5",
+  "commit_date_utc": "2026-12-03T23:57:30Z",
+  "version_at_commit": "0.1.0.dev0",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2026 Bryce Bailey",
+  "license_file": "LICENSE.cutscene",
+  "files": [
+    {
+      "file": "src/cutscene/core/checks/base.py",
+      "url": "https://github.com/BryceOB13/cutscene/blob/f1b011dd253f25dcd2048ab1198321e6c3de7fa5/src/cutscene/core/checks/base.py",
+      "sha256": "c933f9a9c9fc29f452a9abcd832d2637e4eeeb16c1e1931e1b6c03269ba642b5",
+      "use": "Lines 295–300, contains_sequence, copied verbatim into check.py to compare complete caption strings in playback order."
+    },
+    {
+      "file": "src/cutscene/core/checks/brief.py",
+      "url": "https://github.com/BryceOB13/cutscene/blob/f1b011dd253f25dcd2048ab1198321e6c3de7fa5/src/cutscene/core/checks/brief.py",
+      "sha256": "2782b2ba87153eecfac361127c93fe9748cc98e484c14473e09033f6f374d405",
+      "use": "Read for design context only. Chinese intent detection and Rex Video plan comparison written locally."
+    },
+    {
+      "file": "LICENSE",
+      "url": "https://github.com/BryceOB13/cutscene/blob/f1b011dd253f25dcd2048ab1198321e6c3de7fa5/LICENSE",
+      "sha256": "55c2f6500f810836bdfc37734bb6110f8992b29177f799a3f27ceb39b2e4f7fe",
+      "use": "Verbatim local copy in LICENSE.cutscene."
+    },
+    {
+      "file": "LICENSE-MEDIA.md",
+      "url": "https://github.com/BryceOB13/cutscene/blob/f1b011dd253f25dcd2048ab1198321e6c3de7fa5/LICENSE-MEDIA.md",
+      "sha256": "49963d507197571e63d253e711cbb275b9ed88a6dadb56911fa835b03380e0f1",
+      "use": "Review only. CC BY-NC-ND 4.0 sample media excluded."
+    }
+  ],
+  "assets": []
+}

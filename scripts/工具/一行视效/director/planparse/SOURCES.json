@@ -1,0 +1,37 @@
+{
+  "project": "josdejong/jsonrepair",
+  "repository": "https://github.com/josdejong/jsonrepair",
+  "version_at_commit": "3.15.0",
+  "commit": "4a80ed87fb1155db064945bc2aa4f6b4f4e89c27",
+  "commit_date_utc": "2026-07-03T17:43:47Z",
+  "license": "ISC",
+  "license_file": "LICENSE.jsonrepair",
+  "copyright": "Copyright (c) 2020-2026 by Jos de Jong",
+  "files": [
+    {
+      "file": "src/regular/jsonrepair.ts",
+      "url": "https://github.com/josdejong/jsonrepair/blob/4a80ed87fb1155db064945bc2aa4f6b4f4e89c27/src/regular/jsonrepair.ts#L361-L408",
+      "sha256": "e349f665e137b39cf4cbe63d09b5010e12821808229c3d7a1447681b72815c45",
+      "use": "参考 parseArray 的逐项读取和缺逗号识别改写 _Scan.rows。限定相邻结构化行，新增行首方括号、原文坐标与行结构校验。不修补值、字符串或末尾。原版另作离线对照。"
+    },
+    {
+      "file": "src/utils/JSONRepairError.ts",
+      "url": "https://github.com/josdejong/jsonrepair/blob/4a80ed87fb1155db064945bc2aa4f6b4f4e89c27/src/utils/JSONRepairError.ts",
+      "sha256": "1bc184df859ed4b3cf552f59994cd8ad0becf0ebc6daa56fc93915109ea6c031",
+      "use": "仅用于本地对照上游解析器。"
+    },
+    {
+      "file": "src/utils/stringUtils.ts",
+      "url": "https://github.com/josdejong/jsonrepair/blob/4a80ed87fb1155db064945bc2aa4f6b4f4e89c27/src/utils/stringUtils.ts",
+      "sha256": "10f98f711b16e371e331905028c671532129991c226e7aae73521eb51db9c8b5",
+      "use": "仅用于本地对照上游解析器。"
+    },
+    {
+      "file": "LICENSE.md",
+      "url": "https://github.com/josdejong/jsonrepair/blob/4a80ed87fb1155db064945bc2aa4f6b4f4e89c27/LICENSE.md",
+      "sha256": "fd50f5abb7eeb614c8d1293b9f239a5238d7536e3a9a9a8929a082c82d12b3fd",
+      "use": "完整许可原文。"
+    }
+  ],
+  "assets": []
+}

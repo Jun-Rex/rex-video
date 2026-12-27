@@ -1,0 +1,80 @@
+{
+  "weights": {
+    "model": "Systran/faster-whisper-large-v3",
+    "revision": "edaa852ec7e145841d8ffdb056a99866b5f0a478",
+    "source": "https://huggingface.co/Systran/faster-whisper-large-v3/tree/edaa852ec7e145841d8ffdb056a99866b5f0a478",
+    "redistributed": false,
+    "license": "本机快照未附权重许可，未联网复核，仅调用既有本地副本，不分发。",
+    "sha256": {
+      "model.bin": "69f74147e3334731bc3a76048724833325d2ec74642fb52620eda87352e3d4f1",
+      "config.json": "a9306624f5ec14270a014b647e5c316b6e03a662c369758d1b90697a7b0655b9",
+      "vocabulary.json": "c69260f2ab26d659b7c398f9a2b2b48ed0df16c3b47d7326782fd9cba71690c1",
+      "preprocessor_config.json": "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711",
+      "tokenizer.json": "6d8cbd7cd0d8d5815e478dac67b85a26bbe77c1f5e0c6d76d1ce2abc0e5f21ca"
+    }
+  },
+  "scope": "本地现有依赖。版本、文件指纹与许可信息以安装包和本机快照为据，链接仅为上游定位。本次未从网上取代码或模型，未把运行时或权重放进工程。",
+  "local": {
+    "origin": "工具/流程脚本/transcribe.py",
+    "revision": "4090d5974aeabea1e7baa8384bb06a136e8c0610",
+    "sha256": "78d1688f7d34b70e6ffbb2bc0e4a699a80c2f7971403e9dfe93f2855f3f1715c",
+    "adaptation": "复用宿主机.py 的现有路径和本地转写格式、16 kHz 解码、中文 VAD 与词级时间。新增 CPU 限流、固定权重校验、禁网、遥测关闭、视频起点、可编辑 SRT、标识和回执。"
+  },
+  "runtime": [
+    {
+      "name": "faster-whisper",
+      "version": "1.2.1",
+      "source": "https://github.com/SYSTRAN/faster-whisper",
+      "license": "MIT",
+      "notice": "LICENSE.faster-whisper",
+      "modified": false,
+      "sha256": {
+        "transcribe.py": "5d5ffb00018561d3d529b2c72e1d9f5fff055bea725f3cccc7c6c67f5cc8ffe4",
+        "vad.py": "37a9c774aefdd3162d936b896c8dcf5571b2ed938d65bffecfd631770049a18d",
+        "LICENSE": "af6798135e729f8aa6c853936d037dfdea449734d26b8ea6a89805fca758c0d5"
+      }
+    },
+    {
+      "name": "Silero VAD",
+      "file": "faster_whisper/assets/silero_vad_v6.onnx",
+      "source": "https://github.com/snakers4/silero-vad",
+      "license": "使用随包既有模型，未单独核其权重条款，不分发。",
+      "sha256": "4cbf549b8326f60f80f2536d9eefeb450a9abe83365a098031c89719f1be17d2"
+    },
+    {
+      "name": "CTranslate2",
+      "version": "4.4.0",
+      "source": "https://github.com/OpenNMT/CTranslate2",
+      "license": "MIT，来自本机包 METADATA，安装包中未见单列许可全文。",
+      "modified": false,
+      "sha256": {
+        "libctranslate2.4.4.0.dylib": "d70d880b8093636b600fcf6652f526e7dc01ba44f036f30e481aef9c89e1a15c"
+      }
+    },
+    {
+      "name": "ONNX Runtime",
+      "version": "1.29.0",
+      "source": "https://github.com/microsoft/onnxruntime",
+      "license": "MIT",
+      "notice": "LICENSE.onnxruntime",
+      "modified": false,
+      "sha256": {
+        "onnxruntime_pybind11_state.so": "feb3f4c0d3b4fd2058a6f69d62fe49ce744ea16c696dd0024cf8ceb8ddb843cd",
+        "LICENSE": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"
+      }
+    },
+    {
+      "name": "FFmpeg / ffprobe",
+      "version": "9.0.1",
+      "source": "https://ffmpeg.org/",
+      "license": "本机独立命令，构建开启 GPL 与 version3，未复制或分发。"
+    },
+    {
+      "name": "NumPy",
+      "version": "2.2.6",
+      "source": "https://github.com/numpy/numpy",
+      "license": "本机 Python 依赖，未复制或分发。"
+    }
+  ],
+  "assets": "本目录没有录音、画面、转写样本或模型。输入素材与识别正文按授权仅在本机处理。"
+}

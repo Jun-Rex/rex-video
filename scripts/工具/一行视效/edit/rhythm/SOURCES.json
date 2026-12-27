@@ -1,0 +1,25 @@
+[
+  {
+    "repo": "https://github.com/BryceOB13/cutscene",
+    "revision": "f1b011dd253f25dcd2048ab1198321e6c3de7fa5",
+    "license": "MIT",
+    "notice": "LICENSE.cutscene",
+    "files_sha256": {
+      "src/cutscene/core/beats.py": "5eec54c01e3758014a40a2a7686189b6e9a4381ac84ba918297d0317f25767c5",
+      "LICENSE": "55c2f6500f810836bdfc37734bb6110f8992b29177f799a3f27ceb39b2e4f7fe"
+    },
+    "scope": "调用 ../soundmarks/onset.py 改编的 _onset_envelope 和时钟常数。自写局部峰选择和能量门限。未复制音频、节拍网格或样片。"
+  },
+  {
+    "repo": "https://github.com/jiaaro/pydub",
+    "version": "v0.25.1",
+    "revision": "2c8a1034951ea2d210be9057927bc1ff699c4ffc",
+    "license": "MIT",
+    "notice": "LICENSE.pydub",
+    "files_sha256": {
+      "pydub/silence.py": "17a315d1595a3ba9adba2b232c692cfd447e1959b33b5bfceff34abf3c11737d",
+      "LICENSE": "ae856536224cc7a389e968771fc5f259814bdd0da63539cf72282adbaef6897a"
+    },
+    "scope": "detect.py 的 quiet_ranges 改编自 detect_silence。用 NumPy 前缀和替换 AudioSegment 的逐块 RMS，保留末窗口和重叠静音区合并逻辑。无第三方媒体。"
+  }
+]

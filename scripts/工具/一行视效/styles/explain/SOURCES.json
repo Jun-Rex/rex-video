@@ -1,0 +1,61 @@
+[
+  {
+    "type": "code",
+    "name": "d3-interpolate",
+    "version": "3.0.1",
+    "repository": "https://github.com/d3/d3-interpolate",
+    "commit": "6562b85040f7a9b96efe49b54a77eb6fceafa1c1",
+    "license": "ISC",
+    "checked": "2026-12-27",
+    "changes": "Adapted src/zoom.js to Math hyperbolic functions and immutable camera tracks. Omitted default exports, setters and durations. See LICENSE-d3-interpolate.",
+    "files": [
+      {
+        "path": "src/zoom.js",
+        "url": "https://raw.githubusercontent.com/d3/d3-interpolate/6562b85040f7a9b96efe49b54a77eb6fceafa1c1/src/zoom.js",
+        "sha256": "5a1261f0ff5cd30192cdcb2cbd437b996f9edf475b3b634882b5662146d5c2bc"
+      },
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/d3/d3-interpolate/6562b85040f7a9b96efe49b54a77eb6fceafa1c1/LICENSE",
+        "sha256": "e008c5e25a6be382593089c29bfabbc553c6378eee02895aec46ce396cc404ee"
+      }
+    ]
+  },
+  {
+    "type": "assets",
+    "name": "Lucide",
+    "version": "1.96.0",
+    "repository": "https://github.com/lucide-icons/lucide",
+    "commit": "92e9f3192b35c5ef10375626234e68bf29afde52",
+    "license": "Lucide ISC and Feather-derived icons MIT. See LICENSE.lucide.",
+    "checked": "2026-12-27",
+    "changes": "Four previews use the path data converted by assets/glyphs/build.py. Caller-injected icon paths have their individual hashes in assets/glyphs/SOURCES.json. Runtime resamples strokes into moving points.",
+    "files": [
+      {
+        "path": "icons/camera.svg",
+        "url": "https://raw.githubusercontent.com/lucide-icons/lucide/92e9f3192b35c5ef10375626234e68bf29afde52/icons/camera.svg",
+        "sha256": "ebbb3178dd80dfd942770a2237fe7bfc3515c55c7daa9d3666933a656d2790e3"
+      },
+      {
+        "path": "icons/mic.svg",
+        "url": "https://raw.githubusercontent.com/lucide-icons/lucide/92e9f3192b35c5ef10375626234e68bf29afde52/icons/mic.svg",
+        "sha256": "9b940cd735d1ffa270ba670c4e677d9a09400f3fa81d6b3f405b12a3b67a59a8"
+      },
+      {
+        "path": "icons/captions.svg",
+        "url": "https://raw.githubusercontent.com/lucide-icons/lucide/92e9f3192b35c5ef10375626234e68bf29afde52/icons/captions.svg",
+        "sha256": "dce672b1091a824cf8180dd6abcf4776b01066734d70ffae671d97272f68c176"
+      },
+      {
+        "path": "icons/clapperboard.svg",
+        "url": "https://raw.githubusercontent.com/lucide-icons/lucide/92e9f3192b35c5ef10375626234e68bf29afde52/icons/clapperboard.svg",
+        "sha256": "e4d78946cda7812f13c431c68b6d4d0077a92217c7f468667a203f237e247d7e"
+      },
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/lucide-icons/lucide/92e9f3192b35c5ef10375626234e68bf29afde52/LICENSE",
+        "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+      }
+    ]
+  }
+]

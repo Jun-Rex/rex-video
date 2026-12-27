@@ -1,0 +1,29 @@
+{
+  "pack": "KayKit Medieval Hexagon Pack 1.0",
+  "credit": "Kay Lousberg",
+  "license": "CC0-1.0",
+  "commit": "84fa4e91af6a88989be7c99e0891cede11f2ca38",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0/tree/84fa4e91af6a88989be7c99e0891cede11f2ca38/addons/kaykit_medieval_hexagon_pack/Assets/gltf/",
+  "sha256": {
+    "buildings/red/building_home_A_red.gltf": "158bcb4149f4d6db461774d7bd67d264262f30145762eddd0a8def8be292286c",
+    "buildings/red/building_home_A_red.bin": "5d527ca5908c1bbbe80ffbd9443135e9387654bf2187a94796d018d00c6c5726",
+    "buildings/red/building_home_B_red.gltf": "0c43594d4fd7eadf098de4189414764476b18cfbc6ea6c695c1dda01c768fffe",
+    "buildings/red/building_home_B_red.bin": "4267fe933fff7c58649368f5273346908ad0b5300278e5faa9e923a524fd5c40",
+    "buildings/red/building_windmill_red.gltf": "0a32ab29ec4a424e0a272e4116d0d5c471336c6a32470fa5599928eb67944983",
+    "buildings/red/building_windmill_red.bin": "2fa075b2a19a5c8811db95cb8e36402fda881e894de280bc424f33a1562f6dd5",
+    "decoration/nature/tree_single_A.gltf": "ac913af6eaed6f15d26a2b75a877aa8dd10de90f26298f3f953abad86a4b4606",
+    "decoration/nature/tree_single_A.bin": "437deac68f35338bb309b01e4d346dd4be37557d7a2f033d04765f63e1b88825",
+    "decoration/nature/tree_single_B.gltf": "1c038591301947c485937e9fdbab182c813ef32df48c02fad3daeb2f1f0421e0",
+    "decoration/nature/tree_single_B.bin": "c6a7423ce62f61216f7d8c77e1bd1d8665cbbee59718e59e0e42485f9acfca36",
+    "decoration/nature/cloud_small.gltf": "581f5a9227488ef1b377c527764bd8f009d670bf229def04460e569ad8c46684",
+    "decoration/nature/cloud_small.bin": "5d3bb56004b2a5535e2f9594b33df95cb9509bef2cf6da39fd9042a2336939b6",
+    "decoration/nature/rock_single_A.gltf": "ddf307987fb18aa8e7594bb399de3943e497b50bc01aae0e7292a38418944915",
+    "decoration/nature/rock_single_A.bin": "0f038d45b8df2c9efa034e5d3c3635a475a2683e2e741aa9a0cd197c5689e2ce",
+    "decoration/nature/rock_single_C.gltf": "4cbf4a67fa176d2374b4863348fddf7879b892e612dd455ad14173f17172d45b",
+    "decoration/nature/rock_single_C.bin": "7d63c76a9f576bda17a63c77d8f7c9f617e11ed57e3459d9c8d5da7ebdf0b8f1",
+    "decoration/nature/mountain_B.gltf": "367b785733d37cb2714f65ba5ceb182e1c2209fafb81b7ad41ba773564cb6915",
+    "decoration/nature/mountain_B.bin": "b6af8ac3e6e2df676f9535ee55f49cf792658534e112fe173e52b2bbcfc7d4ac",
+    "buildings/red/hexagons_medieval.png": "5301a06866ba3be68dcc14cc429bd6d0f69004b72884283715d7e233f2e9782e"
+  },
+  "license_sha256": "881e50d3629fba90629bedc65e9e6f47cfab3609598c296dcb7f70ea83174360"
+}

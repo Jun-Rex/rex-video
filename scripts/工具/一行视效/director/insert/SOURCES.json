@@ -1,0 +1,32 @@
+{
+  "project": "IPedrax/CraftVideo",
+  "repository": "https://github.com/IPedrax/CraftVideo",
+  "commit": "11b92d26a32cd85af0358bfa38f61c9448d6ce30",
+  "commit_date_utc": "2026-10-14T03:27:30Z",
+  "version_at_commit": "1.8.0",
+  "license": "MIT",
+  "license_file": "LICENSE.CraftVideo",
+  "copyright": "Copyright (c) 2026 IPedrax",
+  "files": [
+    {
+      "file": "skills/craft-video/scripts/anchors.py",
+      "url": "https://github.com/IPedrax/CraftVideo/blob/11b92d26a32cd85af0358bfa38f61c9448d6ce30/skills/craft-video/scripts/anchors.py#L27-L29",
+      "sha256": "357fd78140e08bb144709002d1e3264b65c51a278c9016d9b2bba9defcbcbf14",
+      "use": "调用 Rex Video director/storybeat/check.py 中已保留的 find_all。规范化字幕和原句中的显式锚点，核对该位置和目标画面描述。"
+    },
+    {
+      "file": "skills/craft-video/scripts/find_clips.py",
+      "url": "https://github.com/IPedrax/CraftVideo/blob/11b92d26a32cd85af0358bfa38f61c9448d6ce30/skills/craft-video/scripts/find_clips.py#L71-L72",
+      "sha256": "312dc90cd8688ba4bc14c4c9c96867b94a4539aaac5213a4fccb96d1fd282e57",
+      "use": "调用 Rex Video director/storybeat/check.py 中已保留的 overlap。把已选择插镜的邻近画面设为主轨保留区，拒绝连续覆盖。"
+    },
+    {
+      "file": "LICENSE",
+      "url": "https://github.com/IPedrax/CraftVideo/blob/11b92d26a32cd85af0358bfa38f61c9448d6ce30/LICENSE",
+      "sha256": "b22108a358a36ffd5fb20374e1de44b56056f24edc8b4ad0afe65db58f5b3e9a",
+      "use": "原文保存。"
+    }
+  ],
+  "assets": [],
+  "local": "应用 Rex Video assemble.compile_edit 的真实时间轴与 SRT，限制场记素材编号、时长、内容摘要和本机目录，输出 broll 清单。只调用已装的本机 FFmpeg 外部程序，另见 edit/broll/SOURCES.json。没有引入其他软件、模型、音频或图像资产。"
+}

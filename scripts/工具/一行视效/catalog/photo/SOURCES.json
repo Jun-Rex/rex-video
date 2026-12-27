@@ -1,0 +1,30 @@
+[
+  {
+    "type": "code",
+    "name": "smartcrop.js",
+    "version": "2.0.5",
+    "repository": "https://github.com/jwagner/smartcrop.js",
+    "commit": "0e207ed910625f91b07d35865c71a9621a63ebdb",
+    "commit_date": "2024-03-16",
+    "checked": "2026-12-27",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2016 Jonas Wagner (LICENSE). Copyright (C) 2018 Jonas Wagner (smartcrop.js).",
+    "license_file": "LICENSE.smartcrop",
+    "license_url": "https://github.com/jwagner/smartcrop.js/blob/0e207ed910625f91b07d35865c71a9621a63ebdb/LICENSE",
+    "license_sha256": "6b47d7386186f2e127cbe6e85eec5db5082bb7316ae5cfdb98e1ea638498bb07",
+    "files": [
+      {
+        "path": "smartcrop.js",
+        "url": "https://raw.githubusercontent.com/jwagner/smartcrop.js/0e207ed910625f91b07d35865c71a9621a63ebdb/smartcrop.js",
+        "sha256": "fbc74cd1edd245b335af2404b5b55e29dca3f0c22053a4b6027df1ae05c340c7"
+      },
+      {
+        "path": "package.json",
+        "url": "https://raw.githubusercontent.com/jwagner/smartcrop.js/0e207ed910625f91b07d35865c71a9621a63ebdb/package.json",
+        "sha256": "44302338a6ba8a1cc1e4b05d7c2aa3fbf5af148f965cbe1960f021fe7880fb6c"
+      }
+    ],
+    "changes": "移植 edgeDetect、saturationDetect、downSample、score、importance 到 still.py 的 anchor。改用 Pillow 灰度、128 方形采样、4×4 单元、9×9 候选中心和微弱中心偏好。去掉肤色、外部加权和裁切，改作摄影机锚点。取景窗交集、柔焦、透明底、缓动和输出由 Rex Video 实现。",
+    "assets": "未引用上游样片、图片、模型或音乐。工作时只读取调用方允许的本地素材。"
+  }
+]

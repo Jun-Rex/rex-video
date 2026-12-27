@@ -1,0 +1,8 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+if [ -n "${TMPDIR_VFX:-}" ]; then
+  export TMPDIR="$TMPDIR_VFX"
+  mkdir -p "$TMPDIR"
+fi
+exec node entry.mjs "$@"

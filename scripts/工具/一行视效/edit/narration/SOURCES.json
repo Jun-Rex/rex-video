@@ -1,0 +1,27 @@
+{
+  "integration": "使用标准库编写独立本地合成进程，仅显式请求时调用已安装的 eSpeak NG。未分发动态库、词典、真人声音或音频素材。",
+  "runtime": {
+    "repo": "https://github.com/espeak-ng/espeak-ng",
+    "version": "1.52.0",
+    "revision": "4870adfa25b1a32b4361592f1be8a40337c58d6c",
+    "license": "GPL-3.0-or-later",
+    "notice": "LICENSE.espeak-ng",
+    "files_sha256": {
+      "COPYING": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "README.md": "765e894f83a47e2d003bd2256e86d1ae412e6e0078c3092d66ece293b051e278",
+      "src/include/espeak-ng/speak_lib.h": "3218ca1573c58f0191830425ca2ebc823f63895de5967b0d1dced987830bfdce",
+      "espeak-ng-data/lang/sit/cmn": "a130a38e3b622735c2401cb37f6719f46995e84a133729185cef9a543ec0b072"
+    },
+    "tested_host": {
+      "package": "espeakng-loader 0.2.4, existing installation only",
+      "library_sha256": "bb635eee1ee9c456f4a5cf06fb6cb352ecdd4d61e1951743b423ef22bb57f470",
+      "cmn_dict_sha256": "2a41ddab7213d0284a984def6b40c72cbc40b346d3220db08c6ae324f46d59aa",
+      "cmn_configuration_matches_upstream": true
+    },
+    "scope": "cmn.py 依据公开 API 用 ctypes 连接本机标准普通话，使用同步取样回调，关闭 SSML 和音素标记，不导入第三方 Python 包。cmn.py 按 GPL-3.0-or-later 提供。只验证本机内部运行，未核跨平台分发。"
+  },
+  "excluded": {
+    "source": "https://www.apple.com/legal/sla/docs/macOS27.pdf#page=3",
+    "scope": "macOS 27 第 2.F 节。系统声音仅限个人非商业项目，本功能未调用 say、个人声音或其他 Apple 语音服务。"
+  }
+}

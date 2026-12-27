@@ -1,0 +1,80 @@
+[
+  {
+    "repository": "pixijs/filters",
+    "revision": "bbad64db7384b166315612aa7babdf27afc891b0",
+    "date": "2026-12-07T01:56:18Z",
+    "origin": "https://raw.githubusercontent.com/pixijs/filters/bbad64db7384b166315612aa7babdf27afc891b0/LICENSE",
+    "sha256": "d554721b2cd409d9bc075d743bb34f960e05ba55de1818a62fa60caf21ca6188",
+    "file": "LICENSE",
+    "included": "licenses/PixiFilters-MIT",
+    "link": "https://github.com/pixijs/filters/blob/bbad64db7384b166315612aa7babdf27afc891b0/LICENSE"
+  },
+  {
+    "repository": "pixijs/filters",
+    "revision": "bbad64db7384b166315612aa7babdf27afc891b0",
+    "date": "2026-12-07T01:56:18Z",
+    "origin": "https://raw.githubusercontent.com/pixijs/filters/bbad64db7384b166315612aa7babdf27afc891b0/src/crt/crt.frag",
+    "sha256": "c6b38219c4520ad6df4a2b9290c106bf9d1feb40a07070ba394ee3c33a28a58a",
+    "file": "src/crt/crt.frag",
+    "license": "licenses/PixiFilters-MIT",
+    "adapted": "将扫描线、噪点、暗角改为静态四行扫描周期和随时间变化的亮度颗粒。",
+    "destination": "looks.py",
+    "link": "https://github.com/pixijs/filters/blob/bbad64db7384b166315612aa7babdf27afc891b0/src/crt/crt.frag"
+  },
+  {
+    "repository": "pixijs/filters",
+    "revision": "bbad64db7384b166315612aa7babdf27afc891b0",
+    "date": "2026-12-07T01:56:18Z",
+    "origin": "https://raw.githubusercontent.com/pixijs/filters/bbad64db7384b166315612aa7babdf27afc891b0/src/rgb-split/rgb-split.frag",
+    "sha256": "c1c4effbf41bdb1263feba13b993ad6146bc94f4156c1bb696a3de1d1d348a53",
+    "file": "src/rgb-split/rgb-split.frag",
+    "license": "licenses/PixiFilters-MIT",
+    "adapted": "将 RGB 通道的 UV 偏移改为像素位移。",
+    "destination": "looks.py",
+    "link": "https://github.com/pixijs/filters/blob/bbad64db7384b166315612aa7babdf27afc891b0/src/rgb-split/rgb-split.frag"
+  },
+  {
+    "repository": "pixijs/pixijs",
+    "revision": "faa85b9db4656c4cfcca7ad21a2d0049b18ff85b",
+    "date": "2026-12-18T19:59:29Z",
+    "origin": "https://raw.githubusercontent.com/pixijs/pixijs/faa85b9db4656c4cfcca7ad21a2d0049b18ff85b/LICENSE",
+    "sha256": "5ce7447bc57f7349ffc48338782fbcabe613696e00712b20d66bc58e780f9473",
+    "file": "LICENSE",
+    "included": "licenses/PixiJS-MIT",
+    "link": "https://github.com/pixijs/pixijs/blob/faa85b9db4656c4cfcca7ad21a2d0049b18ff85b/LICENSE"
+  },
+  {
+    "repository": "pixijs/pixijs",
+    "revision": "faa85b9db4656c4cfcca7ad21a2d0049b18ff85b",
+    "date": "2026-12-18T19:59:29Z",
+    "origin": "https://raw.githubusercontent.com/pixijs/pixijs/faa85b9db4656c4cfcca7ad21a2d0049b18ff85b/src/filters/defaults/color-matrix/ColorMatrixFilter.ts",
+    "sha256": "3535b66ca7f8bc05148254f362ca7e245895ad6ca00d07c1c80729450f5f3da2",
+    "file": "src/filters/defaults/color-matrix/ColorMatrixFilter.ts",
+    "license": "licenses/PixiJS-MIT",
+    "adapted": "移植 vintage、blackAndWhite 矩阵至 film 与 noir。",
+    "destination": "looks.py",
+    "link": "https://github.com/pixijs/pixijs/blob/faa85b9db4656c4cfcca7ad21a2d0049b18ff85b/src/filters/defaults/color-matrix/ColorMatrixFilter.ts"
+  },
+  {
+    "repository": "BradLarson/GPUImage",
+    "revision": "167b0389bc6e9dc4bb0121550f91d8d5d6412c53",
+    "date": "2016-05-26T15:29:42Z",
+    "origin": "https://raw.githubusercontent.com/BradLarson/GPUImage/167b0389bc6e9dc4bb0121550f91d8d5d6412c53/License.txt",
+    "sha256": "d2769d8774e713b19b33fdd0aea14e025b096a57bb9a2794718a9b34d2a3dbe3",
+    "file": "License.txt",
+    "included": "licenses/GPUImage-BSD",
+    "link": "https://github.com/BradLarson/GPUImage/blob/167b0389bc6e9dc4bb0121550f91d8d5d6412c53/License.txt"
+  },
+  {
+    "repository": "BradLarson/GPUImage",
+    "revision": "167b0389bc6e9dc4bb0121550f91d8d5d6412c53",
+    "date": "2016-05-26T15:29:42Z",
+    "origin": "https://raw.githubusercontent.com/BradLarson/GPUImage/167b0389bc6e9dc4bb0121550f91d8d5d6412c53/framework/Source/GPUImageFalseColorFilter.m",
+    "sha256": "f94ae67206539015a8eaf6db8aaaffc1c3f5a1782bea784fe402392cba326896",
+    "file": "framework/Source/GPUImageFalseColorFilter.m",
+    "license": "licenses/GPUImage-BSD",
+    "adapted": "移植亮度加权和颜色混合到 duotone。",
+    "destination": "looks.py",
+    "link": "https://github.com/BradLarson/GPUImage/blob/167b0389bc6e9dc4bb0121550f91d8d5d6412c53/framework/Source/GPUImageFalseColorFilter.m"
+  }
+]

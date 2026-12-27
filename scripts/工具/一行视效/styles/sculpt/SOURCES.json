@@ -1,0 +1,88 @@
+{
+  "module": "Rex Video sculpt",
+  "code": [
+    {
+      "repo": "Jun-Rex/rex-vfx",
+      "url": "https://github.com/Jun-Rex/rex-vfx/tree/b9b2e0f05d70f09ea5d96dd3d7f95eeffc41d115",
+      "version": "b9b2e0f05d70",
+      "commit": "b9b2e0f05d70f09ea5d96dd3d7f95eeffc41d115",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Rex",
+      "notice": "LICENSE-rex",
+      "license_sha256": "22d185be9581ebc322761b5a176f5f032fc1abbb3710c5562a660c8ce264fdb0",
+      "files_sha256": {
+        "skills/pc-to-rocket/source/geo.py": "eb92a5a6d779c02ae056c9804fb274475d00716982a94b667c06d567a13f81d7",
+        "skills/pc-to-rocket/source/parts.py": "199058e4c55a03fe82f04497d51b0326f064993ecf025935094a16d3cfd2b240"
+      },
+      "use": "四个烘焙网格的三角形位置、法线、材质分组和索引。局部居中，按目标长宽深重定尺寸，沿用材质分组并在场景内重建物理材质。未取桌面、音频或文字。"
+    },
+    {
+      "repo": "mrdoob/three.js",
+      "url": "https://github.com/mrdoob/three.js/tree/9b4a2ac29c63ccb43fd51c5661f2f873ac2c39b8",
+      "version": "r186",
+      "commit": "9b4a2ac29c63ccb43fd51c5661f2f873ac2c39b8",
+      "license": "MIT",
+      "copyright": "Copyright © 2010-2026 three.js authors",
+      "notice": "LICENSE-three",
+      "license_sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "files_sha256": {
+        "build/three.module.js": "9052042d676cb0fdc1ddfefe193053f34b7ac0513a616fdac4535d49987812ea",
+        "build/three.core.js": "9edde002b066a9a05676a6127f67735b62baf399bdea529f2f7e31657da769e6",
+        "examples/jsm/environments/RoomEnvironment.js": "55f466192cc84298755a424c5e040345006b2ee1455589b3b54126c2ea4123f4",
+        "examples/jsm/geometries/RoundedBoxGeometry.js": "c5feab96123858ed8823c889b238dc8734adab7e760e3cfd21e7f3f2f3e348e3"
+      },
+      "use": "通过 Rex Video 现有 Studio 调用 WebGL、PMREM 室内反射与圆角盒。使用 LatheGeometry 创建倒角和晶体，MeshPhysicalMaterial 创建表面。未改动库文件。"
+    },
+    {
+      "repo": "staryone/motlab",
+      "url": "https://github.com/staryone/motlab/tree/947330e9630d8638347d7e72af10e18586cc1fef",
+      "version": "947330e9630d",
+      "commit": "947330e9630d8638347d7e72af10e18586cc1fef",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Stanyslaus Hary (motlab)",
+      "notice": "LICENSE-motlab",
+      "license_sha256": "5abd2d0c90306bdd137e5b5dd9b14d95745309af62f7db78435bf8dee79e5719",
+      "files_sha256": {
+        "lookdev3d.js": "9f4a480efcc5a742a9343dfea2c3d1f5df59a28dd595f344b8c749b862435b2a"
+      },
+      "use": "Studio 上游灯组，调整主光方位、阴影参数、环境强度与色温。未改动库文件。",
+      "upstream_directory": "skills/motlab/scripts"
+    },
+    {
+      "repo": "ANVEAI/motion-pack",
+      "url": "https://github.com/ANVEAI/motion-pack/tree/33f36b3f1a3c69a12352cf2a55e29b446cfeb991",
+      "version": "33f36b3f1a3c",
+      "commit": "33f36b3f1a3c69a12352cf2a55e29b446cfeb991",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Anveshana Futurecorp Pvt Ltd (ANVE)",
+      "notice": "LICENSE-motion-pack",
+      "license_sha256": "7080ba63a1a2efb210a00aa00b9ec6c1026f5bffe5c71db7f48622674b52e96d",
+      "files_sha256": {
+        "cam3d.js": "5ee471e812a783d76a1b7ad4740543ca62da7c31bb3fa1aa658819ca72b01bff",
+        "ease.js": "3e3443e37376e4f0b313bf675ce8f98a7ff3dec2819a2a75a8737aede601fad8"
+      },
+      "use": "Studio 的 k.view 相机与 k.random 确定性种子。加入逐帧几何支持函数计算的取景距离。未改动库文件。",
+      "upstream_directory": "camera"
+    }
+  ],
+  "assets": {
+    "license": "MIT",
+    "notice": "LICENSE-rex",
+    "mesh_bank": "assets/rex.json",
+    "sha256": "e19bdf0bb939df9700bce0d2abfe91d859d86c48cb099e5635f7d48c79c2b83c",
+    "selection": {
+      "key": "key30",
+      "speaker": "woofer",
+      "chip": "icA",
+      "screw": "screw"
+    },
+    "fields": [
+      "p",
+      "n",
+      "i",
+      "groups"
+    ],
+    "embedded_json_sha256": "13364184d57bc851c94e413f934a4881ed75dc591493a44d5fbe7e65362e9cfa",
+    "original": "其余几何、木纹、灯色、投影、横竖构图、演示物件、关键帧和布景均在本模块生成。没有导入音视频、字体、图片、HDRI 或角色。"
+  }
+}

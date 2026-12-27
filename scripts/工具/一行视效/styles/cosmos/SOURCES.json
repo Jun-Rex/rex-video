@@ -1,0 +1,26 @@
+[
+  {
+    "project": "mpragliola/black-hole-relativistic-simulator",
+    "commit": "3f11f729741bc62966dfbb029b9db633febb9b26",
+    "url": "https://github.com/mpragliola/black-hole-relativistic-simulator/blob/3f11f729741bc62966dfbb029b9db633febb9b26/index.html",
+    "file": "index.html",
+    "git_blob": "51fb0dcc6552514d610343933d62523017d85346",
+    "sha256": "ddd0060051e694300d6a956a8b7edad3fd3eea4e015fba651f190e5dcf8d3b87",
+    "license": "MIT",
+    "license_file": "LICENSE.black-hole",
+    "license_file_sha256": "d58af02dcf6a752b15e5cfc93bfb7eb5dd4ce24355cbdc65b27d9eb9b9de5d9d",
+    "used": "shadeDisk 部分计算与 main 内的 RK4 积分核心"
+  },
+  {
+    "project": "stegu/psrdnoise",
+    "commit": "419175a270862ce7ae692038fafafb42ec0427e9",
+    "url": "https://github.com/stegu/psrdnoise/blob/419175a270862ce7ae692038fafafb42ec0427e9/src/psrdnoise2.glsl",
+    "file": "src/psrdnoise2.glsl",
+    "git_blob": "7a5b50c21642a4bc972216f52dac4501341a3604",
+    "sha256": "3abb8a203480c79363677995f38c8ffeb1fd9d1eb941473a6f3c4a07532458a6",
+    "license": "MIT",
+    "license_file": "LICENSE.psrdnoise",
+    "license_file_sha256": "2938fc42bf740b3f0734b015ed119506285218ed83ad8939d24076ab5a24b575",
+    "used": "完整函数，规范换行与行尾空白"
+  }
+]

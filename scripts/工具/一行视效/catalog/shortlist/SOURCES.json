@@ -1,0 +1,21 @@
+[
+  {
+    "project": "Rex Video",
+    "type": "first-party",
+    "file": "__init__.py",
+    "sha256": "a92446881087643371626d5049db8d2b7b3e5e56273d72585a496da351ca5134",
+    "license": "主工程内部代码，未引入第三方实现",
+    "license_file": "LICENSE.notice",
+    "used": "用 Python 标准库生成批次、按源 ID 合并、按词面和候选覆盖生成短目录。未复制外部实现。",
+    "assets": "未捆绑原片、原答、模型、分词器或字体。"
+  },
+  {
+    "project": "Rex Video",
+    "type": "first-party-test-interface",
+    "base_commit": "4090d5974aeabea1e7baa8384bb06a136e8c0610",
+    "file": "catalog/boards.py",
+    "sha256": "8cbb51895962cf1dbca277f8066b350f53a199aa55e590f2bef9463b2fe9185b",
+    "used": "实测时使用的主工作树视觉分镜表脚本。并行开发中实际文件以 SHA-256 为准，无脚本复制。",
+    "assets": "已有 Rex Video 授权本地素材，仅在外盘实验目录验证。"
+  }
+]

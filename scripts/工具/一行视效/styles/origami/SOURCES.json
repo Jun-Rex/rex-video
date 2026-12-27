@@ -1,0 +1,57 @@
+{
+  "module": "Rex Video origami",
+  "code": [
+    {
+      "repo": "mrdoob/three.js",
+      "url": "https://github.com/mrdoob/three.js/tree/9b4a2ac29c63ccb43fd51c5661f2f873ac2c39b8",
+      "version": "r186",
+      "commit": "9b4a2ac29c63ccb43fd51c5661f2f873ac2c39b8",
+      "license": "MIT",
+      "copyright": "Copyright © 2010-2026 three.js authors",
+      "notice": "LICENSE-three",
+      "license_sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "files_sha256": {
+        "build/three.module.js": "9052042d676cb0fdc1ddfefe193053f34b7ac0513a616fdac4535d49987812ea",
+        "build/three.core.js": "9edde002b066a9a05676a6127f67735b62baf399bdea529f2f7e31657da769e6",
+        "examples/jsm/environments/RoomEnvironment.js": "55f466192cc84298755a424c5e040345006b2ee1455589b3b54126c2ea4123f4",
+        "examples/jsm/geometries/RoundedBoxGeometry.js": "c5feab96123858ed8823c889b238dc8734adab7e760e3cfd21e7f3f2f3e348e3"
+      },
+      "use": "通过 Rex Video Studio 调用 Three.js r186。使用 BufferGeometry、ExtrudeGeometry、InstancedMesh、灯光和 WebGLRenderTarget。没有修改库文件。"
+    },
+    {
+      "repo": "staryone/motlab",
+      "url": "https://github.com/staryone/motlab/tree/947330e9630d8638347d7e72af10e18586cc1fef",
+      "version": "947330e9630d",
+      "commit": "947330e9630d8638347d7e72af10e18586cc1fef",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Stanyslaus Hary (motlab)",
+      "notice": "LICENSE-motlab",
+      "license_sha256": "5abd2d0c90306bdd137e5b5dd9b14d95745309af62f7db78435bf8dee79e5719",
+      "files_sha256": {
+        "lookdev3d.js": "9f4a480efcc5a742a9343dfea2c3d1f5df59a28dd595f344b8c749b862435b2a"
+      },
+      "use": "使用已有 Studio 三点灯架。按时段改变曝光、环境强度、主光与色温。未修改库文件。",
+      "upstream_directory": "skills/motlab/scripts"
+    },
+    {
+      "repo": "ANVEAI/motion-pack",
+      "url": "https://github.com/ANVEAI/motion-pack/tree/33f36b3f1a3c69a12352cf2a55e29b446cfeb991",
+      "version": "33f36b3f1a3c",
+      "commit": "33f36b3f1a3c69a12352cf2a55e29b446cfeb991",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Anveshana Futurecorp Pvt Ltd (ANVE)",
+      "notice": "LICENSE-motion-pack",
+      "license_sha256": "7080ba63a1a2efb210a00aa00b9ec6c1026f5bffe5c71db7f48622674b52e96d",
+      "files_sha256": {
+        "cam3d.js": "5ee471e812a783d76a1b7ad4740543ca62da7c31bb3fa1aa658819ca72b01bff",
+        "ease.js": "3e3443e37376e4f0b313bf675ce8f98a7ff3dec2819a2a75a8737aede601fad8"
+      },
+      "use": "调用 Studio 的 k.view 和 k.random，使用本场景的连续相机轨迹。未修改库文件。",
+      "upstream_directory": "camera"
+    }
+  ],
+  "assets": {
+    "imported": [],
+    "generated": "矩形纸折痕、面片、运镜、落水、溪流反射和涟漪、石桥、台阶、环境、树木、房屋与花草由模块生成。无外部图像、模型网格、人物、音乐或字体。纸船为原创分面折叠方案。"
+  }
+}

@@ -1,0 +1,5 @@
+vectorstage 的 prompt 是 JSON 对象。顶层含 look、world、actors，可选 links 与 timeUnit，不写 paths 或标题，双字幕留空。look 选 pop 套色海报、paper 纸本插画、neon 霓虹。world 选 city 城市公路、sky 天气海岸、nature 山野、space 星空、studio 产品舞台。
+actors 写 1–9 个对象，尽量 2–4 个。每个必填 id（候选英文图标名或 dot 光点）、x 和 y（初始中心，左上 0,0，右下 100,100）。其他键均可省。size 是短边百分比，dot 允许 1–36，光点常用 2–4。其他图标 8–36，主角推荐 28–34，配角 14–20。color 可选 red、blue、green、yellow、orange、purple、pink、white。label 只在需要标识时写，连续照抄原句 1–8 字。背景里已有景物时勿重复堆叠。
+运动用 to:[终点x,终点y]，可加 via:[中途x,中途y]。motion 默认 move 直行，jump 跳起落下，bounce 连跳衰减，orbit 绕 to 一周，drift 漂浮，spin 自转。rotate 可加总旋转角度，正为顺时针。默认 start、end 是动作起止百分比 0–100。全程移动直接省略，切勿把镜头秒数写进百分比 end。仅在顶层 timeUnit 为 seconds 时，所有角色起止改用秒，不能超镜头时长。动作前后仍显示角色。至少一个主体真正移动，起终点错开，别把所有角色放进一列。公路车辆 y 推荐 73。
+link 是连线指向的另一个 actor 的序号，从 0 开始。hit 是撞向的另一个 actor 序号，从 0 开始，自动碰撞回弹，无需同时写 to。仅在原句需要连线或碰撞时填写，禁止把自己当目标。
+节点网络用顶层 links:[[0,1],[0,2]]，每项为两个不同角色的零起始下标，不重复或反向重写。用 dot 从同一坐标向不同 to 扩散时，连接中心与各点。只画原句需要的关系。

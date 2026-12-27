@@ -1,0 +1,7 @@
+{
+  "name": "矢量舞台",
+  "keywords": ["矢量舞台","二维动画","2D动画","矢量动画","角色动画","图标短片","弹跳动画","碰撞动画","运动轨迹","天气动画","交通动画","节点网络","光点连线","点阵扩散","点阵连线","扩散连线"],
+  "menu": "自由二维矢量动画。prompt 是紧凑 JSON，look 选 pop 套色海报、paper 纸本插画或 neon 霓虹，world 选 city 城市、sky 天气、studio 演示台、nature 山野或 space 星空。actors 是 1–9 个 {id,x,y}，可加原文 label、to:[x,y]、via:[x,y]、size、motion:move/jump/bounce/orbit/drift/spin、rotate、start、end、hit 或 link。坐标与动作时间默认 0–100，全程运动省略 start、end。点用 id:dot、size 2–4，网络在顶层写 links:[[0,1],[0,2]]，关系用零起始下标。字幕留空。",
+  "brief": "用套色海报风做一段城市交通的二维动画，飞机向右上方飞过下雨的云朵，小汽车沿公路开往右边。",
+  "example": "{\"world\":\"city\",\"look\":\"pop\",\"actors\":[{\"id\":\"car\",\"x\":15,\"y\":73,\"to\":[84,73],\"size\":32},{\"id\":\"cloud-rain\",\"x\":74,\"y\":35,\"to\":[35,39],\"motion\":\"drift\",\"size\":23},{\"id\":\"plane\",\"x\":18,\"y\":33,\"via\":[46,19],\"to\":[84,12],\"size\":21}]}"
+}

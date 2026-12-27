@@ -1,0 +1,25 @@
+{
+  "sources": [
+    {
+      "name": "stable-ts",
+      "version": "2.19.1",
+      "repository": "https://github.com/jianfch/stable-ts",
+      "revision": "e312072cc024ae9fceb25b057d7d18524873a02b",
+      "file": "stable_whisper/text_output.py",
+      "url": "https://github.com/jianfch/stable-ts/blob/e312072cc024ae9fceb25b057d7d18524873a02b/stable_whisper/text_output.py",
+      "sha256": "3b07b785f8090c429591fc9fc12bbdc7bc0ce1c0bfa1436b2a4df1229e1dc933",
+      "license": "MIT",
+      "license_file": "LICENSE.stable-ts",
+      "license_url": "https://github.com/jianfch/stable-ts/blob/e312072cc024ae9fceb25b057d7d18524873a02b/LICENSE",
+      "license_sha256": "69ac6d54d38598c96443b5314597568bb8fa21726c46168fcec98764de33dc23",
+      "copyright": "Copyright (c) 2022 jian",
+      "adaptation": "Adapted words2segments and to_ass_word_level_segments for highlight and karaoke in style.py. The Rex Video port uses integer frame endpoints, explicit silence intervals, separate translation lines, and takes the difference of absolute centisecond boundaries instead of rounding word durations independently. No ASR code, model or media bundled."
+    }
+  ],
+  "references": [
+    "https://www.remotion.dev/docs/captions/create-tiktok-style-captions",
+    "https://aegisub.org/docs/latest/ass_tags/"
+  ],
+  "assets": [],
+  "local": ["../captiontrack/__init__.py", "../plates.py", "../../director/speech_cuts.py", "../assemble.py"]
+}

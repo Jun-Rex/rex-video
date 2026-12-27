@@ -1,0 +1,48 @@
+{
+  "module": "Rex Video auto framing 4.0",
+  "code": [
+    {
+      "name": "Rex Video 3.4",
+      "kind": "internal",
+      "revision": "254c9970416a4feda1c5f4d32ee185715911bf81",
+      "upstream": "../finish/reframe.py",
+      "upstream_sha256": "d4b3cf729085eaad5db9bb2c8faf19ea055c35943d52b2031580fc1298bc38fb",
+      "license": "internal project code",
+      "scope": "Reuse source PTS sampling, motion and edge detectors, trajectory solver, FFmpeg expressions and overlay. Added optional sampling step, full-height edge inspection and vertical cropping."
+    },
+    {
+      "name": "simplify-js",
+      "kind": "adapted",
+      "version": "1.2.4",
+      "revision": "4f566b7368d4f4be8a9db40608bba557a2b5f643",
+      "upstream": "https://github.com/mourner/simplify-js/blob/4f566b7368d4f4be8a9db40608bba557a2b5f643/simplify.js",
+      "upstream_sha256": "e4c7a1a8a141d47103eb82c64eb5286b483ed0efae28ecd238f6232b6d0b7b85",
+      "license": "BSD-2-Clause",
+      "copyright": "Copyright (c) 2017, Vladimir Agafonkin",
+      "license_file": "LICENSE.simplify-js",
+      "license_url": "https://github.com/mourner/simplify-js/blob/4f566b7368d4f4be8a9db40608bba557a2b5f643/LICENSE",
+      "license_sha256": "a901a67db860508f95e4915c58dff092eec045b8b852d06aa0e12c7f40536d07",
+      "scope": "Ported simplifyDPStep / simplifyDouglasPeucker into auto.py:simplify. Explicit stack and fixed-time pixel error. No radial thinning. No npm or Node dependency."
+    }
+  ],
+  "external": [
+    {
+      "name": "FFmpeg",
+      "kind": "installed external CLI only",
+      "version": "9.0.1",
+      "revision": "bf1b838f2ab88b4f8fd83443325c782ea0e0f7fa",
+      "upstream": "https://github.com/FFmpeg/FFmpeg/blob/n9.0.1/libavfilter/vf_crop.c",
+      "license": "External local build with --enable-gpl --enable-version3",
+      "scope": "No copied code, bundled binaries or libraries. Revision identifies release tag, not proof of binary identity."
+    },
+    {
+      "name": "MediaPipe AutoFlip",
+      "kind": "reference only",
+      "revision": "e41c6b6251f5a469f031e876ccd7d287568b0e2b",
+      "upstream": "https://github.com/google-ai-edge/mediapipe/blob/master/docs/solutions/autoflip.md",
+      "license": "Apache-2.0",
+      "scope": "Reviewed legacy shot stabilization modes. No code, weights or media taken."
+    }
+  ],
+  "assets": []
+}

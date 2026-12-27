@@ -1,0 +1,56 @@
+{
+  "adaptations": [
+    {
+      "repository": "https://github.com/gl-transitions/gl-transitions",
+      "revision": "938f483816ad85bfb93d5ea20201e9be211f3d07",
+      "commitDate": "2026-12-23T12:30:51Z",
+      "sourcePackageVersion": "3.9.0",
+      "destination": "__init__.py",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2017-present gl-transitions contributors",
+      "licenseFile": "LICENSE.gl-transitions",
+      "licenseUrl": "https://github.com/gl-transitions/gl-transitions/blob/938f483816ad85bfb93d5ea20201e9be211f3d07/LICENSE",
+      "licenseSha256": "0db684e0150546743ae96d8ecf083be716786d834af7dbf8170ee8b6c247978d",
+      "files": [
+        {
+          "file": "transitions/DiamondWipe.glsl",
+          "url": "https://github.com/gl-transitions/gl-transitions/blob/938f483816ad85bfb93d5ea20201e9be211f3d07/transitions/DiamondWipe.glsl",
+          "sha256": "e1ea266d8d7f5f62da131669baeedf21213fb1600dde1170e5a283bde960b874",
+          "author": "gre",
+          "license": "MIT",
+          "adapted": "保留正方形像素距离和软边扩张。支持反向闭合，余弦代替 smoothstep。"
+        },
+        {
+          "file": "transitions/LightWipe.glsl",
+          "url": "https://github.com/gl-transitions/gl-transitions/blob/938f483816ad85bfb93d5ea20201e9be211f3d07/transitions/LightWipe.glsl",
+          "sha256": "1f138dd81bb1afc2e0d392512cdfeb2429584ad14f9ff8049b05d960ac1a8ff1",
+          "author": "gre",
+          "license": "MIT",
+          "adapted": "移植斜向光带、有缓动的移动边缘和高斯亮核。改用单采样亮度上限与暖色 YUV，去掉 RGB 邻域泛光、次光斑与透明度。"
+        },
+        {
+          "file": "transitions/BandWipe.glsl",
+          "url": "https://github.com/gl-transitions/gl-transitions/blob/938f483816ad85bfb93d5ea20201e9be211f3d07/transitions/BandWipe.glsl",
+          "sha256": "ab6643335317832ec08ef3123c8017147c055d89fbaf1a0c69ae931e863e4765",
+          "author": "gre",
+          "license": "MIT",
+          "adapted": "保留分条奇偶方向、错时、缓动和软前缘。改用六条横竖切换、线性前缘和固定比例错时，省去邻条混合与透明度。"
+        }
+      ]
+    }
+  ],
+  "externalTools": [
+    {
+      "repository": "https://github.com/FFmpeg/FFmpeg",
+      "version": "n9.0.1",
+      "revision": "bf1b838f2ab88b4f8fd83443325c782ea0e0f7fa",
+      "file": "libavfilter/vf_xfade.c",
+      "url": "https://github.com/FFmpeg/FFmpeg/blob/bf1b838f2ab88b4f8fd83443325c782ea0e0f7fa/libavfilter/vf_xfade.c",
+      "sha256": "efc4b9d81b6da2da8d18a97a88235f624858947b0958209899775f60a367d560",
+      "sourceFileLicense": "LGPL-2.1-or-later",
+      "localCliLicense": "GPL-3.0-or-later",
+      "adapted": "本机命令行调用 xfade，未复制 FFmpeg 源码或二进制。"
+    }
+  ],
+  "assets": []
+}

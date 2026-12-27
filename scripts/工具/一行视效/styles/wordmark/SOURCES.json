@@ -1,0 +1,17 @@
+[
+  {
+    "project": "heygen-com/hyperframes",
+    "commit": "8e8987097b96183d5635bb5c200e2ed1b0e70a0f",
+    "commit_date": "2026-12-27",
+    "file": "packages/parsers/src/springEase.ts",
+    "url": "https://raw.githubusercontent.com/heygen-com/hyperframes/8e8987097b96183d5635bb5c200e2ed1b0e70a0f/packages/parsers/src/springEase.ts",
+    "sha256": "31dd54f79411cea65dc477ba8596c7781c71c98a4c153dd721a7b207223cd5a8",
+    "license": "Apache-2.0",
+    "license_file": "LICENSE.hyperframes.txt",
+    "license_url": "https://raw.githubusercontent.com/heygen-com/hyperframes/8e8987097b96183d5635bb5c200e2ed1b0e70a0f/LICENSE",
+    "license_file_sha256": "4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8",
+    "used": "复用 Rex Video motiontype 已移植的 HyperFrames 欠阻尼弹簧分支，按单字相对位置做延迟、墨迹落定和缩放。其余字面、折面伞体、纸面投影、标点与词位校验、文字遮罩及画面动作均由 Rex Video 生成。无第三方图片、字体、音乐或外部 API。",
+    "via": "styles/motiontype/scene.mjs",
+    "via_sha256": "083ec4c4b1f41bc8e34342b40d8549a564f197b146885b545e63f3c15fec23a6"
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "project": "WyattBlue/auto-editor",
+    "version": "31.13.0",
+    "released_utc": "2026-12-19T21:00:07Z",
+    "commit": "c2a1c6216f7b5863e14334d9d8e21ce7410e501a",
+    "file": "src/analyze/audio.nim",
+    "url": "https://github.com/WyattBlue/auto-editor/blob/c2a1c6216f7b5863e14334d9d8e21ce7410e501a/src/analyze/audio.nim#L145-L167",
+    "git_blob": "5ffbcd93f127b138bc2cee77ee5693b45c5055d6",
+    "sha256": "88f3d8106062d3634da32a548db07ac217323c40f34bde809fc5b83c3f0b5d5d",
+    "license": "Unlicense",
+    "license_url": "https://github.com/WyattBlue/auto-editor/blob/c2a1c6216f7b5863e14334d9d8e21ce7410e501a/LICENSE",
+    "license_file": "LICENSE.auto-editor",
+    "license_file_sha256": "ca2abdf695884c77ea4b4a5b64ca7b732d9d9dbade4eebc1c2e76c53e9e3bc83",
+    "used": "readChunk 145-167, 231-238 in detect.py::_windows. Python port of residual-sized PCM windows and per-channel scalar peak. Integer residual, linear PCM16, complete tail, no FFmpeg or SIMD. No media, vendor code, or binaries.",
+    "assets": []
+  }
+]

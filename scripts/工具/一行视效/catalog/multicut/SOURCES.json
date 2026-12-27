@@ -1,0 +1,49 @@
+[
+  {
+    "project": "Breakthrough/PySceneDetect",
+    "tag": "v0.7.4",
+    "commit": "714943f0d2bc736d46b478086ec77f7f582827cf",
+    "release_date": "2026-12-05",
+    "file": "scenedetect/detectors/adaptive_detector.py",
+    "url": "https://raw.githubusercontent.com/Breakthrough/PySceneDetect/714943f0d2bc736d46b478086ec77f7f582827cf/scenedetect/detectors/adaptive_detector.py",
+    "sha256": "78471a94e4cc4390060e18ecf3a8f0c640803e3c80952415494330a63dcdf8d2",
+    "license": "BSD-3-Clause",
+    "license_url": "https://raw.githubusercontent.com/Breakthrough/PySceneDetect/714943f0d2bc736d46b478086ec77f7f582827cf/LICENSE",
+    "license_file": "LICENSE.PySceneDetect",
+    "license_file_sha256": "e855ca89e457a7d0b6b7c92ad475d1120a9a5b5bf4e5048c706b1b3889fbc349",
+    "used": "移植 AdaptiveDetector.process_frame 的左右各两帧滑窗、比值封顶与零分母分支。用 FFmpeg 帧差与低清 RGB 差代替 OpenCV HSV 特征，改用秒数约束、双向快闪配对。",
+    "assets": "未引入任何第三方视听、模型或字体素材。"
+  },
+  {
+    "project": "Breakthrough/PySceneDetect",
+    "tag": "v0.7.4",
+    "commit": "714943f0d2bc736d46b478086ec77f7f582827cf",
+    "release_date": "2026-12-05",
+    "file": "scenedetect/detectors/threshold_detector.py",
+    "url": "https://raw.githubusercontent.com/Breakthrough/PySceneDetect/714943f0d2bc736d46b478086ec77f7f582827cf/scenedetect/detectors/threshold_detector.py",
+    "sha256": "2f9ca48ad05de96c0a62f776995a2f8545ffa11373736d9e5b96fc98929943ad",
+    "license": "BSD-3-Clause",
+    "license_url": "https://raw.githubusercontent.com/Breakthrough/PySceneDetect/714943f0d2bc736d46b478086ec77f7f582827cf/LICENSE",
+    "license_file": "LICENSE.PySceneDetect",
+    "license_file_sha256": "e855ca89e457a7d0b6b7c92ad475d1120a9a5b5bf4e5048c706b1b3889fbc349",
+    "used": "移植 ThresholdDetector.process_frame 对平均强度阈值的出入状态机。加黑白双向斜率、谷底切点和快闪去重。",
+    "assets": "未引入任何第三方视听、模型或字体素材。"
+  },
+  {
+    "project": "FFmpeg/FFmpeg",
+    "tag": "n9.0.1",
+    "commit": "bf1b838f2ab88b4f8fd83443325c782ea0e0f7fa",
+    "file": "libavfilter/vf_scdet.c",
+    "url": "https://raw.githubusercontent.com/FFmpeg/FFmpeg/bf1b838f2ab88b4f8fd83443325c782ea0e0f7fa/libavfilter/vf_scdet.c",
+    "sha256": "b06d42fd70cb746fa45ebb4fdc23f6dcc450f70d6f08280be816416aac058570",
+    "license": "GPL-3.0-or-later (local external executable, ffmpeg -L)",
+    "license_url": "https://raw.githubusercontent.com/FFmpeg/FFmpeg/bf1b838f2ab88b4f8fd83443325c782ea0e0f7fa/COPYING.GPLv3",
+    "license_file": "LICENSE.FFmpeg-GPLv3",
+    "license_file_sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+    "source_license": "LGPL-2.1-or-later (vf_scdet.c)",
+    "license_notes": "https://raw.githubusercontent.com/FFmpeg/FFmpeg/bf1b838f2ab88b4f8fd83443325c782ea0e0f7fa/LICENSE.md",
+    "used": "外部程序调用，原版 scdet 对照及取分镜特征。未复制 C 源码或捆绑可执行文件。测试用 lavfi 生成合成对照。",
+    "assets": "未包含输入视频或解码帧。",
+    "tag_date": "2026-08-12"
+  }
+]

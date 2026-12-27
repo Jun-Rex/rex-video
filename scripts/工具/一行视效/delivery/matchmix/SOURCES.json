@@ -1,0 +1,51 @@
+{
+  "module": "delivery/matchmix",
+  "version": "1.2",
+  "own_work": {
+    "files": ["__init__.py", "__main__.py", "test_matchmix.py"],
+    "scope": "Rex Video 切点判定、双侧包络、可选原声延续、混前关联检查、AAC 回读、视频包核对及副片推荐。",
+    "shared_source": "delivery/mixqc.py",
+    "shared_version": "3.1",
+    "shared_at_commit": "edc703ea943fe78c32547bfbbb8aa5bd7056580b",
+    "shared_sha256": "910f0dfcb7f3a8290c9c28dff09f58142233def17c64ec6aa0c91ec038950504"
+  },
+  "external_cli": [
+    {
+      "name": "FFmpeg and ffprobe",
+      "repository": "https://github.com/FFmpeg/FFmpeg",
+      "tag": "n9.0.1",
+      "source_commit": "bf1b838f2ab88b4f8fd83443325c782ea0e0f7fa",
+      "license": "https://ffmpeg.org/legal.html",
+      "observed_build_license": "GPL-3.0-or-later",
+      "observed_executable_sha256": {
+        "ffmpeg": "9f5ddd4f8b36eb07b0c5d60ab6ea1e618bedd70bc45feab82b4dc23be1596ad1",
+        "ffprobe": "0ecd5e1affb1466b129b4f65bee261e9ab625c4d4a2e7c3e9089f63d44808605"
+      },
+      "scope": "既有外部程序，经 CLI 调用。核对源码和文档，仅复用功能，不改编或分发第三方代码及二进制。",
+      "checked_sources": [
+        {
+          "file": "libavfilter/af_alimiter.c",
+          "url": "https://github.com/FFmpeg/FFmpeg/blob/bf1b838f2ab88b4f8fd83443325c782ea0e0f7fa/libavfilter/af_alimiter.c",
+          "sha256": "bbfe29bd80b95f800889494a490e97118a823e4693ae285ca543d32de583ad3b",
+          "license": "LGPL-2.1-or-later",
+          "copyright": ["2001–2010 Krzysztof Foltman, Markus Schmidt, Thor Harald Johansen and others", "2015 Paul B Mahol"]
+        },
+        {
+          "file": "libavfilter/f_ebur128.c",
+          "url": "https://github.com/FFmpeg/FFmpeg/blob/bf1b838f2ab88b4f8fd83443325c782ea0e0f7fa/libavfilter/f_ebur128.c",
+          "sha256": "15776c648692c30715b4c8ffd312bfc2e644f8bfea9d779c3a2139ee2f9b2ad6",
+          "license": "LGPL-2.1-or-later",
+          "copyright": ["2012 Clément Bœsch"]
+        },
+        {
+          "file": "doc/filters.texi",
+          "url": "https://github.com/FFmpeg/FFmpeg/blob/bf1b838f2ab88b4f8fd83443325c782ea0e0f7fa/doc/filters.texi",
+          "sha256": "65661cccd35c02e12894f674b706df8e465fd6862cf0aa64db7d3383271e5a9e"
+        }
+      ]
+    }
+  ],
+  "bundled_external_code": [],
+  "bundled_assets": [],
+  "test_material": "仅本地已有 Rex Video 程序拟音片与现场生成的静音、噪声和单脉冲测试信号，不添加音乐或录音。"
+}

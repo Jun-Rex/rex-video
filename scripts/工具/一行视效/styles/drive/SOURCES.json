@@ -1,0 +1,44 @@
+{
+  "route": "drive",
+  "sources": [
+    {
+      "kind": "3d-geometry",
+      "author": "Kenney",
+      "copyright": "Copyright (c) 2026 Kenney",
+      "url": "https://github.com/KenneyNL/Starter-Kit-Racing",
+      "commit": "2f2e5f2646dda89cb21d4e8539bab60c6e955dc8",
+      "license": "CC0-1.0",
+      "licenseEvidence": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/README.md#license",
+      "notices": ["LICENSE.CC0", "LICENSE.kenney"],
+      "files": [
+        {
+          "path": "models/vehicle-truck-red.glb",
+          "sha256": "eca99bd9ab0a2b02125f915e65d1ec8f1c5a93be7c6d4840efdac6633f47772c",
+          "usage": "body and wheel-back-left geometry, millimetre quantization, deduplication and flat normals. Atlas cells converted to procedural materials. Other wheel positions rebuilt. See scene.mjs pickup."
+        },
+        {
+          "path": "models/Textures/colormap.png",
+          "sha256": "02bb3fb87365927d16e265d27caae405aeef5819b6bde5a989ff5e435318de4d",
+          "usage": "Reference for grouping mesh faces only. No pixels embedded."
+        },
+        {
+          "path": "README.md",
+          "sha256": "b37aa56ea98519356514dd0a45d86cf847d3f62144470250c174eeb44e0d9710",
+          "usage": "Entire license and asset waiver section in LICENSE.kenney. No upstream program code used."
+        }
+      ],
+      "embeddedGeometrySHA256": "e2cbeb22422e529a58a0ec93bd6c7981a490b48c5127569869302ecd5cb72e2d"
+    }
+  ],
+  "program": {
+    "file": "scene.mjs",
+    "authoring": "Rex Video original procedural scene. Reuses existing studio camera, geometry, timing, seeded random and Three.js r186 runtime. No new library or executable.",
+    "changes": "New truck bed, spare wheel, undercarriage, lighting and glass. Original coupe, road, mesas, wind farm, sky, shaders, chase paths and framing."
+  },
+  "cc0Text": {
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.en",
+    "file": "LICENSE.CC0",
+    "projectSource": "../retro/CC0-1.0.txt",
+    "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+  }
+}

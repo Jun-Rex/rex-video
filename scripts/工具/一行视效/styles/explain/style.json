@@ -1,0 +1,6 @@
+{
+  "name": "动态图解",
+  "keywords": ["动态图解", "科技图解", "原理动画", "动效图解", "流程动画", "合并动画", "分流动画", "循环图解", "交换图解", "图标动画", "动态流程图"],
+  "menu": "按关系变形的动态图解。prompt 为 JSON 字符串，mode 是 flow 顺序、loop 循环、split 首项分流、merge 末项汇合、exchange 双向、compare 对照。nodes=[[原文短词,图标id],…]，2–5 项，分合至少3项，双向或对照仅2项。look 为 glass 玻璃、print 套印、orbit 星球。字幕留空。",
+  "example": "{\"mode\":\"merge\",\"look\":\"glass\",\"title\":\"剪成一条片\",\"nodes\":[[\"镜头\",\"camera\"],[\"人声\",\"mic\"],[\"字幕\",\"captions\"],[\"成片\",\"clapperboard\"]]}"
+}
