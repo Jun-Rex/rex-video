@@ -15,4 +15,4 @@ Copyright © 2026 Rex. Unless identified separately, the original code in Rex Vi
 
 横幅把三个程序动画的画面选段、裁切、排字和合成。城市来自 Rex 的 [window-to-city](https://github.com/Jun-Rex/rex-vfx/tree/b9b2e0f05d70f09ea5d96dd3d7f95eeffc41d115/skills/window-to-city/source)（MIT）。公路镜头使用 [Kenney](https://github.com/KenneyNL/Starter-Kit-Racing/tree/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8) 的 CC0 卡车模型。水墨镜头包含 Lingdong Huang 的 [shan-shui-inf](https://github.com/LingDong-/shan-shui-inf/tree/9f754d2b2e73495db7883d4d4055a7b0903b0454) 算法（MIT）。字标由 [Barlow](https://github.com/jpt/barlow) ExtraBold 字形排成，字体归 The Barlow Project Authors（SIL OFL 1.1），仓库未附该字体文件。
 
-下方两组抽帧来自本仓 [wordmark](scripts/工具/一行视效/styles/wordmark) 和 [origami](scripts/工具/一行视效/styles/origami) 的本地渲染。作品图仅用于展示本项目。根目录的软件许可不授予 Rex 名称、标志的商标权或代言权。
+春日列车来自 [diorama](scripts/工具/一行视效/styles/diorama/SOURCES.json)，使用 Kay Lousberg 的 KayKit Medieval Hexagon Pack（CC0）。其他示例抽帧来自本仓 [wordmark](scripts/工具/一行视效/styles/wordmark) 和 [origami](scripts/工具/一行视效/styles/origami) 的本地渲染。作品图仅用于展示本项目。根目录的软件许可不授予 Rex 名称、标志的商标权或代言权。

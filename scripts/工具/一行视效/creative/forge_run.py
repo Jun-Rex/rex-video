@@ -6,23 +6,39 @@ ask=runpy.run_path(str(ROOT/'forge_prompt.py'))
 write=ask['api']['write']
 def sha(s):return hashlib.sha256(s.encode()).hexdigest()
 def validate(code,job,w,h,seconds):
-    draw=runpy.run_path(str(ROOT/'forge/paint.py'))['render']
+    try:draw=runpy.run_path(str(ROOT/'forge/paint.py'))['render']
+    except ModuleNotFoundError as exc:
+        if exc.name not in ('numpy','PIL'):raise
+        raise ValueError('Forge 渲染需要在当前 Python 环境准备 NumPy 与 Pillow') from exc
     report=draw(code,job,width=w,height=h,seconds=seconds)
     if report['blank_frames']>report['frames']*.15 or report['motion']['changed_frames']<.4*report['frames']:
         raise ValueError('空帧过多或运动不足，请让主体持续可见并有明确运动')
     if report['code_sha256']!=sha(code):raise ValueError('程序版本已变化')
     return {k:v for k,v in report.items() if k!='per_frame'}
+def check_source(answer):
+    if re.search('https?://|copyright|SPDX|©|sourceMappingURL',answer,re.I):
+        raise ValueError('发现来源或权利标记，需要另审')
+def rights_record(code,source,**details):
+    return dict(source=source,**details,sha256=sha(code),external_assets=[],
+                permissions='仅检查绘图指令与来源记录，成片使用权须另行确认。',
+                checks=['provenance','closed drawing language','no external assets','runtime sandbox','all frames decoded','motion'])
 def audit(stage,code):
-    # No external files are supported by the language. Only model responses with saved provenance are eligible.
+    # Retain provenance of prior attempts. Never label a command response as verified weights.
     if not (stage/'elapsed.json').exists():raise ValueError('来源记录缺失')
     m=json.loads((stage/'elapsed.json').read_text())
-    answer=(stage/'output.txt').read_text()
-    if sha(answer)!=m['sha256'] or m['model']!='Muse-Glimmer-1.5-30B-Uncensored-oQ6e':raise ValueError('实际模型回执不符')
+    answer=(stage/'output.txt').read_bytes().decode('utf-8')
+    if sha(answer)!=m.get('sha256'):raise ValueError('导演答复摘要不符')
+    provider=m.get('provider','glimmer')
+    if provider=='command' and m.get('ok') is True:
+        rights=rights_record(code,'configured command',provider=provider)
+    elif provider=='glimmer' and m.get('model')=='Muse-Glimmer-1.5-30B-Uncensored-oQ6e':
+        rights=rights_record(code,'local model',provider=provider,model=m['model'])
+    else:raise ValueError('实际模型回执不符')
     parsed=answer.strip()
     if parsed.startswith('```') and parsed.endswith('```'):parsed='\n'.join(parsed.splitlines()[1:-1])
     if code!=parsed+'\n':raise ValueError('源文件不匹配')
-    if re.search('https?://|copyright|SPDX|©|sourceMappingURL',answer,re.I):raise ValueError('发现来源或权利标记，需要另审')
-    return dict(source='local model',model=m['model'],sha256=sha(code),external_assets=[],permissions='本地私有试片。只准使用受限绘图指令，未授予公开分发许可。',checks=['provenance','closed drawing language','no external assets','runtime sandbox','all frames decoded','motion'])
+    check_source(answer)
+    return rights
 def make(d,prompt,seconds,vertical,library=None,prior=None,review=True):
     start=time.monotonic();d.mkdir(parents=True)
     w,h=(720,1280) if vertical else (1280,720)

@@ -1,11 +1,11 @@
 """Headless UTF-8 interface for AI hosts. No server, credentials or browser UI."""
-import argparse,contextlib,fcntl,hashlib,json,os,re,runpy,subprocess,sys,time
+import argparse,contextlib,hashlib,json,os,re,runpy,subprocess,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 MODES=('auto','generate','edit','revise','forge','replay')
 FILE_ARGS={'media':'--media','previous':'--revise','plan':'--replay','texture':'--texture','approved_script':'--approved-script','reuse_transcript':'--reuse-transcript','illustrate':'--illustrate'}
 BOOL_ARGS=('split_scenes','source_captions','talk','transcribe','blender','match_mix')
-FIELDS={'prompt','out','mode','word_captions',*FILE_ARGS,*BOOL_ARGS}
+FIELDS={'director','decision','prompt','out','mode','word_captions',*FILE_ARGS,*BOOL_ARGS}
 VERSION='rex-video/1'
 def read(path):
     return json.loads(path.read_text(encoding='utf-8'))
@@ -19,7 +19,7 @@ def emit(data):
     print(json.dumps(data,ensure_ascii=False,separators=(',',':')),flush=True)
 def schema():
     s={'type':'string','minLength':1}
-    props=dict(prompt={**s,'maxLength':4000},out={**s,'description':'New local output directory'},mode={'enum':MODES},
+    props=dict(director={'const':'host'},decision={'type':'object','description':'Host scenes, shots, changes or a restricted drawing source. Omit to request a brief.'},prompt={**s,'maxLength':4000},out={**s,'description':'New local output directory'},mode={'enum':MODES},
                word_captions={'enum':['highlight','karaoke','simple']})
     props.update({k:s for k in FILE_ARGS})
     props.update({k:{'type':'boolean'}for k in BOOL_ARGS})
@@ -27,7 +27,7 @@ def schema():
         inputSchema=dict(type='object',properties=props,required=['out'],additionalProperties=False,
             allOf=[{'if':{'required':['mode'],'properties':{'mode':{'const':m}}},'then':{'required':[k]}} for m,k in [('edit','media'),('revise','previous'),('replay','plan')]]+
             [{'if':{'not':{'required':['mode'],'properties':{'mode':{'const':'replay'}}}},'then':{'required':['prompt']}}]),
-        outputSchema=dict(type='object',required=['protocol','ok','state'],properties=dict(protocol={'const':VERSION},ok={'type':'boolean'},state={'enum':['ready','review','running','failed','invalid','unavailable']},job=s,video=s,review={'type':'array'},error=s)),
+        outputSchema=dict(type='object',required=['protocol','ok','state'],properties=dict(protocol={'const':VERSION},ok={'type':'boolean'},state={'enum':['ready','review','awaiting_decision','running','failed','invalid','unavailable']},job=s,video=s,review={'type':'array'},error=s)),
         invocation=['rex-video','run','--json-stdin'])
 def nonempty(r,k):
     return isinstance(r.get(k),str) and r[k].strip() and '\0' not in r[k]
@@ -35,7 +35,12 @@ def normalize(r):
     if not isinstance(r,dict):raise ValueError('输入应为单个 JSON 对象')
     if set(r)-FIELDS:raise ValueError('未知参数 '+', '.join(sorted(set(r)-FIELDS)))
     for key in r:
-        if key in BOOL_ARGS:
+        if key=='decision':
+            if not isinstance(r[key],dict) or not r[key]:raise ValueError('decision 应为非空 JSON 对象')
+            json.dumps(r[key],allow_nan=False)
+        elif key=='director':
+            if r[key]!='host':raise ValueError('请求只能选择 host，其他导演由本机设置决定')
+        elif key in BOOL_ARGS:
             if type(r[key]) is not bool:raise ValueError(key+' 需要布尔值')
         elif not nonempty(r,key):raise ValueError(key+' 需要非空字符串')
     mode=r.get('mode') or ('revise' if 'previous' in r else 'edit' if 'media' in r else 'generate' if 'texture' in r else 'auto')
@@ -49,9 +54,9 @@ def normalize(r):
     required={'revise':'previous','edit':'media','replay':'plan'}.get(mode)
     if required and required not in r:raise ValueError(mode+' 需要 '+required)
     allowed=dict(auto=set(),forge=set(),generate={'texture','blender','match_mix'},edit={'media','illustrate','word_captions','approved_script','reuse_transcript',*BOOL_ARGS},revise={'previous','blender','match_mix'},replay={'plan','media','blender','source_captions','match_mix'})
-    extra=set(r)-{'mode','out','prompt'}-allowed[mode]
+    extra=set(r)-{'mode','out','prompt','director','decision'}-allowed[mode]
     if extra:raise ValueError(mode+' 不适用 '+', '.join(sorted(extra)))
-    if mode=='replay' and 'prompt' in r:raise ValueError('重放只读计划，改片使用 revise')
+    if mode=='replay' and {'prompt','decision','director'} & r.keys():raise ValueError('重放只读计划，改片使用 revise')
     opts=[]
     for key,flag in FILE_ARGS.items():
         if key in r:
@@ -76,7 +81,7 @@ def result(job):
     status=job/'rex-video.json'
     status_data=read(status) if status.is_file() else {}
     folder=job/'run' if status_data else job
-    if status_data and status_data.get('state') in ('failed','running'):
+    if status_data and status_data.get('state') in ('failed','running','awaiting_decision'):
         if status_data['state']=='running':
             try:os.kill(status_data['pid'],0)
             except ProcessLookupError:return response(False,'failed',job=str(job),error='执行进程已退出，未收到终态回执')
@@ -101,49 +106,106 @@ def result(job):
     if selected!=folder:
         for item in read(selected/'receipt.json').get('review',[]):
             if item not in review:review.append(item)
+    for item in status_data.get('review',[]):
+        if item not in review:review.append(item)
     res=selected/'render/result'
     extras={}
     for label,path in [('edit',res/'edit.json'),('fcpxml',res/'exchange/timeline.fcpxml'),('srt',res/'film.srt'),('word_video',selected/'words/film.mp4'),('blender',selected/'blender/timeline.blend'),('remotion',selected/'render/editable/Remotion工程/编辑说明.md')]:
         if path.is_file() and path.stat().st_size:extras[label]=str(path)
     if (selected/'attempts.json').is_file():
         label=read(selected/'receipt.json')['selected']
-        if label not in ('model','redraw','repair'):raise ValueError('未知组件来源')
+        if label not in ('model','redraw','repair','host'):raise ValueError('未知组件来源')
         program=selected/label/'source.kav'
         if program.is_file():extras['component']=str(program)
         review.append('二维程序动画，无声。请核对动作和构图。')
     duration=subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=nw=1:nk=1',video],text=True).strip()
+    if status_data.get('director'):extras['director']=status_data['director']
     return response(True,'review' if review else 'ready',job=str(job),mode=status_data.get('mode',info.get('mode')),seconds=round(float(duration),6),video=str(video),receipt=str(receipt),sha256=digest,review=review,**extras)
-def run(r):
+def run(r, pending=None):
     mode,opts=normalize(r)
     job=Path(r['out']).expanduser().resolve()
-    job.mkdir(parents=True,exist_ok=False)
+    provider=('replay' if mode=='replay' else 'host' if 'decision' in r
+              else r.get('director',os.getenv('REX_VIDEO_DIRECTOR','host')))
     target=job/'run'
     status=job/'rex-video.json'
-    meta=response(False,'running',mode=mode,job=str(job),pid=os.getpid())
-    write(status,meta);write(job/'request.json',dict(r,mode=mode))
-    cmd=[str(ROOT/'rex-video')]
-    if mode in ('auto','forge'):cmd.append(mode)
-    cmd.extend(['--out',str(target),*opts])
-    if 'prompt' in r:cmd.extend(['--',r['prompt']])
+    r=dict(r,mode=mode,out=str(job))
+    for key in FILE_ARGS.keys() & r.keys():
+        r[key]=str(Path(r[key]).expanduser().resolve(strict=True))
+    if provider not in ('host','glimmer','command','replay'):
+        raise ValueError('未知的导演配置')
+    if provider=='host' and r.get('illustrate'):
+        raise ValueError('宿主剪辑请把插镜与原片放在同一授权目录，按 clips 编号编排')
+    if pending is None:
+        job.mkdir(parents=True,exist_ok=False)
+        write(job/'request.json',r)
+        write(status,response(False,'running',mode=mode,job=str(job),pid=os.getpid()))
+    if provider=='host':
+        api=runpy.run_path(str(ROOT/'host_plan.py'))
+        if pending is None:
+            try:
+                with (job/'prepare.log').open('x') as log,contextlib.redirect_stdout(log):
+                    guide=api['brief'](r,job)
+            except (OSError,ValueError,TypeError,KeyError,RuntimeError,OverflowError,subprocess.SubprocessError) as exc:
+                state=response(False,'failed',job=str(job),mode=mode,director=provider,error=str(exc))
+                write(status,state)
+                return state
+            pending=response(True,'awaiting_decision',job=str(job),mode=mode,director=provider,
+                             brief=guide,next=['rex-video','submit',str(job),'--json-stdin'])
+            write(status,pending)
+        else:
+            guide=pending['brief']
+        if 'decision' not in r:
+            return pending
+        plan,media=api['compile_plan'](r,guide)
+        # Only one submission can start a render for this job.
+        with (job/'decision.json').open('x',encoding='utf-8') as f:
+            json.dump(r['decision'],f,ensure_ascii=False,indent=2,allow_nan=False)
+        cmd=api['command'](job,r,guide,plan,media)
+    else:
+        cmd=[sys.executable,'-IB',ROOT/'director_main.py']
+        if mode in ('auto','forge'):
+            cmd=[sys.executable,'-EBP' if mode=='forge' else '-IB',
+                 ROOT/'creative'/('auto.py' if mode=='auto' else 'forge_run.py')]
+        cmd.extend(['--out',str(target),*opts])
+        if 'prompt' in r:cmd.extend(['--',r['prompt']])
+    write(status,response(False,'running',mode=mode,job=str(job),director=provider,pid=os.getpid()))
     try:
         with (job/'process.log').open('x') as log, contextlib.ExitStack() as scope:
-            if mode not in ('auto','forge','replay'):
+            if provider=='glimmer' and mode not in ('auto','forge'):
+                import fcntl
                 runtime=Path(os.environ.get('KA_ASSETS',Path.home()/'.local/share/rex-video'))
                 if not runtime.is_dir():raise ValueError('本地运行环境未找到，请先执行 rex-video doctor')
                 lock=scope.enter_context(Path(os.environ.get('KA_MODEL_LOCK',runtime/'director.lock')).open('a'))
                 fcntl.flock(lock,fcntl.LOCK_EX)
             start=time.monotonic()
-            proc=subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL)
+            proc=subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL,
+                                env=dict(os.environ,REX_VIDEO_DIRECTOR=provider))
         if proc.returncode:
             err=result(target) if (target/'receipt.json').exists() else {}
             msg=err.get('error') or (job/'process.log').read_text(errors='replace').strip().split('\n')[-1][:320] or '未收到最终回执'
             state=response(False,'failed',job=str(job),mode=mode,error=msg,code=err.get('code','engine'),log=str(job/'process.log'))
         else:
             state=result(target);state.update(job=str(job),mode=mode)
+            if provider=='host' and guide.get('review') and state['ok']:
+                state['review'].extend(x for x in guide['review'] if x not in state['review'])
+                state['state']='review'
         state['elapsed']=round(time.monotonic()-start,3)
     except (OSError,ValueError,KeyError,subprocess.SubprocessError) as exc:
         state=response(False,'failed',job=str(job),mode=mode,error=str(exc))
+    state['director']=provider
     write(status,state);return state
+
+
+def submit(job,decision):
+    job=job.expanduser().resolve(strict=True)
+    pending=read(job/'rex-video.json')
+    if pending.get('state')!='awaiting_decision' or pending.get('job')!=str(job):
+        raise ValueError('这个作业不在等待决策，请用 result 查看进度或选择新目录')
+    request=read(job/'request.json')
+    if request.get('out')!=str(job):raise ValueError('作业路径已改变')
+    return run(dict(request,decision=decision,director='host'),pending)
+
+
 def strict(pairs):
     d={}
     for k,v in pairs:
@@ -163,13 +225,22 @@ def main():
         data=runpy.run_path(str(ROOT/'doctor.py'))['doctor'](ROOT)
         emit(data);return 0 if data.get('ok',False) else 1
     p=Parser(prog='rex-video '+cmd)
-    if cmd=='result':
+    if cmd=='submit':
+        p.add_argument('job',type=Path)
+        group=p.add_mutually_exclusive_group(required=True)
+        group.add_argument('--json-stdin',action='store_true')
+        group.add_argument('--decision',type=Path)
+        a=p.parse_args(args)
+        state=submit(a.job,json.load(sys.stdin,object_pairs_hook=strict) if a.json_stdin else json.loads(a.decision.read_text(encoding='utf-8'),object_pairs_hook=strict))
+    elif cmd=='result':
         p.add_argument('job',type=Path)
         state=result(p.parse_args(args).job)
     else:
         p.add_argument('prompt',nargs='?')
         p.add_argument('--json-stdin',action='store_true')
         p.add_argument('--mode',choices=MODES)
+        p.add_argument('--director',choices=['host'])
+        p.add_argument('--decision',type=Path,help='当前 AI 给出的分镜或剪辑表 JSON 文件')
         for k in [*FILE_ARGS,'out','word_captions']:p.add_argument('--'+k.replace('_','-'))
         for k in BOOL_ARGS:p.add_argument('--'+k.replace('_','-'),action='store_true',default=None)
         a=vars(p.parse_args(args));use_json=a.pop('json_stdin')
@@ -177,10 +248,12 @@ def main():
         if use_json:
             if a:raise ValueError('--json-stdin 不混用其他参数')
             a=json.load(sys.stdin,object_pairs_hook=strict)
+        elif 'decision' in a:
+            a['decision']=json.loads(a['decision'].read_text(encoding='utf-8'),object_pairs_hook=strict)
         state=run(a)
     emit(state)
     return 0 if state['ok'] else 3 if state['state']=='running' else 1
 if __name__=='__main__':
     try:sys.exit(main())
-    except (ValueError,TypeError,OSError,KeyError,subprocess.SubprocessError) as exc:
+    except (ValueError,TypeError,OSError,KeyError,RuntimeError,OverflowError,subprocess.SubprocessError) as exc:
         emit(response(False,'invalid',error=str(exc)));sys.exit(2)

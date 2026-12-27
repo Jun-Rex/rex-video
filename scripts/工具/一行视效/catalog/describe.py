@@ -12,7 +12,7 @@ def main():
     start=time.monotonic()
     api=runpy.run_path(str(root/'director_main.py'))
     out=a.out.resolve();out.mkdir(parents=True)
-    runtime=api['environment'](out)
+    runtime=api['environment'](out,needs_browser=False)
     src=a.media.resolve()
     if src.is_dir():
         subprocess.run(['python3','-IB',root/'catalog/make_catalog.py',src,out/'catalog.json'],check=True)

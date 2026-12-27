@@ -1,68 +1,93 @@
-# Rex Video 视频工具 · 源码版
+# 让你正在用的 AI 调用 Rex Video
 
-Rex Video提供本地命令、32 类场景的实现、Forge 受限绘图、复核工具和可编辑导出骨架。模型、系统程序、第三方运行库、预先烘焙的大型运行数据和用户素材需由运行环境另行提供。包内没有安装器、云服务凭据、网站或预览页面。解压到支持中文文件名的目录，从包根运行以下命令。
+**默认由当前 AI 做导演。** 它理解原句、读素材、做分镜。Rex Video 负责把决定变成画面、声音与时间线。无需另装大模型，也不用填模型厂商的密钥。
+
+## 接入方式
+
+| 当前工具 | 选择 |
+| --- | --- |
+| 客户端能读 Agent Skills | 将整个仓库放进客户端识别的技能目录，文件夹命名为 `rex-video`，让它加载根目录 [SKILL.md](SKILL.md)，保留 scripts 和 docs。 |
+| AI 有终端或本地进程工具 | 在仓库根调用 `./scripts/rex-video` 或 `python3 scripts/rex_video.py`。建议传 JSON，直接读取机器回执。 |
+| 客户端支持 MCP stdio | 按 [MCP 接入](docs/mcp.md) 提供本地命令。支持读场景、提交生成或已授权单片的剪辑决定、查询作业。 |
+| 只有终端，希望一句话自动完成 | [指定自己的导演命令](docs/director-command.md)，也可直接传已有分镜文件。 |
+| 只能聊天，不能运行本地工具 | 让 AI 按下面的格式写分镜，再在有渲染环境的电脑上运行。聊天窗口无法单独访问你的电脑或执行 FFmpeg。 |
+
+## 初次准备
+
+照[试跑说明](QUICKSTART.md)安装所需渲染依赖。使用已配置的环境时直接运行下面的命令。
 
 ```sh
-./scripts/rex-video --help
-./scripts/rex-video --list-styles
+./scripts/rex-video config
+./scripts/rex-video doctor
+./scripts/rex-video catalog
 ./scripts/rex-video schema
-./scripts/rex-video doctor
 ```
 
-如果解压器没有保留可执行位，可使用 `chmod +x scripts/rex-video scripts/工具/一行视效/rex-video scripts/工具/一行视效/engine/make` 恢复。未配置本机依赖时，体检可能报告部分功能不可用。
+`config` 显示配置位置、启用的模式与字段名，不显示命令内容。`doctor` 按功能报告缺项。只剪已有视频不要求 Chromium、Three.js 或语音模型。使用字幕和抽帧板要有 Pillow，生成三维场景还需 Node.js、无界面 Chromium、Three.js 和拟音库。机械与骨牌等场景需要单独的预烘焙数据。无界面 Chromium 用于渲染帧，不需要打开网页。
 
-## 运行边界
+验证平台为 macOS。普通宿主入口提供 Python 调用方式，其他系统尚未整片验收。Forge 目前需要 macOS 系统沙盒。解压后若可执行位丢失，可用 `chmod +x scripts/rex-video scripts/工具/一行视效/rex-video scripts/工具/一行视效/engine/make` 恢复。
 
-- 支持本地命令的 AI 宿主可以调用入口。JSON 接口和 MCP 可用性以当前包的实际命令为准。当前生成、审查与部分智能剪辑仍调用 Rex Video 本地推理实现。支持调用的宿主不同于实际运行模型的平台。
-- 需要 Bash、Python 3.11 或更新版本和 Node.js 22。视频处理使用本机 ffmpeg、ffprobe。不同功能还需要 NumPy、SciPy、Pillow、Playwright 和 Chromium。配置见下方。本地推理优先读取环境变量。
-- BRUSH 指向已有画笔运行库的父目录，下面应有 node_modules/three 和 node_modules/playwright-core。CHROME_PATH 指向本机 Chromium headless shell，PLAYWRIGHT_PATH 可覆盖 Playwright 模块位置。机械、骨牌等需要对应的烘焙资产。Forge 的隔离绘图与部分语音工具依赖 macOS。未验证其他平台整片运行。
-- 使用 REX_VIDEO_ASR_PYTHON 与本机现有识别模型时按授权处理音视频。为迁移移除了宿主机远程调度与私人盘符配置。REX_VIDEO_REMOTION_MODULES 可指向已有 Remotion 的 node_modules。默认仅生成编辑骨架并记录依赖，不自动安装或复制机器上的音效库。
-- 各模块的适用授权和改动见 [来源清单](scripts/工具/一行视效/来源与许可.md)。保留所有许可和声明。媒体、模型、字体、编辑工程和商业服务分别核权，软件许可不授予他人素材的发布权或外部服务的访问权。依赖版本以本地安装和各自许可证为准。
+## 个人设置
 
-## 配置本地导演
-
-先用[免模型示例](QUICKSTART.md)准备渲染工具。自然语言生成和选镜另需能导入 `mlx_lm.models.muse_glimmer` 的 MLX Python 环境。当前实现只接受 `Muse-Glimmer-1.5-30B-Uncensored-oQ6e` 主模型，逐项检查架构和权重。测试使用的 mlx_lm 版本为 `0.32.3.dev8+g0d4d3d04f`。普通 Python 环境或其他模型不能直接替换。仓库不提供模型下载、通用云 API 或一键安装模型的脚本。
-
-下方路径供示意。改成现有本机路径，推理目录需要可写，模型目录保留原名。使用 Python 虚拟环境时，把其 bin 目录放到调用进程的 PATH 前面。
-
-```sh
-export REX_VIDEO_ASSETS="$HOME/.local/share/rex-video"
-mkdir -p "$REX_VIDEO_ASSETS"
-export REX_VIDEO_MODEL="/path/to/Muse-Glimmer-1.5-30B-Uncensored-oQ6e"
-export REX_VIDEO_PYTHON="/path/to/mlx-env/bin/python3"
-export REX_VIDEO_MLX="/path/to/parent-containing-mlx_lm"
-./scripts/rex-video doctor
-```
-
-入口兼容资源目录中 `local.json` 的旧配置键 `KA_MODEL`、`KA_PYTHON`、`KA_MLX`。可选的 `REX_VIDEO_MODEL_LOCK` 指向同一台机器上多个任务共用的锁文件。请勿将任何私人配置或权重提交到 Git。
-
-## 选用标准输入输出接入
-
-命令行直接使用脚本入口，不需要额外常驻服务。MCP 模式需要已安装官方 Python MCP 2 SDK 的解释器，使用 MCP_PY 指定。运行 `./scripts/rex-video mcp --root "$JOB_ROOT"` 时，JOB_ROOT 必须是当前用户可用、已授权的本地绝对目录。MCP 只向调用方暴露实际工具列表所列的能力。没有 SDK 时仍可使用 CLI。
-
-留意各模块 README 中面向开发的测试命令只适用于源仓。新版打包入口避免捆绑项目测试脚本、其他任务的输入输出和宿主机调度规则。无界面 Chromium 仅供离线帧渲染。
-
-## 让已有 AI 直接调用
-
-只需从本机进程调用。shell 和 Python 客户端也可直接运行，无需常驻进程。
-
-```sh
-./scripts/rex-video run --mode generate '横屏七秒，先大字「海」再缩回组成「山海录」，不要字幕。' --out ./cuts/title-01
-./scripts/rex-video result ./cuts/title-01
-```
-
-```python
-import json, subprocess
-request = {"mode":"edit", "media":"./input.mp4", "split_scenes":True, "out":"./cuts/cut-01", "prompt":"只剪出灯塔镜头的四秒，竖版，不加字幕。"}
-p = subprocess.run(["./scripts/rex-video", "run", "--json-stdin"], input=json.dumps(request), capture_output=True, text=True)
-answer = json.loads(p.stdout)
-print(answer)
-```
-
-如需 MCP，由本机支持 stdio 的宿主运行 `scripts/rex-video mcp --root 绝对作业目录`。可用 `rex_video_create` 生成、`rex_video_status` 查询。另加 `--input 一条绝对路径的原片.mp4` 才开放 `rex_video_edit`，仅接受提示词。每次在作业目录保留一份输入视频副本，不导入同名字幕。返回的相对路径以授权作业根为准。客户端可在超时前保存编号，重新连接后继续查询。无需填写网络地址。宿主能看见提示词和本地工具响应，请自行选择可信的运行环境。
+不创建配置文件也能使用默认模式。只添加需要的字段。默认位置为 `~/.config/rex-video/config.json`，支持 `XDG_CONFIG_HOME` 和绝对路径 `REX_VIDEO_CONFIG`。环境变量优先。不会从素材目录自动发现命令。
 
 ```json
-{"command":"/path/to/rex-video/scripts/rex-video","args":["mcp","--root","/path/to/jobs"],"env":{"MCP_PY":"/path/to/python-with-mcp2","REX_VIDEO_ASSETS":"/path/to/rex-video-assets","BRUSH":"/path/to/brush"}}
+{
+  "director": "host",
+  "asr": "off"
+}
 ```
 
-这是进程启动参数示例。不同 AI 主机的配置外层结构与工作区权限不同。包不注册系统服务，不更改 AI 的配置。生成与视觉复核依赖本机 Apple Silicon、MLX 运行环境和 Muse Glimmer 1.5 30B 主权重。本次只验证了已配置的 Mac。可执行 `./scripts/rex-video doctor` 了解每项依赖。现成计划用 `mode=replay` 不启动模型，渲染所需的依赖和素材仍需在本机就绪。
+| 字段 | 作用 |
+| --- | --- |
+| `director` | `host` 由当前助手提交决定，`command` 调你信任的程序，`glimmer` 指定旧版 MLX 适配器。 |
+| `director_command`、`director_timeout` | 本机命令参数数组、每次调用的超时秒数。详见[收发格式](docs/director-command.md)。 |
+| `asr` | `off` 使用现成字幕或不转写，`command` 调自己的识别器，`whisper` 选用内置兼容流程。 |
+| `asr_command` | 本机识别器参数数组，Rex Video 追加原片与目标 SRT 的绝对路径。[更换模型、语言与解释器](docs/asr.md)。 |
+| `asr_python`、`whisper_dir` | 内置 Whisper 兼容流程的解释器与权重目录。 |
+| `brush`、`chrome_path`、`playwright_path`、`playwright_browsers_path` | 分别指向含 node_modules 的目录、浏览器可执行文件、playwright-core 和浏览器缓存目录。 |
+| `assets`、`ffmpeg_dir` | 自备烘焙资产根目录，含 ffmpeg 与 ffprobe 的可执行文件目录。 |
+| `font_zh`、`font_en`、`remotion_modules`、`mcp_python` | 字幕字体、Remotion 运行库和安装了 MCP 2 的解释器。 |
+
+两种命令都只接受本机的可信配置，未配置不会改用其他模型。使用第三方客户端或自选命令时，先确认它如何处理提示、字幕和画面。不要把含凭据或私人路径的配置放进仓库。
+
+## 调用示例
+
+这个例子模拟宿主已经做好分镜。命令行的 `decision` 是宿主给出的数据，用户只需在助手中说出原句。
+
+```sh
+./scripts/rex-video run --json-stdin <<'JSON'
+{
+  "mode":"generate",
+  "prompt":"做一条6秒横版片头，先「茶」再归位组成「一盏茶」，不要字幕。",
+  "out":"cuts/tea",
+  "decision":{"width":1920,"height":1080,"fps":24,"scenes":[
+    {"route":"wordmark","prompt":"先「茶」再归位组成「一盏茶」，青绿色纸伞","seconds":6}
+  ]}
+}
+JSON
+./scripts/rex-video result cuts/tea
+```
+
+如果助手需要先看本地素材，分成两次工具调用。第一次拿素材清单、原片时间和抽帧。第二次传你的 AI 选出的镜头。以下示例假设 input.mp4 长于 5 秒。
+
+```sh
+./scripts/rex-video run --mode edit --media ./input.mp4 --split-scenes \
+  '剪出原片第 1 到 5 秒，做成竖屏' --out cuts/clip
+./scripts/rex-video submit cuts/clip --json-stdin <<'JSON'
+{"width":1080,"height":1920,"fps":24,"shots":[{"id":"master","start":1,"end":5}]}
+JSON
+./scripts/rex-video run --mode revise --previous cuts/clip \
+  '加字幕「风从海上来」' --out cuts/clip-v2
+./scripts/rex-video submit cuts/clip-v2 --json-stdin <<'JSON'
+{"changes":[{"shot":1,"caption":"风从海上来","en":""}]}
+JSON
+```
+
+`awaiting_decision` 表示等待宿主提交，资料在 `brief`。此时不会在后台自行渲染。提交时只传决策对象。也可用 `--decision 文件.json`。保持素材与字幕不变。输入不支持时解释缺口，不要用别的镜头顶替。若超时，优先用 `result 作业目录` 核对。
+
+`ready` 或 `review` 并且有 `video` 才已导出。检查 `review`、`edit`、`fcpxml` 和可用的 `srt`。工程和本地抽帧可能包含完整原片、字幕和路径，默认仅交付核验过的成片。
+
+## 旧版本机导演
+
+仅在主动选择 `director: glimmer` 时才加载此专用适配器。它保留 Apple Silicon、MLX 和 Muse-Glimmer-1.5-30B-Uncensored-oQ6e 的权重校验，避免把其他模型的结果误记为该模型。沿用旧环境可设置 `REX_VIDEO_DIRECTOR=glimmer`，并提供 `REX_VIDEO_ASSETS` 下的 local.json 或 `REX_VIDEO_MODEL`、`REX_VIDEO_PYTHON`、`REX_VIDEO_MLX`。这些约束只适用于此适配器。先前版本的工程仍可用 `result` 回读，直接回放分镜无需启动它。

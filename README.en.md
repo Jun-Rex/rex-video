@@ -34,7 +34,7 @@ Look for `cuts/boat/run/render/result/film.mp4`. The [hand-written plan](example
 
 ## Connect an assistant
 
-Keep [SKILL.md](SKILL.md) and the scripts together. Use `./scripts/rex-video schema` for the JSON contract, `run --json-stdin` to submit a job and `result JOB` to recover its status. See [local setup and MCP](PORTABLE.md) for details. The director currently requires a specific Glimmer 30B model and MLX on Apple Silicon. Weights and large baked assets are separate. Some shots need those assets. Other platforms have not been tested end to end.
+Keep [SKILL.md](SKILL.md) and the scripts together. Use `./scripts/rex-video schema` for the JSON contract, `run --json-stdin` to submit a job and `result JOB` to recover its status. See [local setup and MCP](PORTABLE.md) for details. By default your current assistant is the director. It submits a decision inline or sends it through `submit JOB --json-stdin` after receiving `awaiting_decision`. No additional LLM, model-specific runtime or API key is required. Optional [external director](docs/director-command.md) and [speech recognition](docs/asr.md) commands are configured independently. Speech recognition is off by default. The old Glimmer adapter is opt-in. Weights and large baked assets are separate. Some shots need those assets. Other platforms have not been tested end to end.
 
 Editable projects may include full source clips. Review the exported MP4 before sharing. Keep local job folders private.
 

@@ -16,7 +16,7 @@
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
-python3 -m pip install numpy scipy
+python3 -m pip install numpy scipy pillow
 export BRUSH="$PWD/.runtime"
 mkdir -p "$BRUSH"
 npm install --prefix "$BRUSH" --no-save three@0.186.0 playwright-core@1.63.0
@@ -42,7 +42,7 @@ python3 examples/smoke.py --out cuts/boat
 ./scripts/rex-video result cuts/boat-spring
 ```
 
-纸色、季节、时段和方向由场景代码识别。换成折鹤等新动作需要其他场景。没有字幕的纸船示例不依赖 Pillow、模型权重、外部素材或 Remotion 运行库。每次使用新的输出目录，旧作业可保留对照。
+纸色、季节、时段和方向由场景代码识别。换成折鹤等新动作需要其他场景。Pillow 用于字幕和抽帧板。没有字幕的纸船示例不依赖 Pillow、模型权重、外部素材或 Remotion 运行库。每次使用新的输出目录，旧作业可保留对照。
 
 ## 回放模型做的片头
 
@@ -53,3 +53,14 @@ python3 examples/smoke.py --out cuts/boat
 ```
 
 保留两个引号，第一对里放单字，第二对里放含有这个字的片名。比如「舟」和「一叶舟」。文字会按实际字体宽度排布。
+
+## 接入当前 AI
+
+先运行 `./scripts/rex-video config` 和 `./scripts/rex-video doctor`。默认 `director` 是 `host`。把这个仓库交给能运行本地命令的助手，让它读取 [SKILL.md](SKILL.md)。详细步骤见[接入与配置](PORTABLE.md)。
+
+第一次只想从终端模拟一次助手提交，可用已保存的决定。
+
+```sh
+./scripts/rex-video run '春天山村，红色蒸汽小火车拖三节车厢向左驶过。7秒横版，不要字幕。' --out cuts/train-host
+./scripts/rex-video submit cuts/train-host --decision examples/spring-train.json
+```

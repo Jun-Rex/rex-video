@@ -1,5 +1,5 @@
-"""Try the local scene library. Ask Glimmer to inspect actual frames before accepting the result."""
-import argparse,fcntl,hashlib,json,os,runpy,subprocess,sys,time
+"""Try the local scene library. Ask the configured director to inspect actual frames before accepting the result."""
+import argparse,contextlib,hashlib,json,os,runpy,subprocess,sys,time
 from pathlib import Path
 
 here=Path(__file__).resolve().parent
@@ -14,13 +14,19 @@ def run():
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--library',type=Path)
     a=p.parse_args()
+    provider=os.environ.get('REX_VIDEO_DIRECTOR','host')
+    if provider not in ('command','glimmer'):
+        p.error('宿主模式请通过 rex-video run 提交 decision')
     d=a.out.resolve();d.mkdir(parents=True)
     t=time.monotonic()
     env=os.environ.copy()
-    home=Path(env.get('KA_ASSETS',Path.home()/'.local/share/rex-video'))
-    lock=Path(env.get('KA_MODEL_LOCK',home/'director.lock'))
-    with lock.open('a') as f:
-        fcntl.flock(f,fcntl.LOCK_EX)
+    with contextlib.ExitStack() as stack:
+        if provider=='glimmer':
+            import fcntl
+            home=Path(env.get('KA_ASSETS',Path.home()/'.local/share/rex-video'))
+            lock=Path(env.get('KA_MODEL_LOCK',home/'director.lock'))
+            f=stack.enter_context(lock.open('a'))
+            fcntl.flock(f,fcntl.LOCK_EX)
         attempt=subprocess.run([ka/'rex-video','--out',d/'catalogue','--',a.prompt])
     def result(folder):
         info=json.loads((d/folder/'receipt.json').read_text())

@@ -325,6 +325,8 @@ def align(asr_dir, approved, outdir, edit=None):
     try:
         original=load(src/'meta.json')
         require(original['stage']=='complete' and not original.get('alignment'), '需要未校过的完整原始转写')
+        require(original.get('timing_source') != 'subtitle',
+                '当前识别器只提供句级字幕，无法逐词对齐。请校对 SRT 后用 --talk')
         for ext in ('json','srt'):
             require(digest(src/('transcript.'+ext))==original[ext+'_sha256'], '原始转写指纹不符')
         doc=load(src/'transcript.json')

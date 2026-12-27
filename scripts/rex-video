@@ -1,9 +1,4 @@
 #!/bin/sh
 set -eu
 base=$(CDPATH= cd -P "$(dirname "$0")" && pwd)
-# Existing KA environments stay usable. Public names take precedence.
-for key in ASSETS MODEL PYTHON MLX MODEL_LOCK ASR_PYTHON REMOTION_MODULES; do
-  value=$(printenv "REX_VIDEO_$key" || :)
-  if [ -n "$value" ]; then export "KA_$key=$value"; fi
-done
-exec "$base/工具/一行视效/rex-video" "$@"
+exec python3 -IB "$base/rex_video.py" "$@"

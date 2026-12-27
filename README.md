@@ -18,72 +18,55 @@
   <a href="README.en.md">English</a>
 </p>
 
-## 从一句话到一条片
+## 用你正在用的 AI，当这条片的导演
 
-> 给读书会做一条7秒横版片头，先大字「海」再缩回组成「山海录」，不要字幕。
+> 给春日出游做一条横版七秒动画，一辆红色的蒸汽小火车，拖着三节车厢，从右往左穿过微缩山村。不要字幕。
 
-![《山海录》四帧。海字从一把撑开的伞上缩回片名中间](docs/wordmark.jpg)
+![红色蒸汽机车驶过山村，镜头逐渐拉远](docs/spring-train.jpg)
 
-这条片头用本机 Glimmer 30B 选镜、定时和写分镜。Rex Video 用 Three.js 画出纸伞和汉字，合成声音，导出 MP4 和可编辑时间线。[这份分镜](examples/wordmark.json)保留了模型的原始决定。改两个引号里的字，就能换成自己的片名。
+助手读完 [Skill](SKILL.md)，选择微缩山村场景，写下[这份分镜](examples/spring-train.json)。Rex Video 生成三维动画和车轮拟音，导出 7 秒成片和时间线。这次没有启动第二个模型。
 
-已经拍好了素材，也可以说 **「只剪出海岸灯塔的四秒，不要字幕」**。我们用一条有十个镜头的测试片试过，最终取了原片第 11.5 秒到 15.5 秒。剪完还可以继续提修改要求。
+**默认不绑定模型，也不用填 API Key。** 让支持本地工具的 AI 助手读取整个技能目录。你说一句话，它负责规划和提交，Rex Video 在电脑上执行。
+
+| 你的环境 | 从哪里开始 |
+| --- | --- |
+| 能加载 Skill 的 AI | 下载 [rex-video.zip](https://github.com/Jun-Rex/rex-video/releases/latest/download/rex-video.zip)，解压后保留整个文件夹，按客户端方式加载 [SKILL.md](SKILL.md)。 |
+| 能调用终端的 AI | 使用 [CLI 和 JSON 接口](PORTABLE.md)，可先看素材和抽帧，再提交剪辑决定。 |
+| 支持 MCP 的客户端 | [配置本地 MCP](docs/mcp.md)，提供场景目录、生成、授权单片剪辑与状态查询。 |
+| 想自己选语音识别或导演程序 | [接入语音识别](docs/asr.md) · [接入独立导演](docs/director-command.md) |
 
 ## 先让纸船动起来
 
 ![纸船从摊开、对折、成形到穿桥的四帧](docs/paper-boat.jpg)
 
-这是一个**手写分镜**。不需要模型、账号或自己的素材，适合先检查这台电脑能不能出片。
+只用终端也能试。准备 Python 3.11+、Node.js 22、FFmpeg 等[渲染依赖](QUICKSTART.md)后，运行下面的命令。
 
 ```sh
 git clone https://github.com/Jun-Rex/rex-video.git
 cd rex-video
 ./scripts/rex-video catalog
-```
-
-按[三步试跑](QUICKSTART.md)准备 Python、Node.js、FFmpeg 和无界面 Chromium。准备好后，运行下面的脚本。
-
-```sh
 python3 examples/smoke.py --out cuts/boat
 ```
 
-打开 `cuts/boat/run/render/result/film.mp4`。试着把[分镜](examples/paper-boat.json)里的秋日改成春日、白纸改成红纸，再换一个输出目录。
-
-## 交给你常用的 AI
-
-| 你的环境 | 怎么用 |
-| --- | --- |
-| 支持 Agent Skills | 把仓库作为一个完整技能目录，入口是 [SKILL.md](SKILL.md)。保留同级的 `scripts/`。 |
-| 能执行本地命令 | 用 `./scripts/rex-video schema` 读参数，向 `run --json-stdin` 发送 JSON。 |
-| 支持 MCP stdio | [配置本地进程](PORTABLE.md)。默认提供生成和状态查询，明确指定一条原片后才提供剪辑。 |
-
-宿主需要能调用本机工具。当前自然语言导演依赖 Apple Silicon 上的指定 Glimmer 模型和 MLX 环境，权重与大型预烘焙素材单独准备。**没有模型也能复现上面的两条动画**。已验证 macOS，其他系统尚未做整片验收。
-
-<details>
-<summary><b>已配好本地导演？展开看生成、剪辑和改片命令</b></summary>
+打开 `cuts/boat/run/render/result/film.mp4`。这个示例用[手写分镜](examples/paper-boat.json)，换掉纸色、季节和方向就能复跑。也可以回放上面的小火车。
 
 ```sh
-./scripts/rex-video doctor
-
-./scripts/rex-video run --mode generate \
-  '给读书会做一条7秒横版片头，先大字「海」再缩回组成「山海录」，不要字幕。' \
-  --out cuts/title
-
-./scripts/rex-video run --mode edit --media ./input.mp4 --split-scenes \
-  '只剪出海岸灯塔的四秒，不要字幕' --out cuts/coast
-
-./scripts/rex-video run --mode revise --previous cuts/coast \
-  '加上字幕「风从海上来」' --out cuts/coast-v2
-
-./scripts/rex-video result cuts/coast-v2
+./scripts/rex-video run --mode replay --plan examples/spring-train.json --out cuts/train
 ```
 
-使用有权处理的本地原片。每次选一个新目录，保留上一版。若任务超时，先查询状态，避免重复渲染。
+## 有素材就直接剪
 
-</details>
+> 只剪出海岸灯塔的四秒，不要字幕。
+
+在一条 19 秒、4 个镜头的测试片上，助手查看 Rex Video 抽出的画面，选中第三镜的 11.25 到 15.25 秒。再说「加上字幕『暮色航标』」，就可以在原剪辑上改出下一版。
+
+- 已有口播字幕，放一份同名 SRT 即可。语音识别默认关闭，可以[自行配置识别程序、模型和语言](docs/asr.md)。
+- 在支持本地工具的客户端里，助手负责执行完整流程。只在普通终端传原句会得到 `awaiting_decision`，可提交分镜或选用[自己的导演命令](docs/director-command.md)。纯聊天窗口需连接本地执行工具。
+- 实测环境为 macOS。其他系统尚未整片验收。渲染工具、语音模型与大型预烘焙素材按需另备。
 
 ## 能改到哪一步
 
-- **做动画**　目录有 32 类程序化场景，包括 [水墨](scripts/工具/一行视效/styles/ink)、[公路追车](scripts/工具/一行视效/styles/drive)和[折纸](scripts/工具/一行视效/styles/origami)。每类都有自己的动作范围。部分依赖额外资产。实验性的 [Forge](scripts/工具/一行视效/creative/forge/language.md) 能补充受限的二维静音动画。
+- **做动画**　目录有 32 类程序化场景，包括 [水墨](scripts/工具/一行视效/styles/ink)、[公路追车](scripts/工具/一行视效/styles/drive)和[折纸](scripts/工具/一行视效/styles/origami)。每类都有自己的动作范围。部分依赖额外资产。实验性的 [Forge](docs/forge.md) 能补充受限的二维静音动画。
 - **剪原片**　从长素材中找镜头，按口播和字幕剪辑，调整取景、色彩和声音。自动转写的字幕要听校。
 - **继续改**　常规作业保留 `edit.json`、FCPXML 和 Remotion 工程源码。纯绘图作业保留绘图程序。交付前请看一遍动作结尾、字幕和声音。
 

@@ -3,10 +3,12 @@ import argparse
 import asyncio
 import json
 import hashlib
+import math
 from contextlib import contextmanager
 import os
 from pathlib import Path
 import re
+import runpy
 import secrets
 import stat
 import subprocess
@@ -16,38 +18,68 @@ import time
 
 os.environ["OTEL_SDK_DISABLED"] = "true"
 
+from jsonschema import Draft202012Validator
 from mcp import MCPError, types
 from mcp.server import Server
 from mcp.server.stdio import stdio_server
 
 REX_ROOT = Path(__file__).resolve().with_name("rex-video")
-MODES = ("auto", "generate", "forge")
+STYLES = runpy.run_path(str(REX_ROOT.parent / "styles/catalog.py"))
 JOB = r"rex-video-[a-f0-9]{32}"
-TOOLS = [
-    types.Tool(name="rex_video_create", description=(
-        "按一句话启动本机视频生成，生成完成前返回 job。不会发布。"
-        "请保留 job 并用 rex_video_status 查询，切勿为轮询重复创建。作业保留到本地移走为止。"),
-        inputSchema=dict(type="object", additionalProperties=False, required=["prompt"],
-                         properties=dict(prompt=dict(type="string", minLength=1, maxLength=4000),
-                                         mode=dict(type="string", enum=list(MODES), default="auto"))),
-        annotations=types.ToolAnnotations(readOnlyHint=False, destructiveHint=False,
-                                          idempotentHint=False, openWorldHint=False)),
-    types.Tool(name="rex_video_status", description=(
-        "通过 rex_video_create 返回的 job 查询本地作业。video 相对已授权根目录，review 状态需人工复核。"),
-        inputSchema=dict(type="object", additionalProperties=False, required=["job"],
-                         properties=dict(job=dict(type="string", pattern="^" + JOB + "$"))),
-        annotations=types.ToolAnnotations(readOnlyHint=True, openWorldHint=False))
-]
+JOB_HINT = "先查 rex_video_catalog。请由当前 AI 编写 decision。异步返回 job，用 rex_video_status 查询，不要重复创建。"
 
 
+def _object(**properties):
+    return dict(type="object", additionalProperties=False, required=list(properties),
+                properties=properties)
+
+
+def _decision_schema(edit=False):
+    timing = dict(start=dict(type="number", minimum=0),
+                  end=dict(type="number", exclusiveMinimum=0),
+                  speed=dict(type="number", minimum=.8, maximum=1.3),
+                  transition=dict(type="string", enum=["cut", "fade"]),
+                  caption=dict(type="string", description="无字幕时为空字符串"),
+                  en=dict(type="string", description="无英文翻译时为空字符串"))
+    if edit:
+        name = "shots"
+        row = _object(id=dict(type="string", enum=["master"]), **timing)
+    else:
+        name = "scenes"
+        row = _object(route=dict(type="string", enum=list(STYLES["NAMES"])),
+                      prompt=dict(type="string", minLength=1, description="绘制要求。结构化场景请用 JSON 字符串"),
+                      seconds=dict(type="integer", minimum=5, maximum=12), **timing)
+    sizes = [1080, 1920]
+    axis = dict(type="integer", enum=sizes, description="横版 1920×1080，竖版 1080×1920")
+    plan = _object(width=axis, height=axis, fps=dict(type="integer", enum=[24, 30]),
+                   **{name: dict(type="array", items=row, minItems=1, **({} if edit else {"maxItems": 6}))})
+    return _object(prompt=dict(type="string", minLength=1, maxLength=4000, description="用户原始需求"),
+                   decision=plan)
+
+
+WRITES = types.ToolAnnotations(readOnlyHint=False, destructiveHint=False,
+                               idempotentHint=False, openWorldHint=False)
+READS = types.ToolAnnotations(readOnlyHint=True, openWorldHint=False)
+CATALOG = types.Tool(
+    name="rex_video_catalog",
+    description=("列出本地程序动画场景与分镜规则。传 route 查单个场景示例。"
+                 "若授权单片，另返回时长和尺寸，不传出片名、路径或画面。"),
+    inputSchema=dict(type="object", additionalProperties=False,
+                     properties=dict(route=dict(type="string", enum=list(STYLES["NAMES"])))),
+    annotations=READS)
+CREATE = types.Tool(
+    name="rex_video_create",
+    description=("按用户原话和宿主 AI 给出的 scenes 分镜在本机生成影片。" + JOB_HINT),
+    inputSchema=_decision_schema(), annotations=WRITES)
+STATUS = types.Tool(
+    name="rex_video_status",
+    description="查询本机作业。video 相对已授权根目录，review 状态需人工复核。",
+    inputSchema=_object(job=dict(type="string", pattern="^" + JOB + "$")), annotations=READS)
 EDIT = types.Tool(
     name="rex_video_edit",
-    description=("剪辑宿主启动时明确共享的单条本机视频。只传剪辑需求，不传路径或媒体内容。"
-                 "本地作业保存一份与原片等大的副本，不读取同名字幕。用 rex_video_status 查询进度，勿重复提交。"),
-    inputSchema=dict(type="object", additionalProperties=False, required=["prompt"],
-                     properties=dict(prompt=dict(type="string", minLength=1, maxLength=4000))),
-    annotations=types.ToolAnnotations(readOnlyHint=False, destructiveHint=False,
-                                      idempotentHint=False, openWorldHint=False))
+    description=("按原片秒数剪辑唯一授权的单片，shots 每镜 id 为 master。不读取同名字幕。"
+                 "每次保存整段原片副本。没有画面依据时，不要猜镜头位置。" + JOB_HINT),
+    inputSchema=_decision_schema(edit=True), annotations=WRITES)
 
 
 class Rejected(ValueError):
@@ -149,6 +181,27 @@ class SharedVideo:
         anchor = Path(self.path.anchor)
         return _file(anchor, anchor.stat(), self.path, video=True)
 
+    def metadata(self):
+        # Probe only the already-authorized descriptor. Do not expose tags or names to the host.
+        with self._open() as src:
+            _require(_fingerprint(src) == self.identity, "共享原片已变更，请重新授权")
+            fd = src.fileno()
+            data = json.loads(subprocess.check_output(
+                ["ffprobe", "-v", "error", "-protocol_whitelist", "file", "-format_whitelist", "mov",
+                 "-select_streams", "v:0", "-show_entries",
+                 "stream=width,height,duration:stream_side_data=rotation:format=duration",
+                 "-of", "json", f"/dev/fd/{fd}"],
+                pass_fds=(fd,), timeout=20, stderr=subprocess.DEVNULL))
+            _require(_fingerprint(src) == self.identity, "读取期间原片已变更，请重新授权")
+        _require(data.get("streams"), "授权媒体没有可读视频轨")
+        stream = data["streams"][0]
+        duration = float(stream.get("duration") or data.get("format", {}).get("duration") or 0)
+        _require(math.isfinite(duration) and duration > 0, "授权视频缺少有效时长")
+        w, h = stream.get("width"), stream.get("height")
+        if any(row.get("rotation", 0) % 180 for row in stream.get("side_data_list", [])):
+            w, h = h, w
+        return dict(id="master", width=w, height=h, seconds=duration)
+
     def copy_to(self, folder):
         # No path from the prompt or the MCP call is used in this operation.
         with self._open() as src:
@@ -185,20 +238,50 @@ class Bridge:
         _require(os.path.samestat(self.identity, _checked(self.root, directory=True)),
                  "授权工作根已变化，请重启桥接")
 
+    def catalog(self, args):
+        self._verify_root()
+        route = args.get("route")
+        _require(not args or (set(args) == {"route"} and isinstance(route, str)
+                              and route in STYLES["NAMES"]), "请只传一个有效场景 route，或空对象")
+        result = dict(ok=True, director="host", routes=[
+            dict(id=k, name=v, menu=STYLES["STYLES"].get(k, {}).get("menu", ""))
+            for k, v in STYLES["NAMES"].items() if not route or k == route],
+            rules=("每镜 5–12 整秒，flower 和 domino 固定 9 秒。完整镜头 start=0，end=seconds，"
+                   "speed=1，首镜 transition=cut，后续可用 fade。无字幕时 caption 和 en 均为空字符串。"
+                   "机械和骨牌需要额外资产。输入视频剪辑的 start 和 end 使用原片时间轴的秒数。"))
+        if route:
+            result["example"] = STYLES["STYLES"].get(route, {}).get("example")
+            guide = runpy.run_path(str(REX_ROOT.parent / "styles/composition.py"))
+            result["instructions"] = guide["instructions"]("", route, [])
+        if self.shared:
+            result["input"] = self.shared.metadata()
+        return result
+
     def create(self, args):
-        prompt = args.get("prompt")
-        mode = args.get("mode", "auto")
-        _require(not set(args) - {"prompt", "mode"} and mode in MODES,
-                 "只接受 prompt 和 auto、generate、forge 三种 mode")
-        return self._launch(prompt, mode)
+        return self._launch(args, "generate")
 
     def edit(self, args):
-        _require(self.shared is not None and set(args) == {"prompt"}, "只接受授权单片的剪辑需求")
-        return self._launch(args["prompt"], "edit")
+        _require(self.shared is not None, "没有授权单片")
+        return self._launch(args, "edit")
 
-    def _launch(self, prompt, mode):
-        _require(isinstance(prompt, str) and prompt.strip() and len(prompt) <= 4000 and "\0" not in prompt,
-                 "请提供 1 到 4000 个字符的非空提示词")
+    def _launch(self, args, mode):
+        tool = EDIT if mode == "edit" else CREATE
+        # The SDK advertises the schema but clients need not enforce it.
+        error = next(Draft202012Validator(tool.input_schema).iter_errors(args), None)
+        if error:
+            field = ".".join(map(str, error.path)) or "prompt + decision"
+            raise Rejected(f"请按 {tool.name} 的 schema 提交 {field}，不接受额外字段")
+        prompt, decision = args["prompt"], args["decision"]
+        _require(prompt.strip() and "\0" not in prompt, "请提供非空提示词")
+        _require(decision["width"] != decision["height"], "请使用横版或竖版 1080p")
+        rows = decision["shots"] if mode == "edit" else decision["scenes"]
+        duration = self.shared.metadata()["seconds"] if mode == "edit" else None
+        _require(rows[0]["transition"] == "cut", "首镜请使用 cut")
+        for row in rows:
+            if mode == "generate" and row["route"] in ("flower", "domino"):
+                _require(row["seconds"] == 9, "flower 和 domino 仅支持 9 秒")
+            limit = duration if duration is not None else row["seconds"]
+            _require(0 <= row["start"] < row["end"] <= limit, "入出点必须在镜头或授权原片时长内")
         self._verify_root()
         job = "rex-video-" + secrets.token_hex(16)
         folder = self.root / job
@@ -206,19 +289,20 @@ class Bridge:
         _checked(folder, directory=True)
         out = folder / "job"
         _require(not os.path.lexists(out), "作业已存在")
-        spec = dict(mode=mode, prompt=prompt, out=str(out))
+        spec = dict(mode=mode, director="host", prompt=prompt, decision=decision, out=str(out))
         response = dict(job=job, ok=False, state="running")
         if mode == "edit":
             dest, size = self.shared.copy_to(folder)
             self._verify_root()
-            spec.update(media=str(dest), split_scenes=True)
+            spec["media"] = str(dest)
             response["source_copy_bytes"] = size
-        packet = json.dumps(spec, ensure_ascii=False).encode()
+        packet = json.dumps(spec, ensure_ascii=False, allow_nan=False).encode()
         # File-backed stdin lets the CLI continue after disconnection without inheriting MCP pipes.
         with tempfile.TemporaryFile(dir=folder) as src, (folder / "launch.json").open("xb") as log:
             src.write(packet)
             src.seek(0)
             child = subprocess.Popen([str(REX_ROOT), "run", "--json-stdin"], cwd=REX_ROOT.parent,
+                                     env=dict(os.environ, REX_VIDEO_DIRECTOR="host"),
                                      stdin=src, stdout=log, stderr=subprocess.DEVNULL,
                                      start_new_session=True, close_fds=True)
         threading.Thread(target=child.wait, daemon=True).start()
@@ -233,16 +317,18 @@ class Bridge:
         _checked(folder, directory=True)
         marker = _checked(folder / "launch.json", directory=False)
         path = folder / "job"
-        if not os.path.lexists(path) and marker.st_size == 0 and time.time() - marker.st_mtime < 30:
-            return dict(job=job, ok=False, state="running")
+        if not os.path.lexists(path / "rex-video.json"):
+            if marker.st_size == 0 and time.time() - marker.st_mtime < 30:
+                return dict(job=job, ok=False, state="running")
+            return dict(job=job, state="failed", ok=False, error="提交失败，请检查分镜和本机启动回执")
         return _status(self.root, self.identity, path, job)
 
 
 def make_server(bridge):
-    methods = {"rex_video_create": bridge.create, "rex_video_status": bridge.status}
-    tools = list(TOOLS)
+    methods = {CATALOG.name: bridge.catalog, CREATE.name: bridge.create, STATUS.name: bridge.status}
+    tools = [CATALOG, CREATE, STATUS]
     if bridge.shared is not None:
-        methods["rex_video_edit"] = bridge.edit
+        methods[EDIT.name] = bridge.edit
         tools.append(EDIT)
 
     async def list_tools(ctx, params):
@@ -253,6 +339,7 @@ def make_server(bridge):
         if method is None:
             raise MCPError(-32602, "未知工具")
         try:
+            _require(params.arguments is None or isinstance(params.arguments, dict), "参数必须是对象")
             data = await asyncio.to_thread(method, params.arguments or {})
         except Rejected as exc:
             data = dict(ok=False, state="invalid", error=str(exc))
@@ -261,7 +348,7 @@ def make_server(bridge):
         return types.CallToolResult(content=[types.TextContent(text=json.dumps(data, ensure_ascii=False))],
                                     structuredContent=data, isError="error" in data)
 
-    return Server("rex-video", version="1.0.0", on_list_tools=list_tools, on_call_tool=call)
+    return Server("rex-video", version="2.0.0", on_list_tools=list_tools, on_call_tool=call)
 
 
 async def main():

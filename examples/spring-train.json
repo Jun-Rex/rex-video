@@ -1,0 +1,18 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "scenes": [
+    {
+      "route": "diorama",
+      "prompt": "春天的微缩山村，红色蒸汽小火车拖着三节车厢，从右向左行驶过桥，镜头从车头跟拍到拉远露出整座浮岛。",
+      "seconds": 7,
+      "start": 0,
+      "end": 7,
+      "speed": 1,
+      "transition": "cut",
+      "caption": "",
+      "en": ""
+    }
+  ]
+}
