@@ -19,6 +19,7 @@ SETTINGS = {
     'model_lock': 'REX_VIDEO_MODEL_LOCK',
     'python': 'REX_VIDEO_PYTHON',
     'mlx': 'REX_VIDEO_MLX',
+    'studio_modules': 'REX_VIDEO_STUDIO_MODULES',
     'remotion_modules': 'REX_VIDEO_REMOTION_MODULES',
     'font_zh': 'REX_VIDEO_FONT_ZH',
     'font_en': 'REX_VIDEO_FONT_EN',
@@ -88,7 +89,7 @@ def main(args):
         return 0
     python = sys.executable
     module = 'director_main.py'
-    if cmd in ('catalog', 'schema', 'doctor', 'run', 'submit', 'result'):
+    if cmd in ('catalog', 'schema', 'doctor', 'run', 'submit', 'result', 'render'):
         module = 'agent_cli.py'
     elif cmd == 'mcp':
         python = os.getenv('MCP_PY') or python
@@ -101,6 +102,8 @@ def main(args):
         print('Rex Video | Skill · CLI · MCP\n'
               '  rex-video run "一句话" --out 新目录 [--media 原片 | --previous 作业]\n'
               '  rex-video submit 作业 --json-stdin    # 标准输入为宿主给出的决策对象\n'
+              '  rex-video render shot.html --size 1080x1440 --fps 60 --format mov --out 新目录\n'
+              '  rex-video render --preset glass-dashboard --out 新目录\n'
               '  rex-video result 作业\n'
               '  rex-video catalog | schema | config | doctor | mcp --help | run --help\n'
               '默认由当前 AI 规划。已配置的独立命令或 Glimmer 可选。详见 SKILL.md。')

@@ -60,7 +60,7 @@ class HostTools(unittest.IsolatedAsyncioTestCase):
     async def test_catalog_and_host_only_contract(self):
         async with self.client() as c:
             tools = {t.name for t in (await c.list_tools()).tools}
-            self.assertEqual(tools, {"rex_video_catalog", "rex_video_create", "rex_video_status"})
+            self.assertEqual(tools, {"rex_video_catalog", "rex_video_create", "rex_video_status", "rex_video_studio"})
             catalog = await self.call(c, "catalog", {})
             self.assertEqual(catalog["director"], "host")
             self.assertNotIn("input", catalog)

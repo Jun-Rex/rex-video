@@ -2,8 +2,9 @@
 import argparse,contextlib,hashlib,json,os,re,runpy,subprocess,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
-MODES=('auto','generate','edit','revise','forge','replay')
-FILE_ARGS={'media':'--media','previous':'--revise','plan':'--replay','texture':'--texture','approved_script':'--approved-script','reuse_transcript':'--reuse-transcript','illustrate':'--illustrate'}
+STUDIO=ROOT.parents[1]/'studio'/'driver.py'
+MODES=('studio','auto','generate','edit','revise','forge','replay')
+FILE_ARGS={'audio':'--audio','media':'--media','previous':'--revise','plan':'--replay','texture':'--texture','approved_script':'--approved-script','reuse_transcript':'--reuse-transcript','illustrate':'--illustrate'}
 BOOL_ARGS=('split_scenes','source_captions','talk','transcribe','blender','match_mix')
 FIELDS={'director','decision','prompt','out','mode','word_captions',*FILE_ARGS,*BOOL_ARGS}
 VERSION='rex-video/1'
@@ -23,11 +24,11 @@ def schema():
                word_captions={'enum':['highlight','karaoke','simple']})
     props.update({k:s for k in FILE_ARGS})
     props.update({k:{'type':'boolean'}for k in BOOL_ARGS})
-    return dict(protocol=VERSION,tool='rex_video',description='Create a local video or edit authorized footage with one prompt. Does not publish.',
+    return dict(protocol=VERSION,studio=runpy.run_path(str(STUDIO))['describe'](),tool='rex_video',description='Create a local video or edit authorized footage with one prompt. Does not publish.',
         inputSchema=dict(type='object',properties=props,required=['out'],additionalProperties=False,
             allOf=[{'if':{'required':['mode'],'properties':{'mode':{'const':m}}},'then':{'required':[k]}} for m,k in [('edit','media'),('revise','previous'),('replay','plan')]]+
             [{'if':{'not':{'required':['mode'],'properties':{'mode':{'const':'replay'}}}},'then':{'required':['prompt']}}]),
-        outputSchema=dict(type='object',required=['protocol','ok','state'],properties=dict(protocol={'const':VERSION},ok={'type':'boolean'},state={'enum':['ready','review','awaiting_decision','running','failed','invalid','unavailable']},job=s,video=s,review={'type':'array'},error=s)),
+        outputSchema=dict(type='object',required=['protocol','ok','state'],properties=dict(protocol={'const':VERSION},ok={'type':'boolean'},state={'enum':['ready','review','awaiting_selection','awaiting_decision','running','failed','invalid','unavailable']},job=s,video=s,review={'type':'array'},error=s)),
         invocation=['rex-video','run','--json-stdin'])
 def nonempty(r,k):
     return isinstance(r.get(k),str) and r[k].strip() and '\0' not in r[k]
@@ -53,7 +54,7 @@ def normalize(r):
     if 'word_captions'in r and r['word_captions'] not in ('highlight','simple','karaoke'):raise ValueError('逐词字幕模式无效')
     required={'revise':'previous','edit':'media','replay':'plan'}.get(mode)
     if required and required not in r:raise ValueError(mode+' 需要 '+required)
-    allowed=dict(auto=set(),forge=set(),generate={'texture','blender','match_mix'},edit={'media','illustrate','word_captions','approved_script','reuse_transcript',*BOOL_ARGS},revise={'previous','blender','match_mix'},replay={'plan','media','blender','source_captions','match_mix'})
+    allowed=dict(studio={'audio','previous'},auto=set(),forge=set(),generate={'texture','blender','match_mix'},edit={'media','illustrate','word_captions','approved_script','reuse_transcript',*BOOL_ARGS},revise={'previous','blender','match_mix'},replay={'plan','media','blender','source_captions','match_mix'})
     extra=set(r)-{'mode','out','prompt','director','decision'}-allowed[mode]
     if extra:raise ValueError(mode+' 不适用 '+', '.join(sorted(extra)))
     if mode=='replay' and {'prompt','decision','director'} & r.keys():raise ValueError('重放只读计划，改片使用 revise')
@@ -61,7 +62,7 @@ def normalize(r):
     for key,flag in FILE_ARGS.items():
         if key in r:
             path=Path(r[key]).expanduser().resolve(strict=True)
-            if key=='previous' and (path/'rex-video.json').is_file():
+            if mode!='studio' and key=='previous' and (path/'rex-video.json').is_file():
                 prior=result(path)
                 if not prior['ok'] or not prior.get('edit'):raise ValueError('复用目标没有可重剪的时间线')
                 path=Path(prior['edit']).parents[2]
@@ -86,6 +87,8 @@ def result(job):
             try:os.kill(status_data['pid'],0)
             except ProcessLookupError:return response(False,'failed',job=str(job),error='执行进程已退出，未收到终态回执')
         return status_data
+    if status_data.get('mode')=='studio':
+        return runpy.run_path(str(STUDIO))['verify'](job,status_data)
     receipt=folder/'receipt.json'
     if not receipt.is_file():return response(False,'unavailable',job=str(job),error='尚无任务回执')
     info=read(receipt)
@@ -139,6 +142,35 @@ def run(r, pending=None):
         job.mkdir(parents=True,exist_ok=False)
         write(job/'request.json',r)
         write(status,response(False,'running',mode=mode,job=str(job),pid=os.getpid()))
+    if mode=='studio':
+        start=time.monotonic()
+        if pending and (job/'decision.json').exists():raise ValueError('本作业已提交，请先查询 result')
+        try:
+            driver=runpy.run_path(str(STUDIO))
+            if not r.get('decision'):
+                state=response(True,'awaiting_decision',job=str(job),mode=mode,director='host',
+                    brief=dict(driver['describe'](),prompt=r['prompt']),next=['rex-video','submit',str(job),'--json-stdin'])
+                if r.get('audio'):
+                    state['audio_brief']=driver['audio_brief'](job,r['audio'])
+                if r.get('previous'):
+                    _,prior=driver['load_parent'](Path(r['previous']))
+                    state['ids']=[v['id'] for v in driver['options'](prior)]
+            else:
+                with (job/'decision.json').open('x',encoding='utf-8') as f:
+                    json.dump(r['decision'],f,ensure_ascii=False,indent=2,allow_nan=False)
+                write(status,response(False,'running',mode=mode,job=str(job),pid=os.getpid()))
+                if pending and pending.get('audio_brief'):
+                    r['prepared_audio']=pending['audio_brief']['sha256']
+                values=driver['produce'](r,job)
+                state=response(True,job=str(job),mode=mode,**values)
+        except FileExistsError as exc:
+            if exc.filename==str(job/'decision.json'):raise ValueError('已有一次提交，请用 result 查询')
+            state=response(False,'failed',job=str(job),mode=mode,error='同名作业文件已存在')
+        except (ValueError,TypeError,KeyError,IndexError,RuntimeError,OverflowError,ImportError,OSError,subprocess.SubprocessError) as exc:
+            state=response(False,'failed',job=str(job),mode=mode,error=str(exc))
+        state['elapsed']=round(time.monotonic()-start,3)
+        write(status,state)
+        return state
     if provider=='host':
         api=runpy.run_path(str(ROOT/'host_plan.py'))
         if pending is None:
@@ -214,18 +246,61 @@ def strict(pairs):
     return d
 class Parser(argparse.ArgumentParser):
     def error(self,msg):raise ValueError(msg)
+def render_args(args):
+    p=Parser(prog='rex-video render',description='渲染本地自包含场景或参数化预设')
+    group=p.add_mutually_exclusive_group(required=True)
+    group.add_argument('source',type=Path,nargs='?')
+    group.add_argument('--preset')
+    p.add_argument('--kind',choices=['html','svg','canvas','three','jsx'])
+    p.add_argument('--size',default='1280x720')
+    p.add_argument('--fps',type=int,default=30)
+    p.add_argument('--seconds',type=float,default=5)
+    p.add_argument('--format',choices=['mp4','png','webm','mov'],default='mp4')
+    p.add_argument('--background',default='#10131a')
+    p.add_argument('--audio',type=Path)
+    p.add_argument('--props',type=Path)
+    p.add_argument('--preview',action='store_true')
+    p.add_argument('--out',required=True)
+    a=p.parse_args(args)
+    if not re.fullmatch(r'\d+[xX×]\d+',a.size):
+        raise ValueError('--size 示例 1080x1440')
+    width,height=map(int,re.split('[xX×]',a.size))
+    if a.preset:
+        if a.kind:raise ValueError('--preset 不与 --kind 同用')
+        scene={'kind':'preset','preset':a.preset}
+        if not a.props:
+            info=runpy.run_path(str(STUDIO))['catalog']().get(a.preset)
+            if not info:raise ValueError('预设不存在，请查看 catalog')
+            scene['props']=info['example']
+    else:
+        kind=a.kind or {'.html':'html','.htm':'html','.svg':'svg','.js':'canvas',
+                        '.tsx':'jsx','.jsx':'jsx'}.get(a.source.suffix.lower())
+        if not kind:raise ValueError('无法从文件名识别场景，使用 --kind')
+        scene=dict(kind=kind,source=a.source.read_text(encoding='utf-8-sig'))
+    if a.props:
+        scene['props']=json.loads(a.props.read_text(encoding='utf-8'),object_pairs_hook=strict)
+    decision=dict(width=width,height=height,fps=a.fps,format=a.format,preview=a.preview,
+                  background=a.background,scenes=[dict(scene,seconds=a.seconds)])
+    spec=dict(mode='studio',director='host',prompt='本地预设 '+a.preset if a.preset else '本地场景 '+a.source.name,
+              decision=decision,out=a.out)
+    if a.audio:spec['audio']=str(a.audio)
+    return spec
+
+
 def main():
     cmd,*args=sys.argv[1:]
     if cmd=='catalog':
         registry=runpy.run_path(str(ROOT/'styles/catalog.py'))
-        emit(dict(protocol=VERSION,routes=[dict(id=k,name=v,example=registry['STYLES'].get(k,{}).get('example')) for k,v in registry['NAMES'].items()]))
+        emit(dict(protocol=VERSION,studio=runpy.run_path(str(STUDIO))['describe'](),routes=[dict(id=k,name=v,example=registry['STYLES'].get(k,{}).get('example')) for k,v in registry['NAMES'].items()]))
         return 0
     if cmd=='schema':emit(schema());return 0
     if cmd=='doctor':
         data=runpy.run_path(str(ROOT/'doctor.py'))['doctor'](ROOT)
         emit(data);return 0 if data.get('ok',False) else 1
     p=Parser(prog='rex-video '+cmd)
-    if cmd=='submit':
+    if cmd=='render':
+        state=run(render_args(args))
+    elif cmd=='submit':
         p.add_argument('job',type=Path)
         group=p.add_mutually_exclusive_group(required=True)
         group.add_argument('--json-stdin',action='store_true')
@@ -246,8 +321,12 @@ def main():
         a=vars(p.parse_args(args));use_json=a.pop('json_stdin')
         a={k:v for k,v in a.items() if v is not None}
         if use_json:
-            if a:raise ValueError('--json-stdin 不混用其他参数')
+            mode=a.pop('mode',None)
+            if a:raise ValueError('--json-stdin 只能搭配 --mode')
             a=json.load(sys.stdin,object_pairs_hook=strict)
+            if mode:
+                if not isinstance(a,dict) or a.get('mode',mode)!=mode:raise ValueError('两处 mode 不一致')
+                a['mode']=mode
         elif 'decision' in a:
             a['decision']=json.loads(a['decision'].read_text(encoding='utf-8'),object_pairs_hook=strict)
         state=run(a)

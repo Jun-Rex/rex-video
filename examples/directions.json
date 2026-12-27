@@ -1,0 +1,4 @@
+{"width":1080,"height":1440,"fps":60,"format":"mp4","variants":[
+{"id":"a","scenes":[{"kind":"preset","preset":"organic-gradient","seconds":2.5,"props":{"title":"Rex Video","subtitle":"一句话，让想法动起来","accent":"#43f5af"}}]},
+{"id":"b","scenes":[{"kind":"preset","preset":"kinetic-type","seconds":2.5,"props":{"phrases":["一句话","一条片","Rex Video"],"kicker":"IN MOTION","accent":"#FF8D50"}}]},
+{"id":"c","scenes":[{"kind":"preset","preset":"device-showcase","seconds":2.5,"props":{"title":"Rex Video","subtitle":"一句话，让想法动起来","accent":"#8c74ff"}}]}]}

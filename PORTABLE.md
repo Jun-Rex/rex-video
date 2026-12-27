@@ -27,6 +27,10 @@
 
 验证平台为 macOS。普通宿主入口提供 Python 调用方式，其他系统尚未整片验收。Forge 目前需要 macOS 系统沙盒。解压后若可执行位丢失，可用 `chmod +x scripts/rex-video scripts/工具/一行视效/rex-video scripts/工具/一行视效/engine/make` 恢复。
 
+## 自由动画与商业镜头
+
+[studio](docs/studio.md) 由当前 AI 或用户提供场景数据。支持自包含场景、HTML / JSX 预设、音轨事件和透明导出。无需安装独立导演权重。MCP 的 `rex_video_studio` 支持选择方向、看片和修正。调用前确认客户端有权限读取这些画面。
+
 ## 个人设置
 
 不创建配置文件也能使用默认模式。只添加需要的字段。默认位置为 `~/.config/rex-video/config.json`，支持 `XDG_CONFIG_HOME` 和绝对路径 `REX_VIDEO_CONFIG`。环境变量优先。不会从素材目录自动发现命令。
@@ -47,6 +51,7 @@
 | `asr_python`、`whisper_dir` | 内置 Whisper 兼容流程的解释器与权重目录。 |
 | `brush`、`chrome_path`、`playwright_path`、`playwright_browsers_path` | 分别指向含 node_modules 的目录、浏览器可执行文件、playwright-core 和浏览器缓存目录。 |
 | `assets`、`ffmpeg_dir` | 自备烘焙资产根目录，含 ffmpeg 与 ffprobe 的可执行文件目录。 |
+| `studio_modules` | JSX 渲染专用的 node_modules 目录，可用 `REX_VIDEO_STUDIO_MODULES` 覆盖，不改变旧版剪辑输出。 |
 | `font_zh`、`font_en`、`remotion_modules`、`mcp_python` | 字幕字体、Remotion 运行库和安装了 MCP 2 的解释器。 |
 
 两种命令都只接受本机的可信配置，未配置不会改用其他模型。使用第三方客户端或自选命令时，先确认它如何处理提示、字幕和画面。不要把含凭据或私人路径的配置放进仓库。

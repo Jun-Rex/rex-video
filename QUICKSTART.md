@@ -64,3 +64,14 @@ python3 examples/smoke.py --out cuts/boat
 ./scripts/rex-video run '春天山村，红色蒸汽小火车拖三节车厢向左驶过。7秒横版，不要字幕。' --out cuts/train-host
 ./scripts/rex-video submit cuts/train-host --decision examples/spring-train.json
 ```
+
+## 试商业镜头、透明导出和自由动画
+
+当前终端保持前文的环境变量和已激活的 Python 环境。使用其他 AI 客户端，请让它的 PATH 包含这套 Python 解释器和 Node.js。命令 `config` 显示本机配置位置。
+
+```sh
+./scripts/rex-video render --preset glass-dashboard --size 960x540 --out cuts/bars
+./scripts/rex-video render --preset overlay-sticker --size 720x720 --format mov --fps 60 --seconds 2.2 --out cuts/sticker
+```
+
+[更多动效与选版](docs/studio.md) · [可选的 React / Remotion 依赖](docs/studio-jsx.md)

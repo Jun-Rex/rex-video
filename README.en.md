@@ -6,6 +6,16 @@
 
 Create a shot from a prompt, cut local footage, and keep an editable timeline. Run it from an AI assistant with local tool access, a terminal, or an MCP stdio client.
 
+## Custom graphics, previews and transparent output
+
+Your assistant can write a self-contained Canvas, HTML, SVG, Three.js or React/Remotion shot, compare up to four directions, then adjust individual scenes after inspecting rendered frames. The [studio guide](docs/studio.md) covers optional dependencies, beat cues from authorized WAV files and MP4, ProRes 4444, WebM and PNG output at up to 60 fps. After preparing the dependencies below, try the [eclipse scene](examples/eclipse.js).
+
+![Solar eclipse motion study](docs/eclipse.jpg)
+
+```sh
+./scripts/rex-video render examples/eclipse.js --size 720x960 --fps 30 --seconds 6 --out cuts/eclipse
+```
+
 ## Try the paper boat without a model
 
 ![A sheet of paper folds into a boat and floats under a bridge](docs/paper-boat.jpg)
@@ -17,7 +27,7 @@ git clone https://github.com/Jun-Rex/rex-video.git
 cd rex-video
 python3 -m venv .venv
 . .venv/bin/activate
-python3 -m pip install numpy scipy
+python3 -m pip install numpy scipy pillow
 export BRUSH="$PWD/.runtime"
 mkdir -p "$BRUSH"
 npm install --prefix "$BRUSH" --no-save three@0.186.0 playwright-core@1.63.0

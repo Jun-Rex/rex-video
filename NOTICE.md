@@ -16,3 +16,9 @@ Copyright © 2026 Rex. Unless identified separately, the original code in Rex Vi
 横幅把三个程序动画的画面选段、裁切、排字和合成。城市来自 Rex 的 [window-to-city](https://github.com/Jun-Rex/rex-vfx/tree/b9b2e0f05d70f09ea5d96dd3d7f95eeffc41d115/skills/window-to-city/source)（MIT）。公路镜头使用 [Kenney](https://github.com/KenneyNL/Starter-Kit-Racing/tree/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8) 的 CC0 卡车模型。水墨镜头包含 Lingdong Huang 的 [shan-shui-inf](https://github.com/LingDong-/shan-shui-inf/tree/9f754d2b2e73495db7883d4d4055a7b0903b0454) 算法（MIT）。字标由 [Barlow](https://github.com/jpt/barlow) ExtraBold 字形排成，字体归 The Barlow Project Authors（SIL OFL 1.1），仓库未附该字体文件。
 
 春日列车来自 [diorama](scripts/工具/一行视效/styles/diorama/SOURCES.json)，使用 Kay Lousberg 的 KayKit Medieval Hexagon Pack（CC0）。其他示例抽帧来自本仓 [wordmark](scripts/工具/一行视效/styles/wordmark) 和 [origami](scripts/工具/一行视效/styles/origami) 的本地渲染。作品图仅用于展示本项目。根目录的软件许可不授予 Rex 名称、标志的商标权或代言权。
+
+## Studio additions / 自由动画
+
+- [Vibe Motion 社区 · Bingo 镜头库](https://github.com/vibe-motion/remotion-code-motion-explainer/tree/d93c64393ae4c2a5485a3f8ddf4413c1e6fbe994/assets/shot-library) 部分镜头和布局参考来自 Bingo and Vibe Motion contributors。遵守 [MIT](scripts/studio/community/LICENSE.vibe-motion)，保留[来源边界](scripts/studio/community/SOURCES.md)及[改编清单](scripts/studio/community/UPSTREAM.md)。[商业镜头](docs/studio-presets.md)另附[版权声明](scripts/studio/presets/LICENSE.vibe-motion)。
+- [Oil UI · oil-motion-effect](https://github.com/oil-oil/oil-ui/tree/5c8578209764900df93fba6762cd74ba88e23cab/skills/oil-motion-effect) 的弹簧采样公式按帧调用，修改说明见[动效文档](docs/studio-motion.md)，保留 [MIT](scripts/studio/motion/LICENSE.oil-ui)。
+- 节奏提示、切口叠帧与选版由 Rex Video 自行实现。仓库没有打包外部音乐、收费组件、用户作品或上述项目未授权的示例。日食与胶片示例为原创程序镜头。README 商业动效抽帧中使用的是演示文案和数据。

@@ -452,7 +452,26 @@ def doctor(root: Path) -> dict:
     capability('forge',forge_base+director+vision)
     capability('auto',director+scene+vision+['auto_files'],extras+['sandbox','forge_files'])
     capability('auto_with_forge',director+scene+forge_base+vision+['auto_files'],extras)
-    ok=any(caps[k]['ok'] for k in ('generate','edit','forge'))
+    studio=root.parents[1]/'studio'
+    mark('studio_files',has(studio,'driver.py','render.mjs','encode.py','review.py','beats.py','motion/spring.js',
+         'community/__init__.py','presets/__init__.py'),'可读取帧渲染、编码、检查及预设模块','未找到完整 studio 模块')
+    jsx_pkgs=('react','react-dom','remotion','@remotion/player','@babel/parser','esbuild')
+    jsx_ready=False
+    for directory in [_local(os.getenv('REX_VIDEO_STUDIO_MODULES')),modules,brush/'node_modules' if brush else None]:
+        if directory and has(directory,*(name+'/package.json' for name in jsx_pkgs)):
+            v=_json(directory/'remotion/package.json').get('version')
+            jsx_ready=bool(v and _json(directory/'@remotion/player/package.json').get('version')==v)
+            if jsx_ready:break
+    mark('studio_jsx',jsx_ready,'JSX 运行库在位，Remotion 与播放器版本一致','检查 REX_VIDEO_REMOTION_MODULES 和 JSX 依赖')
+    layers=media+['studio_files','node','playwright','chromium','pillow']
+    encoders=_cmd([ffmpeg,'-hide_banner','-encoders'])
+    for key,codec in [('mov','prores_ks'),('webm','libvpx-vp9')]:
+        mark('alpha_'+key,codec.encode() in encoders,codec+' 在位','FFmpeg 缺少 '+codec)
+        capability('studio_'+key,layers+['alpha_'+key])
+    capability('studio',layers,['studio_jsx','webgl2','three','alpha_mov','alpha_webm'])
+    capability('studio_three',layers+['webgl2','three'])
+    capability('studio_react',layers+['studio_jsx'])
+    ok=caps['director']['ok'] and any(caps[k]['ok'] for k in ('generate','edit','forge','studio'))
     return {'schema':'rex-video.doctor.v1','ok':ok,'layout':'portable' if packaged else 'media',
             'director':provider if checks['director_mode']['ok'] else 'invalid',
             'asr':asr if asr in ('off','whisper','command') else 'invalid',
