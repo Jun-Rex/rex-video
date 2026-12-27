@@ -6,8 +6,8 @@ import re
 
 HERE = Path(__file__).resolve().parent
 SHOTS = {
-    "glass-dashboard": ("玻璃数据卡，按原序显示 1–12 个非负值，支持并列最高和自定义单位。", "glassDashboard",
-        dict(title="本周导出", unit="条", peakLabel="最高日", accent="#785aff",
+    "glass-dashboard": ("玻璃数据卡，按原序显示 1–12 个非负值，默认不合计。仅可加数量用 aggregation=sum，末项用 latest。", "glassDashboard",
+        dict(title="本周导出", unit="条", aggregation="sum", peakLabel="最高日", accent="#785aff",
              items=[dict(name=k, value=v) for k,v in zip(("周一","周二","周三","周四","周五"),(32,97,70,52,81))])),
     "organic-gradient": ("流动光场标题。三个颜色从不同方向汇聚，字幕同步入场。", "organicGradient",
         dict(title="Rex Video", subtitle="让画面跟着想法走", accent="#45d9a6")),
@@ -22,7 +22,11 @@ SHOTS = {
     "device-showcase": ("带声波图形的手机样机投影，非实录。", "deviceShowcase",
         dict(title="Rex Video", subtitle="把灵感剪成一条片", accent="#6654ef")),
 }
-DASH_ONLY = {"metric", "highlight"}
+DASH_ONLY = {"metric", "highlight", "aggregation"}
+NON_ADDITIVE = re.compile(
+    r"[%％‰‱]|百分比|占比|比率|留存率|转化率|增长率|完成率|达标率|点击率|利润率|"
+    r"均值|平均|均价|客单价|人均|余额|累计|去重|每股|每人|均分|中位数|百分位|百分点|基点|"
+    r"\b(?:rate|percent(?:age)?|retention|ratio|average|median|cumulative|balance|unique|bps)\b", re.I)
 OPTIONAL = {"unit","peakLabel","kicker","subtitle","note","metric"}
 
 
@@ -66,7 +70,20 @@ def dashboard(props):
     props["winners"]=[i for i,v in enumerate(values) if v==maximum and maximum>0]
     props["items"]=data
     props["highlight"]=color(props.get("highlight","#55e7df"))
-    if not props.get("metric"):
+    # A series does not imply a sum or even a chronological order.
+    aggregate=props.setdefault("aggregation","none")
+    if aggregate not in ("none","sum","latest"):
+        raise ValueError("aggregation 可选 none、sum、latest")
+    if aggregate!="none" and props.get("metric"):
+        raise ValueError("不能同时指定主指标 metric 和计算方式")
+    if aggregate=="latest":
+        props["metric"]=data[-1]["raw"]+props["unit"]
+    if aggregate=="sum":
+        # Refuse unambiguous non-additive labels. The producer owns the semantics
+        # of quantities whose grouping/denominator cannot be inferred locally.
+        measure=props["title"]+" "+props["unit"]
+        if NON_ADDITIVE.search(measure):
+            raise ValueError("比例、均值或存量等不可直接求和，请使用 none、latest 或给出核准的 metric")
         with localcontext() as ctx:
             ctx.prec=350
             total=sum(values)
@@ -96,12 +113,15 @@ def build(name, props):
     p.setdefault("transparent",example.get("transparent",False))
     if not isinstance(p["transparent"],bool):
         raise ValueError("transparent 必须为布尔值")
-    for field in allowed-{"accent","items","colors","transparent","target","highlight","features","phrases"}:
+    for field in allowed-{"aggregation","accent","items","colors","transparent","target","highlight","features","phrases"}:
         p[field]=text(p.get(field,""),field,12 if field in ("unit","peakLabel") else 60,field in OPTIONAL)
     if name=="glass-dashboard":
         dashboard(p)
     if name=="organic-gradient":
-        cols=p.get("colors",[p["accent"],"#646cff","#ff4aa2"])
+        c=p["accent"]
+        def tint(end,t):
+            return "#"+"".join(f"{round(int(c[i:i+2],16)*(1-t)+end*t):02x}" for i in (1,3,5))
+        cols=p.get("colors",[c,tint(0,.42),tint(255,.22)])
         if not isinstance(cols,list) or len(cols)!=3:
             raise ValueError("colors 需要三个 #RRGGBB 颜色")
         p["colors"]=[color(c) for c in cols]
@@ -115,7 +135,7 @@ def build(name, props):
     if name=="milestone-stream" and (type(p.get("target")) is not int or not 0<=p["target"]<=9007199254740991):
         raise ValueError("target 必须是非负安全整数")
     script="extra.js" if name in ("overlay-sticker","milestone-stream","device-showcase") else "commercial.js"
-    code=(HERE/script).read_text(encoding="utf-8")
+    code=(HERE/"theme.js").read_text(encoding="utf-8")+"\n"+(HERE/script).read_text(encoding="utf-8")
     notice=(HERE/"LICENSE.vibe-motion").read_text(encoding="utf-8")
     source=f"""<!doctype html><meta charset="utf-8"><style>body{{margin:0}}canvas{{display:block}}</style>
 <canvas id="stage"></canvas>

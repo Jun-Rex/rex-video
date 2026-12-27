@@ -1,0 +1,13 @@
+{
+  "name": "松林咖啡",
+  "colors": {
+    "primary": "#c37835",
+    "secondary": "#724023",
+    "accent": "#f4aa50",
+    "background": "#1c120e",
+    "foreground": "#fff0d4",
+    "muted": "#d5bda5"
+  },
+  "fonts": {"heading":"Songti SC, serif","body":"PingFang SC, sans-serif"},
+  "motion": {"spring":"glide"}
+}

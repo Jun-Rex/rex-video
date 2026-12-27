@@ -22,3 +22,7 @@ Copyright © 2026 Rex. Unless identified separately, the original code in Rex Vi
 - [Vibe Motion 社区 · Bingo 镜头库](https://github.com/vibe-motion/remotion-code-motion-explainer/tree/d93c64393ae4c2a5485a3f8ddf4413c1e6fbe994/assets/shot-library) 部分镜头和布局参考来自 Bingo and Vibe Motion contributors。遵守 [MIT](scripts/studio/community/LICENSE.vibe-motion)，保留[来源边界](scripts/studio/community/SOURCES.md)及[改编清单](scripts/studio/community/UPSTREAM.md)。[商业镜头](docs/studio-presets.md)另附[版权声明](scripts/studio/presets/LICENSE.vibe-motion)。
 - [Oil UI · oil-motion-effect](https://github.com/oil-oil/oil-ui/tree/5c8578209764900df93fba6762cd74ba88e23cab/skills/oil-motion-effect) 的弹簧采样公式按帧调用，修改说明见[动效文档](docs/studio-motion.md)，保留 [MIT](scripts/studio/motion/LICENSE.oil-ui)。
 - 节奏提示、切口叠帧与选版由 Rex Video 自行实现。仓库没有打包外部音乐、收费组件、用户作品或上述项目未授权的示例。日食与胶片示例为原创程序镜头。README 商业动效抽帧中使用的是演示文案和数据。
+
+## 行业参考与品牌配置
+
+[行业拍法](references/directions/README.md)和栖潮示意场景由本项目原创编写。品牌文件支持常用设计令牌的部分字段，未内置同行数据库、第三方商标或字体。示例品牌和数据仅用于演示。图片来自本项目程序渲染。

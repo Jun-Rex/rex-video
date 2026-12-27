@@ -29,6 +29,8 @@
 
 ## 自由动画与商业镜头
 
+[行业拍法](references/directions/README.md)与[品牌设计](docs/brand.md)由当前助手按需采用。可使用 `directions`、`--brand`、`--logo`、`--audit-frames` 和[多画幅校样](docs/proof.md)。
+
 [studio](docs/studio.md) 由当前 AI 或用户提供场景数据。支持自包含场景、HTML / JSX 预设、音轨事件和透明导出。无需安装独立导演权重。MCP 的 `rex_video_studio` 支持选择方向、看片和修正。调用前确认客户端有权限读取这些画面。
 
 ## 个人设置

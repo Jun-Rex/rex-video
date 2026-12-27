@@ -100,6 +100,75 @@ class StudioTools(unittest.IsolatedAsyncioTestCase):
                 self.assertTrue((await c.call_tool("rex_video_studio", args)).is_error)
             self.assertEqual(list(self.root.iterdir()), [])
 
+    async def test_optional_direction_lookups_use_no_media_or_model(self):
+        # The catalog may be consulted even when the media has changed since startup.
+        async with self.client(True) as c:
+            listing = await c.list_tools()
+            tool = next(t for t in listing.tools if t.name == "rex_video_catalog")
+            keys = tool.input_schema["properties"]["direction"]["enum"]
+            self.assertIn("food", keys)
+            self.audio.write_bytes(b"changed")
+            req = dict(prompt="精品咖啡店的春季新品")
+            answer = (await c.call_tool("rex_video_catalog", req)).structured_content
+            self.assertIn("food", [s["id"] for s in answer["suggestions"]])
+            self.assertEqual([s["id"] for s in answer["directions"]], keys)
+            self.assertNotIn("studio", answer)
+            self.assertNotIn(req["prompt"], json.dumps(answer, ensure_ascii=False))
+            self.assertTrue(1 <= len(answer["suggestions"]) <= 2)
+            self.assertEqual((await c.call_tool("rex_video_catalog", dict(prompt="ZXCVBNM123")))
+                             .structured_content["suggestions"], [])
+            info = (await c.call_tool("rex_video_catalog", dict(direction="food"))).structured_content
+            self.assertEqual(info["direction"]["id"], "food")
+            self.assertGreaterEqual(len(info["direction"]["approaches"]), 2)
+            for bad in (dict(direction="../x"), dict(prompt=""), dict(route="city", direction="food")):
+                self.assertTrue((await c.call_tool("rex_video_catalog", bad)).is_error)
+            self.assertEqual(list(self.root.iterdir()), [])
+
+    async def test_brand_and_frame_schema_is_data_only(self):
+        scene = request()["decision"]["variants"][0]["scenes"][0]
+        async with self.client() as c:
+            for spec in (dict(brand={"logo": {"src": "file:///tmp/logo.png"}}),
+                         dict(brand={"logo": {"src": "https://example.invalid/test.jpg"}}),
+                         dict(brand={"logo": {"src": "data:image/svg+xml;base64,AA=="}}),
+                         dict(brand={"logo": {"path": "logo.png"}}),
+                         dict(brand={"tokens": "/tmp/my-design.json"}),
+                         dict(brand={"command": ["demo"]}), dict(brand=True),
+                         dict(audit_frames=[-1]), dict(audit_frames=[.5]), dict(audit_frames=[False])):
+                args = dict(prompt="制作短片", decision=dict(scenes=[scene], **spec))
+                self.assertTrue((await c.call_tool("rex_video_studio", args)).is_error)
+            self.assertEqual(list(self.root.iterdir()), [])
+        bridge = self.api["Bridge"](self.root)
+        args = request()
+        logo = {"src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8"
+                       "/x8AAwMCAO+jRZkAAAAASUVORK5CYII=", "position": "top-left", "width": .1, "opacity": .8}
+        args["decision"].update(brand=dict(name="松林", colors={"accent": "#d88d10"}, logo=logo,
+                                            tokens={"color": {"primary": {"$value": "#553311"}}}),
+                                audit_frames=[0, 1, 14])
+        args["decision"]["variants"][0].update(brand={"colors": {"accent": "#265B12"}})
+        args["decision"]["variants"][1]["scenes"][0].update(brand=False)
+        self.launch(bridge, args)
+        first, _ = self.mark_preview(bridge)
+        repair = dict(prompt="第二版改色并确认第 10 帧", previous=first, decision=dict(
+            select="second", brand={"colors": {"accent": "#faa274"}}, audit_frames=[10],
+            patches=[dict(scene=0, brand={"logo": False})]))
+        self.launch(bridge, repair)
+        self.assertEqual(self.spec["decision"], repair["decision"])
+
+    async def test_review_diagnostics_expose_only_scene_and_issue_codes(self):
+        job, _ = self.mark_preview(self.api["Bridge"](self.root))
+        marker = self.root / job / "job/rex-video.json"
+        data = json.loads(marker.read_text())
+        note = dict(variant="first", scene=0, frame=43, end=49, code="text_overlap", severity="review")
+        data["review"] = [dict(note, message="private text", source=str(self.audio))] * 82
+        data["review"] += [dict(code="file:///private/path", scene=False), str(self.audio)]
+        marker.write_text(json.dumps(data))
+        async with self.client() as c:
+            result = await c.call_tool("rex_video_status", dict(job=job))
+            self.assertEqual(result.structured_content["diagnostic_count"], 82)
+            self.assertEqual(result.structured_content["diagnostics"], [note] * 80)
+            self.assertNotIn("private", result.content[0].text)
+            self.assertNotIn(str(self.root), result.content[0].text)
+
     async def test_sdk_image_is_opt_in_and_bound_to_the_job(self):
         bridge = self.api["Bridge"](self.root)
         job, board = self.mark_preview(bridge)

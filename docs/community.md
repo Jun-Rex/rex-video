@@ -52,3 +52,35 @@ JSON
 - 使用短文案，先看试渲染结果，再调整过长词句、换行和色彩。章节进度与示意按钮取自输入数据，不会读取真实应用或跟踪鼠标。
 
 [原作者、上游组件和改动](../scripts/studio/community/UPSTREAM.md) · [MIT 许可](../scripts/studio/community/LICENSE.vibe-motion)
+
+## 跨镜头的颜色与字体
+
+18 个 JSX 镜头都读取项目的 `brand.colors` 和 `brand.fonts`。以下例子可放入 Studio 的 `decision`。第一镜使用项目强调色，第二镜单独换成浅黄色。修改项目配色不会覆盖该例外。
+
+```json
+{
+  "width": 720, "height": 960, "fps": 30,
+  "brand": {
+    "name": "松林咖啡",
+    "colors": {
+      "background": "#21150d", "foreground": "#fff3cf",
+      "primary": "#8d4c29", "secondary": "#bd742b",
+      "accent": "#ea943c", "muted": "#cca773"
+    },
+    "fonts": {
+      "heading": "Georgia, Songti SC, serif",
+      "body": "Arial, PingFang SC, sans-serif"
+    }
+  },
+  "scenes": [
+    {"kind":"preset", "preset":"dialogue", "seconds":3,
+     "props":{"title":"今日手冲", "messages":["想喝一点果香？","试试新到的浅烘豆。"]}},
+    {"kind":"preset", "preset":"brand-card", "seconds":2,
+     "props":{"brand":"松林咖啡", "slogan":"在松林里，慢一点。", "accent":"#f8db94"}}
+  ]
+}
+```
+
+- `heading` 控制主标题和重要数字，`body` 用于辅助文案。代码内容保留等宽字体。所列字体应在渲染机上可用，缺失时浏览器按字体栈回退。
+- 强调色优先用于色块、进度和高亮。品牌卡片的文字按实际底色选择前景；强调色文字和底色太接近时改用品牌前景。透明叠层合入真实底片后需再次核对。
+- 标题、姓名条、对话等先测本机字形宽度。内容过长时允许换行，避免把整段话缩成极细的一行。代码、逐词字幕和刻度标签的空间固定，仍需按实际画幅检查。长段落可拆成两镜，不要为了容纳字数而删掉原文。

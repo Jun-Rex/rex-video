@@ -1,0 +1,18 @@
+{
+  "colors": {
+    "primary": "#2e9192",
+    "secondary": "#11585e",
+    "accent": "#e2ae64",
+    "background": "#f6e3c2",
+    "foreground": "#154b4f",
+    "muted": "#a7c8bc"
+  },
+  "fonts": {
+    "heading": "Songti SC, STSong, serif",
+    "body": "PingFang SC, sans-serif"
+  },
+  "name": "栖潮",
+  "motion": {
+    "spring": "glide"
+  }
+}

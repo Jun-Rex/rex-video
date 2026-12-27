@@ -6,6 +6,19 @@
 
 Create a shot from a prompt, cut local footage, and keep an editable timeline. Run it from an AI assistant with local tool access, a terminal, or an MCP stdio client.
 
+## One identity across shots
+
+[Creative directions](references/directions/README.md) offer 24 starting points across 12 topics. Your assistant can adapt or discard them. A [brand file](docs/brand.md) carries colors, local typefaces, an optional logo and motion preferences across shots, with per-shot overrides. The [format proof](docs/proof.md) renders the same frames at multiple sizes. DOM checks flag potential text collisions in rendered frames. They cannot read text painted into a canvas.
+
+![Original seaside scene in landscape and portrait](docs/tide.jpg)
+
+```sh
+./scripts/rex-video render examples/tide.js --brand examples/tide.json --size 1280x720 --seconds 7 --fps 24 --out cuts/tide
+./scripts/rex-video proof cuts/tide --sizes 1280x720,720x960,720x1280 --out cuts/formats
+```
+
+Glass dashboards now show individual values by default. Use `aggregation: "sum"` only for additive quantities, `"latest"` for the last entry or an approved `metric`.
+
 ## Custom graphics, previews and transparent output
 
 Your assistant can write a self-contained Canvas, HTML, SVG, Three.js or React/Remotion shot, compare up to four directions, then adjust individual scenes after inspecting rendered frames. The [studio guide](docs/studio.md) covers optional dependencies, beat cues from authorized WAV files and MP4, ProRes 4444, WebM and PNG output at up to 60 fps. After preparing the dependencies below, try the [eclipse scene](examples/eclipse.js).

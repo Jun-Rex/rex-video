@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {createRequire} from 'node:module';
+import {inspectLayout, summarize} from './layout.mjs';
 
 const ORIGIN = 'https://rex-video.invalid';
 const POLICY = [
@@ -35,6 +36,13 @@ function readSpec(filename) {
       !s.frames.every(i => Number.isSafeInteger(i) && i >= 0 && i < count && i < 1000000)) {
     throw Error('帧号、分辨率、秒数或帧率无效');
   }
+  const logo = s.brand?.logo;
+  if (logo && (!/^data:image\/(?:png|jpeg|webp);base64,[a-zA-Z0-9+/]+={0,2}$/.test(logo.src)
+      || !/^(top|bottom)-(left|right)$/.test(logo.position)
+      || !(Number.isFinite(logo.width) && logo.width > 0 && logo.width <= 1)
+      || !(Number.isFinite(logo.opacity) && logo.opacity >= 0 && logo.opacity <= 1))) {
+    throw Error('角标需要内嵌 PNG、JPEG 或 WebP、角落位置、相对宽度与不透明度');
+  }
   return s;
 }
 
@@ -65,7 +73,34 @@ async function filesFor({kind, source, width, height}) {
 }
 
 // Browser-side setup. Only pass scene time, scene controls and the authorized cue list.
-async function initialize({kind,width,height,fps,seconds: duration,props={},cues=[]}) {
+async function initialize({kind,width,height,fps,seconds: duration,props={},cues=[],brand={}}) {
+  const root = document.documentElement;
+  for (const key of ['primary','secondary','accent','background','foreground','muted']) {
+    if (brand.colors?.[key]) root.style.setProperty('--rex-' + key, brand.colors[key]);
+  }
+  for (const key of ['heading','body']) {
+    if (brand.fonts?.[key]) root.style.setProperty('--rex-' + key, brand.fonts[key]);
+  }
+  if (brand.logo) {
+    // A separate layer survives scenes that replace the body on each frame.
+    const {src, position, width: fraction, opacity} = brand.logo;
+    const img = new Image();
+    img.src = src;
+    await img.decode();
+    const [vertical,horizontal] = position.split('-');
+    const margin = Math.round(Math.min(width,height) * .035) + 'px';
+    const scale = Math.min(width*fraction/img.naturalWidth, height*.24/img.naturalHeight);
+    const layer = document.createElement('div');
+    layer.setAttribute('data-rex-logo','');
+    layer.style.cssText = 'all:initial!important;display:block!important;position:fixed!important;z-index:2147483647!important;pointer-events:none!important';
+    for (const [key,val] of Object.entries({
+      [vertical]:margin, [horizontal]:margin, opacity,
+      width:img.naturalWidth*scale+'px', height:img.naturalHeight*scale+'px',
+    })) layer.style.setProperty(key, val, 'important');
+    img.style.cssText = 'display:block;width:100%;height:100%;object-fit:contain';
+    layer.attachShadow({mode:'closed'}).append(img);
+    root.append(layer);
+  }
   if (kind === 'html') {
     const style = document.createElement('style');
     style.textContent = ':where(html,body){margin:0;height:100%;width:100%;overflow:hidden}';
@@ -73,6 +108,47 @@ async function initialize({kind,width,height,fps,seconds: duration,props={},cues
   }
   const canvas = (kind === 'canvas' || kind === 'three') ? document.querySelector('#scene') : null;
   const g = kind === 'canvas' ? canvas.getContext('2d') : null;
+  function fit(w,h,mode='contain') {
+    if (![w,h].every(v=>Number.isFinite(v) && v>0) || !['contain','cover'].includes(mode))
+      throw Error('fit 需要正数宽高和 contain 或 cover');
+    const scale=(mode==='cover'?Math.max:Math.min)(width/w,height/h);
+    const x=(width-scale*w)/2, y=(height-scale*h)/2;
+    if (g) g.setTransform(scale,0,0,scale,x,y);
+    return {x,y,scale,width:w*scale,height:h*scale};
+  }
+  // Catch one specific mistake: a full-viewport, anisotropically scaled
+  // design grid is reused for an intended circle. Local squash is allowed.
+  let grid, stretched;
+  if (g) {
+    const {fillRect,arc,ellipse}=g;
+    g.fillRect=function(x,y,w,h) {
+      if (!grid && x===0 && y===0 && w>0 && h>0) {
+        const m=g.getTransform();
+        if (!m.b && !m.c && !m.e && !m.f && Math.abs(w*m.a-width)<1 &&
+            Math.abs(h*m.d-height)<1 && Math.max(m.a,m.d)>1.3*Math.min(m.a,m.d))
+          grid=m;
+      }
+      return fillRect.call(this,x,y,w,h);
+    };
+    function checkDisc(x,y,r,start,end) {
+      if (stretched || !grid || Math.abs(end-start)<Math.PI*2-1e-4 ||
+          g.globalAlpha<.15 || Math.min(grid.a,grid.d)*r<6) return;
+      const m=g.getTransform();
+      if (m.a===grid.a && m.d===grid.d && !m.b && !m.c &&
+          x*m.a+m.e>=0 && x*m.a+m.e<=width && y*m.d+m.f>=0 && y*m.d+m.f<=height) {
+        stretched={code:'canvas_stretch',severity:'note',scaleX:m.a,scaleY:m.d,
+          message:'全画幅网格非等比缩放，圆形路径也被拉伸。核对比例或用 ctx.fit 等比布局。'};
+      }
+    }
+    g.arc=function(...args) {
+      if (grid && !stretched) checkDisc(args[0],args[1],args[2],args[3],args[4]);
+      return arc.apply(this,args);
+    };
+    g.ellipse=function(...args) {
+      if (grid && !stretched && args[2]===args[3]) checkDisc(args[0],args[1],args[2],args[5],args[6]);
+      return ellipse.apply(this,args);
+    };
+  }
   const THREE = kind === 'three' ? await import('/three.module.js') : null;
   const draw = window.render;
   if (typeof draw !== 'function' && !['html','svg'].includes(kind)) throw Error('场景需要定义 function render(ctx)');
@@ -85,8 +161,8 @@ async function initialize({kind,width,height,fps,seconds: duration,props={},cues
       const dt = (frame - Math.round(cue.t * fps)) / fps;
       if (dt >= 0 && dt < 1) pulse = Math.max(pulse, Math.min(1, cue.weight ?? 1) * Math.exp(-dt * 10));
     }
-    if (g) g.reset();
-    if (typeof draw === 'function') await draw({frame,time,progress,duration,width,height,fps,props,cues,pulse,spring:window.__rexSpring,canvas,g,THREE});
+    if (g) { g.reset(); grid=null; stretched=null; }
+    if (typeof draw === 'function') await draw({frame,time,progress,duration,width,height,fps,props,cues,pulse,brand,fit,spring:window.__rexSpring,canvas,g,THREE});
     for (const svg of document.querySelectorAll('svg')) {
       svg.pauseAnimations();
       svg.setCurrentTime(time);
@@ -96,6 +172,7 @@ async function initialize({kind,width,height,fps,seconds: duration,props={},cues
       animation.currentTime = time * 1000;
     }
     await document.fonts.ready;
+    return stretched;
   };
 }
 
@@ -177,13 +254,18 @@ async function run() {
     await page.goto(ORIGIN+'/',{timeout:15000});
     check();
     const cb = await bounded(page.evaluateHandle(initialize, {
-      kind,width,height,seconds:spec.seconds,fps:spec.fps,props:spec.props,cues:spec.cues,
+      kind,width,height,seconds:spec.seconds,fps:spec.fps,props:spec.props,cues:spec.cues,brand:spec.brand || {},
     }),'加载场景');
     check();
-    const written = new Set();
+    const written = new Set(), samples = new Map();
+    const hasDOM = ['html','svg','jsx'].includes(kind);
     for (const frame of frames) {
-      await bounded(cb.evaluate((fn,n)=>fn(n),frame), '帧 '+frame);
+      const stretch=await bounded(cb.evaluate((fn,n)=>fn(n),frame), '帧 '+frame);
       check();
+      if (kind==='canvas') samples.set(frame,stretch?[stretch]:[]);
+      if (hasDOM && !samples.has(frame)) {
+        samples.set(frame,await bounded(page.evaluate(inspectLayout),'文字布局检查 '+frame));
+      }
       const {data} = await bounded(cdp.send('Page.captureScreenshot', {format:'png',fromSurface:true,captureBeyondViewport:false}), '截图 '+frame);
       check();
       const filename = path.join(destination,String(frame).padStart(6,'0')+'.png');
@@ -197,6 +279,10 @@ async function run() {
         written.add(frame);
       }
     }
+    const layout=summarize(samples);
+    layout.checks=hasDOM?['text_layout']:kind==='canvas'?['canvas_scale']:[];
+    if (kind==='canvas') layout.issues=layout.issues.slice(0,1);
+    fs.writeFileSync(path.join(destination,'layout.json'), JSON.stringify(layout), {flag:'wx'});
     console.log(JSON.stringify({kind,width,height,frames:frames.length,chromium:browser.version()}));
   } finally {
     await browser.close();

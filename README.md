@@ -35,6 +35,23 @@
 | 支持 MCP 的客户端 | [配置本地 MCP](docs/mcp.md)，提供场景目录、生成、授权单片剪辑与状态查询。 |
 | 想自己选语音识别或导演程序 | [接入语音识别](docs/asr.md) · [接入独立导演](docs/director-command.md) |
 
+## 让镜头延续同一个品牌
+
+> 给「栖潮」独立旅店做一条 7 秒的海边秋日预告。松石蓝、浅沙色，有移过窗帘的日光、海面和最后落下的「栖潮」两字。要横版也要竖版。
+
+![栖潮片头的三帧横版和同一时刻的竖版](docs/tide.jpg)
+
+助手参考旅行和空间设计的拍法，创作了[一份画面程序](examples/tide.js)，用[一份品牌文件](examples/tide.json)控制色彩与字体。对照横竖版后，重新调整帘子和日光的位置。这是原创动画示意，未使用酒店实拍。
+
+- [行业参考](references/directions/README.md)提供 12 类创作任务、24 种拍法。选题匹配时给助手一些构图、运镜和声音建议，允许自由发挥。
+- [品牌配置](docs/brand.md)支持项目共享、单镜覆盖、本机标志与常用设计令牌导入。
+- [画幅校样](docs/proof.md)在同一个时刻查看几个尺寸。HTML 与 JSX 的可见文字框会在实际渲染时逐帧检查，发现冲突会指出具体帧段。
+
+```sh
+./scripts/rex-video render examples/tide.js --brand examples/tide.json --size 1280x720 --seconds 7 --fps 24 --out cuts/tide
+./scripts/rex-video proof cuts/tide --sizes 1280x720,720x960,720x1280 --out cuts/formats
+```
+
 ## 题材不在镜头库里，也可以新写
 
 > 竖版 3:4，做一条 6 秒的日全食动画。月球遮住太阳时有耀眼日冕，继续移动，直到太阳重新出现。不要字幕。

@@ -30,6 +30,7 @@ JOB = r"rex-video-[a-f0-9]{32}"
 STUDIO_ID = r"[a-zA-Z][a-zA-Z0-9_-]{0,31}"
 STUDIO_KINDS = ["html", "svg", "canvas", "three", "jsx", "preset"]
 STUDIO_DRIVER = REX_ROOT.parents[2] / "studio" / "driver.py"
+DIRECTIONS = runpy.run_path(str(STUDIO_DRIVER.with_name("directions.py")))
 JOB_HINT = "先查 rex_video_catalog。请由当前 AI 编写 decision。异步返回 job，用 rex_video_status 查询，不要重复创建。"
 
 
@@ -63,12 +64,26 @@ def _decision_schema(edit=False):
 
 def _studio_schema():
     spec = dict(type="object", additionalProperties=False)
+    logo = dict(**spec, properties=dict(
+        src=dict(type="string", maxLength=3000023, pattern=r"^data:image/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$",
+                 description="仅限用户授权的内嵌 PNG、JPEG 或 WebP，不接受路径或网址"),
+        position=dict(type="string", enum=["top-left", "top-right", "bottom-left", "bottom-right"]),
+        width=dict(type="number", exclusiveMinimum=0, maximum=1),
+        opacity=dict(type="number", exclusiveMinimum=0, maximum=1)))
+    colors = dict(**spec, properties={key: {} for key in ("primary", "secondary", "accent", "background", "foreground", "muted")},
+                  description="使用 #RRGGBB 或不透明 sRGB 颜色对象")
+    fonts = dict(**spec, properties=dict(heading={}, body={}), description="本机字体族名或字体栈")
+    brand = dict(description="按项目、候选、镜头继承的风格。局部覆盖，false 停用该层的品牌。",
+                 anyOf=[{"const": False}, dict(**spec, properties=dict(
+                     name=dict(type="string"), colors=colors, fonts=fonts,
+                     motion=dict(type="object"), tokens=dict(type="object", description="内嵌的 DTCG 设计令牌"),
+                     logo=dict(anyOf=[{"const": False}, logo])))])
     source = dict(type="string", minLength=1, description="完整的本地场景代码或文档，不接受文件路径或程序命令")
     seconds = dict(type="number", minimum=.1, maximum=120)
     props = dict(type="object", description="仅提供场景数据。不要传本机文件或身份信息")
     scene = dict(**spec, properties=dict(kind=dict(type="string", enum=STUDIO_KINDS),
                                          source=source, preset=dict(type="string", minLength=1),
-                                         seconds=seconds, props=props),
+                                         seconds=seconds, props=props, brand=brand),
                  required=["kind", "seconds"],
                  oneOf=[{"required": ["preset"], "properties": {"kind": {"const": "preset"}},
                          "not": {"required": ["source"]}},
@@ -77,11 +92,14 @@ def _studio_schema():
     scenes = dict(type="array", minItems=1, maxItems=64, items=scene)
     name = dict(type="string", pattern=f"^{STUDIO_ID}$")
     axis = dict(type="integer", minimum=64, maximum=4096, multipleOf=2)
-    variants = dict(type="array", minItems=2, maxItems=4, items=_object(id=name, scenes=scenes))
+    variant = dict(**spec, required=["id", "scenes"], properties=dict(id=name, scenes=scenes, brand=brand))
+    variants = dict(type="array", minItems=2, maxItems=4, items=variant)
     settings = dict(width=axis, height=axis, fps=dict(type="integer", minimum=1, maximum=60),
                     format=dict(type="string", enum=["mp4", "webm", "mov", "png"]),
                     background=dict(type="string", pattern="^#[0-9a-fA-F]{6}$"),
-                    preview=dict(type="boolean"))
+                    preview=dict(type="boolean"), brand=brand,
+                    audit_frames=dict(type="array", items=dict(type="integer", minimum=0),
+                                      description="额外检查的全片帧号，首帧为 0"))
     new = dict(**spec, properties=dict(**settings, scenes=scenes, variants=variants),
                oneOf=[{"required": ["scenes"]}, {"required": ["variants"]}])
     patch = dict(**spec, required=["scene"], minProperties=2,
@@ -100,10 +118,15 @@ WRITES = types.ToolAnnotations(readOnlyHint=False, destructiveHint=False,
 READS = types.ToolAnnotations(readOnlyHint=True, openWorldHint=False)
 CATALOG = types.Tool(
     name="rex_video_catalog",
-    description=("列出本地程序动画场景与分镜规则。传 route 查单个场景示例。"
+    description=("列出本地程序动画场景与行业参考。传 route 查场景示例，prompt 查可选创意，direction 查行业详情。"
+                 "这三个参数每次选一个，创意查询不会启动渲染。"
                  "若授权单片，另返回时长和尺寸。若授权 WAV，返回本地节奏摘要。均不返回文件名、路径、画面或声音。"),
     inputSchema=dict(type="object", additionalProperties=False,
-                     properties=dict(route=dict(type="string", enum=list(STYLES["NAMES"])))),
+                     properties=dict(route=dict(type="string", enum=list(STYLES["NAMES"])),
+                                     prompt=dict(type="string", minLength=1, maxLength=4000,
+                                                 description="用户需求，返回至多两类可选构图和动作建议"),
+                                     direction=dict(type="string", enum=[row["id"] for row in DIRECTIONS["catalog"]()],
+                                                    description="行业参考编号，与场景 route 独立"))),
     annotations=READS)
 CREATE = types.Tool(
     name="rex_video_create",
@@ -112,12 +135,13 @@ CREATE = types.Tool(
 STUDIO = types.Tool(
     name="rex_video_studio",
     description=("提交离线动画或商业预设。先查 rex_video_catalog。单镜或多镜用 scenes，多方向用 variants。"
+                 "用 brand 继承品牌或局部覆盖，audit_frames 指定额外检查的全片帧号。"
                  "状态 awaiting_selection 时查看 board 后用 previous=作业编号和 decision.select 选版，"
                  "patches 仅改指定镜头，scene 从 0 开始。append 追加镜头，单版修改 select=main。" + JOB_HINT),
     inputSchema=_studio_schema(), annotations=WRITES)
 STATUS = types.Tool(
     name="rex_video_status",
-    description="查询本机作业。路径相对于授权根目录。仅在已获准向当前客户端展示预览时传 image=true，读取该作业的抽帧拼图。",
+    description="查询本机作业。路径相对于授权根目录，diagnostics 提供检查提示的帧号与镜号。仅在已获准向当前客户端展示预览时传 image=true，读取该作业的抽帧拼图。",
     inputSchema=dict(type="object", additionalProperties=False, required=["job"],
                      properties=dict(job=dict(type="string", pattern="^" + JOB + "$"),
                                      image=dict(type="boolean", description="显式将预览 JPEG 传给当前 MCP 客户端"),
@@ -260,12 +284,16 @@ def _status(root, identity, path, job):
         # Only expose bounded diagnostic labels; never forward untrusted receipt text.
         notes = []
         for issue in data.get("review", []):
-            if isinstance(issue, dict):
-                notes.append({k: v for k, v in issue.items()
-                              if k in ("variant", "code", "severity", "frame", "scene")
-                              and (type(v) is int or isinstance(v, str) and re.fullmatch(r"[A-Za-z0-9_-]{1,64}", v))})
+            if not isinstance(issue, dict):
+                continue
+            note = {k: v for k, v in issue.items()
+                    if (k in ("variant", "code", "severity") and isinstance(v, str)
+                        and re.fullmatch(r"[A-Za-z0-9_-]{1,64}", v))
+                    or (k in ("frame", "end", "scene") and type(v) is int and 0 <= v < 36000)}
+            if "code" in note:
+                notes.append(note)
         if notes:
-            result["diagnostics"] = notes[:80]
+            result.update(diagnostics=notes[:80], diagnostic_count=len(notes))
         ids = data.get("ids") or ["main"]
         _require(isinstance(ids, list) and all(isinstance(i, str) and re.fullmatch(STUDIO_ID, i)
                                               for i in ids), "作业方向编号无效")
@@ -422,9 +450,15 @@ class Bridge:
 
     def catalog(self, args):
         self._verify_root()
+        _require(len(args) <= 1 and Draft202012Validator(CATALOG.input_schema).is_valid(args),
+                 "只传 route、prompt 或 direction 之一，或空对象")
+        # Creative lookup needs no shared footage or audio. Return only trusted reference material.
+        if "prompt" in args:
+            return dict(ok=True, director="host", directions=DIRECTIONS["catalog"](),
+                        suggestions=DIRECTIONS["suggest"](args["prompt"]))
+        if "direction" in args:
+            return dict(ok=True, director="host", direction=DIRECTIONS["detail"](args["direction"]))
         route = args.get("route")
-        _require(not args or (set(args) == {"route"} and isinstance(route, str)
-                              and route in STYLES["NAMES"]), "请只传一个有效场景 route，或空对象")
         result = dict(ok=True, director="host", routes=[
             dict(id=k, name=v, menu=STYLES["STYLES"].get(k, {}).get("menu", ""))
             for k, v in STYLES["NAMES"].items() if not route or k == route],
@@ -436,13 +470,14 @@ class Bridge:
             guide = runpy.run_path(str(REX_ROOT.parent / "styles/composition.py"))
             result["instructions"] = guide["instructions"]("", route, [])
         if not route:
+            result["directions"] = DIRECTIONS["catalog"]()
             result["studio"] = dict(
                 kinds=STUDIO_KINDS, formats=["mp4", "mov", "webm", "png"],
                 presets=runpy.run_path(str(STUDIO_DRIVER))["catalog"](),
                 rules=("使用偶数宽高 64–4096，合计不超过 9437184 像素。fps 1–60，单镜 0.1–120 秒。"
                        "html 定义 window.render(ctx)，canvas 与 three 定义 function render(ctx)，"
                        "svg 提交独立文档，jsx 提交单文件组件。ctx 提供 frame、time、progress、duration、"
-                       "width、height、fps、props、cues 和 pulse。禁用外部链接、文件及网络。"
+                       "width、height、fps、props、brand、cues 和 pulse。禁用外部链接、文件及网络。"
                        "preset 提交 preset 名和 props。多方向用 variants，单版先看图设 preview=true。"))
             if self.audio:
                 result["studio"]["audio"] = self.audio.brief(self.root)
@@ -603,7 +638,7 @@ def make_server(bridge):
         return types.CallToolResult(content=content,
                                     structuredContent=data, isError="error" in data)
 
-    return Server("rex-video", version="3.0.0", on_list_tools=list_tools, on_call_tool=call)
+    return Server("rex-video", version="3.1.0", on_list_tools=list_tools, on_call_tool=call)
 
 
 async def main():

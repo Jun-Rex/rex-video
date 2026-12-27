@@ -70,6 +70,39 @@
 
 每次剪辑在作业目录中复制整条原片，不带同名字幕。MCP 工具参数不接受文件路径、执行命令、模型配置或任意输出目录。宿主 AI 会看到原始提示、分镜、授权媒体的尺寸时长和工具响应。分享时只取已核对过的成片。需要批量素材、转写或对已有作业进行改剪时，请使用 [CLI](../PORTABLE.md)。
 
+## 从行业参考到品牌继承
+
+先把用户的原话放在 `rex_video_catalog` 的 `prompt` 字段。例如 `{"prompt":"给松林咖啡做五秒新品预告"}`。返回的 `directions` 列出行业编号与名称，`suggestions` 给出最多两个相关参考。要深入了解某一项，传 `{"direction":"food"}`，读取 `direction.approaches` 中的构图、材质、镜头、节奏和声音建议。两种查询都只查本地参考库，不读取授权原片或音轨，也不启动渲染。未匹配时助手仍可自由设计。
+
+空对象 `{}` 可查完整目录、行业编号和已授权媒体的摘要。旧的 `route` 查询保持可用。每次最多传 `prompt`、`direction`、`route` 中的一项。
+
+在 `rex_video_studio` 的 `decision.brand` 中给出用户确认的品牌规范。方向或单镜需要例外时，再传局部品牌对象，或用 `brand:false` 关闭该层继承。徽标可用 `logo:false` 单独关闭。自定义 HTML、Canvas 和 JSX 源码可以读取 `ctx.brand`。显式绘制的固定颜色、字形和图片仍需助手核对。
+
+```json
+{
+  "prompt": "给松林咖啡做一张暖琥珀色新品预告，先看预览。",
+  "decision": {
+    "width": 960,
+    "height": 540,
+    "fps": 30,
+    "brand": {
+      "name": "松林咖啡",
+      "colors": {"primary": "#5A3019", "accent": "#E79B40", "background": "#1C1610", "foreground": "#FFF5D8"}
+    },
+    "audit_frames": [43, 46, 49],
+    "preview": true,
+    "scenes": [
+      {"kind":"preset", "preset":"organic-gradient", "seconds":3, "props":{"title":"松林咖啡","subtitle":"新豆上市"}},
+      {"kind":"preset", "preset":"kinetic-type", "seconds":2, "brand":{"colors":{"accent":"#F5B466"}}, "props":{"phrases":["新豆上市","松林咖啡"]}}
+    ]
+  }
+}
+```
+
+`brand.tokens` 接收内嵌的 DTCG 数据对象。徽标的 `brand.logo.src` 仅接收已授权的 PNG、JPEG 或 WebP base64 数据地址。不要提交本机路径、远程网址、凭据或未获授权的品牌资产。使用私有徽标前，先确认当前客户端可以读取相关内容。
+
+`audit_frames` 是额外希望看到的全片帧号，首帧为 0。预览将这些时刻加入抽帧。在选版请求中也能传入 `decision.brand`、`decision.audit_frames` 和 `decision.patches` 中的局部 `brand`。检查 `rex_video_status` 的 `diagnostics`，按 `variant`、`scene`、`frame` 和可选 `end` 定位 `code` 对应的提示。镜号和帧号从 0 开始，结束帧计入范围。最多返回 80 条结构化索引，`diagnostic_count` 为可索引的问题总数。状态不转发画面文案和本机路径。没有诊断也需要看图，尤其留意有意叠字、品牌色和 Canvas 绘制的文字。
+
 ## 多方案预览与选版
 
 `rex_video_studio` 用于自定义动画和商业镜头。在 `rex_video_catalog` 传入空对象，查看 `studio.presets` 中的镜头、参数示例，以及可用的画幅与格式。下面的调用先生成两个方向的预览。想直接出片时只传 `scenes`。单方向也可设置 `preview: true`，方向名为 `main`。

@@ -13,10 +13,12 @@ import sys
 import tempfile
 
 HERE = Path(__file__).resolve().parent
+BRAND = runpy.run_path(str(HERE/'brand.py'))
+GUIDES = runpy.run_path(str(HERE/'directions.py'))
 KINDS = ('preset', 'html', 'svg', 'canvas', 'three', 'jsx')
 FORMATS = ('mp4', 'mov', 'webm', 'png')
 FIELDS = {'width','height','fps','format','background','preview'}
-SCENE_FIELDS = {'kind','preset','source','seconds','props'}
+SCENE_FIELDS = {'brand','kind','preset','source','seconds','props'}
 
 
 def modules():
@@ -30,8 +32,11 @@ def catalog():
             for name, module in modules() for key, value in module['catalog']().items()}
 
 
-def describe():
+def describe(prompt=''):
     return dict(kinds=KINDS, formats=FORMATS, presets=catalog(),
+                directions=GUIDES['catalog'](),suggestions=GUIDES['suggest'](prompt),
+                brand='Optional brand {name,colors,fonts,motion,logo,tokens}. Layer project, variant, scene. Use false to opt out.',
+                inspection='audit_frames adds zero-based frame numbers to visual review. DOM layout checked for every rendered frame.',
                 scene='Choose kind + source or kind=preset + preset + props. Set seconds per scene.',
                 timing='Render(ctx) uses local frame, time, progress, width, height, duration, fps, props, cues, pulse.',
                 output='Even width/height 64..4096, <=9437184 pixels, 1..60 fps. Use preview:true or variants to review first.',
@@ -58,7 +63,7 @@ def check(obj, keys):
 
 
 def normalize(raw):
-    check(raw,FIELDS | {'scenes','variants'})
+    check(raw,FIELDS | {'scenes','variants','brand','audit_frames'})
     out=dict(width=1280,height=720,fps=30,format='mp4',background='#10131a',preview=False)
     out.update(copy.deepcopy(raw))
     w,h,fps=out['width'],out['height'],out['fps']
@@ -74,10 +79,17 @@ def normalize(raw):
         if not isinstance(raw['variants'],list) or not 2<=len(raw['variants'])<=4:
             raise ValueError('variants 支持 2 到 4 个候选')
         out['preview']=True
+    if 'brand' in out:
+        out['brand']=BRAND['layer'](out['brand'])
+    requested=out.get('audit_frames',[])
+    if not isinstance(requested,list) or any(type(i)!=int or i<0 for i in requested):
+        raise ValueError('audit_frames 需要非负整数数组，帧号从 0 开始')
     versions=options(out)
     ids=set()
     for opt in versions:
-        check(opt,{'id','scenes'})
+        check(opt,{'id','scenes','brand'})
+        if 'brand' in opt:
+            opt['brand']=BRAND['layer'](opt['brand'])
         name=opt.get('id','')
         if not re.fullmatch('[a-zA-Z][a-zA-Z0-9_-]{0,31}',name) or name.casefold() in ids:
             raise ValueError('候选 ID 应以字母开头且不重复，限 32 位英文、数字、下划线或连字符')
@@ -87,6 +99,8 @@ def normalize(raw):
             raise ValueError('每个方向需要 1–64 个镜头')
         for scene in scenes:
             check(scene,SCENE_FIELDS)
+            if 'brand' in scene:
+                scene['brand']=BRAND['layer'](scene['brand'])
             kind=scene.get('kind')
             if kind not in KINDS or not isinstance(scene.get('props',{}),dict):
                 raise ValueError('未知镜头类型或 props 不是对象')
@@ -98,7 +112,9 @@ def normalize(raw):
                 raise ValueError('请给出 '+k+'，预设和源码不能混用')
             if k=='preset' and scene[k] not in catalog():
                 raise ValueError('未知预设 '+scene[k]+'，请运行 catalog')
-        offsets(scenes,fps)
+        total=offsets(scenes,fps)[-1]
+        if requested and max(requested)>=total:
+            raise ValueError(f'audit_frames 超过 {name} 的最后一帧 {total-1}')
     return out
 
 
@@ -121,17 +137,18 @@ def offsets(scenes,fps):
     return result
 
 
-def resolve(spec):
+def resolve(spec,identity=None):
     if spec['kind']!='preset':
         return dict(kind=spec['kind'],source=spec['source'],props=spec.get('props',{}))
-    for _,mod in modules():
+    for name,mod in modules():
         if spec['preset'] in mod['catalog']():
-            return mod['build'](spec['preset'],spec.get('props',{}))
+            props=BRAND['prepare'](spec,identity,'html' if name=='presets' else 'jsx')
+            return mod['build'](spec['preset'],props)
     raise ValueError('没有此预设')
 
 
 def select(plan,decision):
-    check(decision,FIELDS | {'select','patches','reason','append'})
+    check(decision,FIELDS | {'select','patches','reason','append','brand','audit_frames'})
     key=decision.get('select','main')
     choice=next((o for o in options(plan) if o['id']==key),None)
     if not choice:
@@ -139,6 +156,10 @@ def select(plan,decision):
     updated={k:decision.get(k,plan[k]) for k in FIELDS}
     updated['preview']=decision.get('preview',False)
     updated['scenes']=copy.deepcopy(choice['scenes'])
+    if any('brand' in layer for layer in (plan,choice,decision)):
+        updated['brand']=BRAND['merge'](*(layer.get('brand',{}) for layer in (plan,choice,decision)))
+    if 'audit_frames' in decision:
+        updated['audit_frames']=decision['audit_frames']
     patches=decision.get('patches',[])
     if not isinstance(patches,list):
         raise ValueError('patches 必须是数组')
@@ -153,7 +174,9 @@ def select(plan,decision):
         if 'preset' in patch:
             dst.pop('source',None)
         for k in patch.keys()-{'scene'}:
-            if k=='props':
+            if k=='brand' and patch[k] is not False:
+                dst[k]=BRAND['merge'](dst.get(k,{}),patch[k])
+            elif k=='props':
                 if not isinstance(patch[k],dict):
                     raise ValueError('props 必须是对象')
                 dst[k]={**dst.get(k,{}),**patch[k]}
@@ -163,7 +186,18 @@ def select(plan,decision):
         if not isinstance(decision['append'],list):
             raise ValueError('append 需要镜头数组')
         updated['scenes'].extend(decision['append'])
-    return normalize(updated)
+    result=normalize(updated)
+    if 'audit_frames' not in decision and plan.get('audit_frames'):
+        # Keep a manual checkpoint on the same object and phase after a retime.
+        old=offsets(choice['scenes'],plan['fps'])
+        new=offsets(result['scenes'],result['fps'])
+        restored=set()
+        for frame in plan['audit_frames']:
+            i=next(i for i in range(len(old)-1) if frame<old[i+1])
+            phase=(frame-old[i])/max(1,old[i+1]-old[i]-1)
+            restored.add(new[i]+round(phase*(new[i+1]-new[i]-1)))
+        result['audit_frames']=sorted(restored)
+    return result
 
 
 def sample(total):
@@ -182,14 +216,25 @@ def render(option,plan,folder,global_frames,cues):
     fps=plan['fps']
     timeline=offsets(option['scenes'],fps)
     folder.mkdir()
-    wanted=set(sample(timeline[-1]))
+    wanted=set(sample(timeline[-1]))|set(plan.get('audit_frames',[]))
     for start,end in zip(timeline,timeline[1:]):
         wanted.update((start,(start+end-1)//2,end-1))
     snapshots=[]
+    issues=[]
+    scenes=[]
     for i,scene in enumerate(option['scenes']):
         start,end=timeline[i:i+2]
         frames=sorted(k-start for k in wanted if start<=k<end) if plan['preview'] else list(range(end-start))
-        spec=resolve(scene)
+        identity=BRAND['resolved'](plan.get('brand',{}),option.get('brand',{}),scene.get('brand',{}))
+        spec=resolve(scene,identity)
+        if (scene.get('preset')=='glass-dashboard' and not spec['props'].get('metric')
+                and len(spec['props']['items'])>1):
+            issues.append(dict(code='metric_detail_only',severity='note',frame=start,end=end-1,scene=i,
+                variant=option['id'],message='没有汇总口径，已保留各项原值。'))
+        spec['brand']=identity
+        scenes.append(dict(index=i,start=start,end_exclusive=end,kind=scene['kind'],
+                           preset=scene.get('preset'),brand=BRAND['visible_summary'](identity),
+                           overrides=sorted((scene.get('props') or {}).keys())))
         if spec['kind']=='jsx' and not (os.getenv('REX_VIDEO_STUDIO_MODULES') or os.getenv('REX_VIDEO_REMOTION_MODULES') or os.getenv('KA_REMOTION_MODULES') or os.getenv('BRUSH')):
             raise ValueError('JSX 需要本机已安装的 React 和 Remotion，见 docs/studio-jsx.md')
         local=[dict(c,global_t=c['t'],global_frame=c['frame'],frame=c['frame']-start,t=c['t']-start/fps)
@@ -209,6 +254,16 @@ def render(option,plan,folder,global_frames,cues):
                 'PLAYWRIGHT_PATH','CHROME_PATH','PLAYWRIGHT_BROWSERS_PATH','BRUSH',
                 'REX_VIDEO_STUDIO_MODULES','REX_VIDEO_REMOTION_MODULES','KA_REMOTION_MODULES','DISPLAY','XDG_RUNTIME_DIR')}
             call(['node',HERE/'render.mjs',path,temp],folder/(prefix+'.log'),45+len(frames)*3,env)
+            layout=read(Path(temp)/'layout.json')
+            save(folder/(prefix+'-layout.json'),layout)
+            scenes[-1]['checked']=layout['checked']
+            for issue in layout['issues']:
+                a=start+issue['frame']
+                b=start+issue.get('end',issue['frame'])
+                issues.append(dict(issue,variant=option['id'],frame=a,end=b,scene=i))
+                # Make short incidents visible to the host without retaining the full sequence.
+                if len(issues)<=24:
+                    wanted.update((a,b,(a+b)//2))
             for index in frames:
                 png=Path(temp)/f'{index:06d}.png'
                 number=index+start
@@ -221,7 +276,7 @@ def render(option,plan,folder,global_frames,cues):
                     snapshots.append(dict(frame=number,scene=i,path=str(screen)))
                 if global_frames is not None:
                     png.rename(global_frames/f'{number:06d}.png')
-    return dict(id=option['id'],frames=snapshots,cuts=timeline[1:-1],frame_count=timeline[-1])
+    return dict(id=option['id'],frames=snapshots,cuts=timeline[1:-1],frame_count=timeline[-1],layout_issues=issues,scenes=scenes)
 
 
 def load_parent(job):
@@ -292,6 +347,8 @@ def produce(req,job):
             else:
                 frames=Path(temp)
         galleries=[render(v,plan,run/('variant-'+v['id']),frames,cues) for v in versions]
+        save(run/'design.json',dict(variants=[{'id':v['id'],'scenes':v['scenes']} for v in galleries]))
+        response['design']=str(run/'design.json')
         save(run/'frames.json',dict(width=plan['width'],height=plan['height'],fps=fps,variants=galleries))
         call([sys.executable,'-EBP',HERE/'review.py',run/'frames.json',review],run/'review.log',180)
         report=read(review/'report.json')

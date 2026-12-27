@@ -51,6 +51,34 @@ function render({canvas, THREE: T, width, height, progress}) {
 }
 ```
 
+## 在镜头里读取品牌
+
+`ctx.brand` 是合并后的品牌信息，没有品牌时为 `{}`。可从 `ctx.brand.colors` 读取 `primary`、`secondary`、`accent`、`background`、`foreground`、`muted`，从 `ctx.brand.fonts` 读取 `heading` 与 `body`。HTML、SVG 和 JSX 可以直接用 CSS 变量。没有配置时使用自己选的回退值。
+
+```css
+h1 {
+  font-family: var(--rex-heading, sans-serif);
+  color: var(--rex-accent, #f7b23b);
+}
+```
+
+自写镜头按需读取这些值。引擎不会改写你手工指定的画面颜色。品牌角标作为独立透明层覆盖画面，仅支持内嵌 PNG、JPEG、WebP。宽度按画面宽度的比例计算，高度最多占画面 24%，保留宽高比。位置是指定角落，边距为短边的 3.5%。用 `brand.logo: false` 可在某镜隐藏角标。
+
+## 换画幅时保持比例
+
+Canvas 可在每帧开头调用 `ctx.fit(1280, 720)`，为当前画布设置居中的等比变换，随后按 1280 × 720 的设计尺寸绘制。默认 `contain` 完整显示并保留空白，`ctx.fit(1280,720,'cover')` 铺满画面并裁掉超出部分。它会替换此前的 Canvas 变换。其他镜头也可使用其返回值 `{x,y,scale,width,height}` 自行定位。遇到横版变竖版，优先重新分配标题、主体和字幕的空间。
+
+## 看文字检查证据
+
+完整渲染时，在每个 HTML、SVG、JSX 的实际渲染帧读取可见 DOM 文本框。预览只检查已采样帧。连续告警会按同类合并。底层的 `layout.json` 与作业中的 `scene-XX-layout.json` 均以本镜零起算的 `frame`、`end` 标明首末帧，含两端。`rect` 是这一段首次发现的疑似问题区域，左、上、右、下以视口像素表示。
+
+- `text_overlap`、`text_overflow`、`logo_overlap` 请回看文字相交、被裁切和角标盖住正文的位置。文字框与实际笔画有差异，透明图案、旋转和遮罩都可能影响判断。
+- 特意叠字时，可在相应元素或小范围容器上设置 `data-rex-overlap`。仅在主动裁切文字时使用 `data-rex-clip`。两者作用独立，不建议全页豁免。
+- `tiny_text` 提示文字框高度小于画幅短边的 2%，要在实际观看尺寸判断可读性。
+- `canvas_stretch` 是一个观察提示。Canvas 在非等比缩放的全幅背景上继续以相同变换画圆时，圆可能变成椭圆。此项只查一种常见写法，不推断局部挤压动画或 WebGL 物体的几何正确性。
+
+这些检查无法识别画进 Canvas、Three.js 或底图里的文字，也不评判审美、数据口径或内容真实性。
+
 ## 单独验证镜头
 
 在仓库根目录按[运行说明](../QUICKSTART.md)准备 `BRUSH` 及 Chromium。直接运行下层工具时，需从环境变量传入浏览器和运行库路径。将下列内容保存为 `scene.json`。

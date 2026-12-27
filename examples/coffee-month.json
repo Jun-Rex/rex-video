@@ -1,0 +1,12 @@
+{
+  "width": 1280, "height": 720, "fps": 30,
+  "scenes": [
+    {"kind":"preset","preset":"organic-gradient","seconds":2.4,
+      "props":{"title":"松林咖啡","subtitle":"一杯松香，慢慢醒来"}},
+    {"kind":"preset","preset":"glass-dashboard","seconds":3.6,
+      "props":{"title":"月留存率 · 演示数据","peakLabel":"最高月","unit":"%","aggregation":"latest",
+        "items":[{"name":"1月","value":70},{"name":"2月","value":75},{"name":"3月","value":80}]}},
+    {"kind":"preset","preset":"kinetic-type","seconds":2.8,
+      "props":{"phrases":["谢谢你","再次光临"],"kicker":"松林咖啡"}}
+  ]
+}

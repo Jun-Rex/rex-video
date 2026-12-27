@@ -78,7 +78,9 @@ def build(name,props):
         data['marks']=marks
     if 'target' in sample and not 1<=data['target']<=len(data['options']):
         raise ValueError('target 从 1 起，必须对应一个按钮')
-    data.update(accent=color, transparent=transparent)
+    if 'accent' in props:
+        data['accent']=color
+    data['transparent']=transparent
     # Dispatch is limited to this registry. The component receives text as props, never as JSX.
     common=(HERE/'stage.tsx').read_text(encoding='utf-8')
     license_text=(HERE/'LICENSE.vibe-motion').read_text(encoding='utf-8')

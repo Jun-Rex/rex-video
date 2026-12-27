@@ -2,11 +2,11 @@
 // @shot karaoke-caption
 export default function Scene(d){
  const {words,title,marks}=d
- return <Frame {...d}>{({w,t,sec,accent})=>{
+ return <Frame {...d}>{({w,t,sec,accent,paper,muted,contrast,title:titleText,text})=>{
   const active=marks ? marks.filter(a=>a<=sec).length-1 : Math.min(words.length-1, Math.floor(t*words.length/100))
   const size=fit(words.join(''),86,w*1.55)
   return <div style={{width:w*.84}}>
-   <div style={{...text(title,35,w*.84),color:muted,marginBottom:52}}>{title}</div>
+   <div style={{...titleText(title,35,w*.84),color:muted,marginBottom:52}}>{title}</div>
    <div style={{display:'flex',flexWrap:'wrap',gap:'20px 10px',alignItems:'center'}}>
     {words.map((word,i)=>{
      const local=marks ? (sec-marks[i])*75 : t*words.length/10-i*10
@@ -21,22 +21,22 @@ export default function Scene(d){
 // @shot caption-focus
 export default function Scene(d){
  const {words,marks}=d
- return <Frame {...d}>{({w,h,t,sec,accent})=>{
+ return <Frame {...d}>{({w,h,t,sec,accent,paper,accentText,surface,text})=>{
   const active=marks ? marks.filter(a=>a<=sec).length-1 : Math.min(words.length-1,Math.floor(t*words.length/100))
   return <div style={{position:'absolute',left:w*.07,right:w*.07,bottom:h*.13,padding:'42px 46px',borderRadius:34,
-    background:'#101320ec',display:'flex',flexWrap:'wrap',justifyContent:'center',gap:27}}>
+    background:surface?surface+'ec':'#101320ec',display:'flex',flexWrap:'wrap',justifyContent:'center',gap:27}}>
    {words.map((word,i)=><span key={i} style={{...text(word,fit(words.join(''),74,w*1.4),w*.66),
-    color:i===active?accent:'#fff',scale:i===active?1.09:1,opacity:i===active?1:.64,
+    color:i===active?accentText:paper,scale:i===active?1.09:1,opacity:i===active?1:.64,
     borderBottom:'5px solid '+(i===active?accent:'transparent')}}>{word}</span>)}
   </div>
  }}</Frame>
 }
 // @shot audio-pulse
 export default function Scene(d){
- return <Frame {...d}>{({w,h,t,sec,beat,accent})=>{
+ return <Frame {...d}>{({w,h,t,beat,accent,paper,line,title:titleText})=>{
   const live=Boolean(d.ctx.cues?.length)
   return <div style={{width:w*.83}}>
-   <div style={{...text(d.title,87,w*.82),marginBottom:80}}>{d.title}</div>
+   <div style={{...titleText(d.title,87,w*.82),marginBottom:80}}>{d.title}</div>
    <div style={{height:h*.38,display:'flex',alignItems:'center',gap:w*.006}}>
    {Array.from({length:30},(_,i)=>{
     const wave=Math.abs(Math.sin(t*.14+i*.47))
@@ -45,42 +45,42 @@ export default function Scene(d){
        scale:p(t,-1,16)}}/>
    })}
    </div>
-   <div style={{marginTop:60,background:'#34394a',height:5}}><div style={{width:t+'%',height:'100%',background:accent}}/></div>
+   <div style={{marginTop:60,background:line||'#34394a',height:5}}><div style={{width:t+'%',height:'100%',background:accent}}/></div>
   </div>
  }}</Frame>
 }
 // @shot lower-third
 export default function Scene(d){
- return <Frame {...d}>{({w,h,t,accent})=>{
+ return <Frame {...d}>{({w,h,t,accent,accentText,surface,title:titleText,copy})=>{
   const enter=p(t,1,29)* (1-p(t,85,100,smooth))
   return <div style={{position:'absolute',bottom:h*.105,left:w*.065,display:'flex',opacity:enter,
     transform:'translateX('+((enter-1)*125)+'px)'}}>
    <div style={{background:accent,width:14,scale:enter+' 1',transformOrigin:'left center'}}/>
-   <div style={{padding:'30px 66px 36px 38px',background:'#141824ef',borderRadius:'0 22px 22px 0'}}>
-    <div style={text(d.name,59,w*.69)}>{d.name}</div>
-    <div style={{...text(d.role,32,w*.69),color:accent,marginTop:11}}>{d.role}</div>
+   <div style={{padding:'30px 66px 36px 38px',background:surface?surface+'ef':'#141824ef',borderRadius:'0 22px 22px 0'}}>
+    <div style={titleText(d.name,59,w*.69)}>{d.name}</div>
+    <div style={{...copy(d.role,32,w*.69),color:accentText,marginTop:11}}>{d.role}</div>
    </div>
   </div>
  }}</Frame>
 }
 // @shot metric-recap
 export default function Scene(d){
- return <Frame {...d} dark={false}>{({w,h,t,tall,accent})=>{
+ return <Frame {...d} dark={false}>{({w,h,t,tall,accent,ink,colors,contrast,title:titleText,text})=>{
   const stacked=tall||w<1300
   const width=stacked?w*.82:(w*.82-24*(d.metrics.length-1))/d.metrics.length
   return <div>
-   <div style={{...text(d.title,90,w*.82),marginBottom:70}}>{d.title}</div>
+   <div style={{...titleText(d.title,90,w*.82),marginBottom:70}}>{d.title}</div>
    <div style={{display:'flex',flexDirection:stacked?'column':'row',gap:24}}>
    {d.metrics.map(({label,value,suffix},i)=>{
      const amount=p(t,i*10,60+i*10)
      const digits=Math.min(6,(String(value).split('.')[1]||'').length)
      const shown=amount>=1?String(value):(value*amount).toFixed(digits)
-     const bg=[ink,accent,'#ff936f'][i]
+     const bg=[ink,accent,colors?.secondary||'#ff936f'][i]
      return <div key={i} style={{background:bg,color:contrast(bg),width,height:stacked?Math.min(280,h*.20):360,
        padding:38,borderRadius:36,display:'flex',flexDirection:'column',justifyContent:'space-between',boxSizing:'border-box',
        ...lift(p(t,i*10,i*10+23),125)}}>
        <span style={text(label,36,width-76)}>{label}</span>
-       <span style={{...text(shown+suffix,104,width-76),fontVariantNumeric:'tabular-nums'}}>{shown}{suffix}</span>
+       <span style={{...titleText(shown+suffix,104,width-76),fontVariantNumeric:'tabular-nums'}}>{shown}{suffix}</span>
      </div>
    })}
    </div>
@@ -89,17 +89,17 @@ export default function Scene(d){
 }
 // @shot notification-stack
 export default function Scene(d){
- return <Frame {...d}>{({w,h,t,accent})=>{
+ return <Frame {...d}>{({w,t,accent,ink,paper,surface,colors,contrast,title:titleText,copy})=>{
   const width=Math.min(w*.84,1120)
   return <div style={{width}}>
-   <div style={{...text(d.title,79,width),marginBottom:52}}>{d.title}</div>
+   <div style={{...titleText(d.title,79,width),marginBottom:52}}>{d.title}</div>
    {d.notifications.map((msg,i)=>{
      const active=i===d.notifications.length-1
      const a=p(t,i*16,i*16+31)
-     return <div key={i} style={{display:'flex',gap:30,alignItems:'center',background:active?accent:'#292e3c',color:active?contrast(accent):paper,
+     return <div key={i} style={{display:'flex',gap:30,alignItems:'center',background:active?accent:(surface||'#292e3c'),color:active?contrast(accent):paper,
       padding:'34px 36px',borderRadius:34,marginTop:19,scale:.93+.07*a,...lift(a,150)}}>
-      <div style={{width:74,height:74,borderRadius:24,background:active?ink:'#ff7658',...center,color:'white',fontSize:34,fontWeight:900}}>{i+1}</div>
-      <div style={text(msg,42,width-194)}>{msg}</div>
+      <div style={{width:74,height:74,borderRadius:24,background:active?ink:(colors?.secondary||'#ff7658'),...center,color:colors?contrast(active?ink:colors.secondary):'white',fontSize:34,fontWeight:900}}>{i+1}</div>
+      <div style={copy(msg,42,width-194)}>{msg}</div>
      </div>
    })}
   </div>
@@ -107,49 +107,49 @@ export default function Scene(d){
 }
 // @shot before-after
 export default function Scene(d){
- return <Frame {...d} dark={false}>{({w,h,t,accent})=>{
+ return <Frame {...d} dark={false}>{({w,h,t,accent,ink,contrast,title:titleText,text})=>{
   const x=interpolate(t,[18,82],[.14,.86],{...clamp,easing:smooth})
   const box={position:'absolute',inset:0,...center,gap:34} as const
-  return <><div style={box}>
+  return <div data-rex-overlap='' style={{position:'absolute',inset:0}}><div style={box}>
     <div style={text(d.beforeLabel,44,w*.72)}>{d.beforeLabel}</div>
-    <div style={text(d.before,141,w*.7)}>{d.before}</div>
+    <div style={titleText(d.before,141,w*.7)}>{d.before}</div>
    </div>
    <div style={{...box,background:accent,color:contrast(accent),clipPath:'inset(0 '+((1-x)*100)+'% 0 0)'}}>
     <div style={text(d.afterLabel,44,w*.72)}>{d.afterLabel}</div>
-    <div style={text(d.after,141,w*.7)}>{d.after}</div>
+    <div style={titleText(d.after,141,w*.7)}>{d.after}</div>
    </div>
    <div style={{position:'absolute',height:h,width:6,left:w*x-3,background:ink,...center}}>
-    <div style={{width:92,height:92,borderRadius:60,background:ink,color:'#fff',...center,fontSize:44}}>↔</div>
+    <div style={{width:92,height:92,borderRadius:60,background:ink,color:contrast(ink),...center,fontSize:44}}>↔</div>
    </div>
-  </>
+  </div>
  }}</Frame>
 }
 // @shot brand-card
 export default function Scene(d){
- return <Frame {...d}>{({w,t,accent})=>{
+ return <Frame {...d}>{({w,t,accent,muted,contrast,heading,title:titleText,copy})=>{
   const a=p(t,1,37)
   return <>
-    <div style={{...center,width:210,height:210,borderRadius:61,background:accent,color:contrast(accent),fontSize:109,fontWeight:850,
+    <div style={{...center,width:210,height:210,borderRadius:61,background:accent,color:contrast(accent),fontFamily:heading,fontSize:109,fontWeight:850,
       opacity:a,scale:.56+.44*a,filter:'blur('+(1-a)*21+'px)'}}>{Array.from(d.brand)[0]}</div>
-    <div style={{...text(d.brand,112,w*.8),marginTop:46,...lift(p(t,12,47))}}>{d.brand}</div>
-    <div style={{...text(d.slogan,38,w*.8),marginTop:24,color:muted,...lift(p(t,27,55))}}>{d.slogan}</div>
+    <div style={{...titleText(d.brand,112,w*.8),marginTop:46,...lift(p(t,12,47))}}>{d.brand}</div>
+    <div style={{...copy(d.slogan,38,w*.8),marginTop:24,color:muted,...lift(p(t,27,55))}}>{d.slogan}</div>
     <div style={{width:w*.55*p(t,35,79),height:8,borderRadius:8,background:accent,marginTop:56}}/>
   </>
  }}</Frame>
 }
 // @shot code-review
 export default function Scene(d){
- return <Frame {...d}>{({t,w,h,accent})=>{
+ return <Frame {...d}>{({t,w,accent,paper,muted,accentText,surface,line,colors,title:titleText})=>{
   const lines=t>=49?d.after:d.before
   const width=Math.min(w*.86,1450)
   const longest=[...d.before,...d.after].reduce((a,b)=>a.length>b.length?a:b)
   return <div style={{width}}>
-    <div style={{...text(d.title,73,width),marginBottom:50}}>{d.title}</div>
-    <div style={{background:'#202634',borderRadius:36,overflow:'hidden',boxShadow:'0 32px 80px #08091280',...lift(p(t,-2,22))}}>
-      <div style={{background:'#353c49',padding:'24px 38px',display:'flex',gap:16}}>{['#ff7658','#ffd464','#b4ec88'].map(c=><div key={c} style={{width:23,height:23,borderRadius:50,background:c}}/>)}</div>
+    <div style={{...titleText(d.title,73,width),marginBottom:50}}>{d.title}</div>
+    <div style={{background:surface||'#202634',borderRadius:36,overflow:'hidden',boxShadow:'0 32px 80px #08091280',...lift(p(t,-2,22))}}>
+      <div style={{background:line||'#353c49',padding:'24px 38px',display:'flex',gap:16}}>{(colors?[colors.primary,colors.secondary,accent]:['#ff7658','#ffd464','#b4ec88']).map((c,index)=><div key={index} style={{width:23,height:23,borderRadius:50,background:c}}/>)}</div>
       <div style={{padding:'35px 28px',fontFamily:'Menlo,monospace',fontSize:fit(longest,42,width-172),lineHeight:2.0}}>
        {lines.map((line,i)=>{
-        const diff=d.before[i]!==d.after[i],c=t>=49?accent:'#ff886c'
+        const diff=d.before[i]!==d.after[i],c=t>=49?accentText:(colors?muted:'#ff886c')
         return <div key={i} style={{paddingLeft:12,background:diff?c+'21':'transparent',color:diff?c:paper,whiteSpace:'pre',...lift(p(t,t>=49?46:0,t>=49?66:24),18)}}>
          <span style={{display:'inline-block',width:60,color:muted}}>{i+1}</span>{line}
         </div>
@@ -161,14 +161,14 @@ export default function Scene(d){
 }
 // @shot dialogue
 export default function Scene(d){
- return <Frame {...d}>{({t,w,h,accent})=>{
+ return <Frame {...d}>{({t,w,accent,paper,surface,contrast,title:titleText,copy})=>{
   const width=Math.min(1220,w*.86)
   return <div style={{width,display:'flex',flexDirection:'column',gap:26}}>
-   <div style={{...text(d.title,60,width),marginBottom:34}}>{d.title}</div>
+   <div style={{...titleText(d.title,60,width),marginBottom:34}}>{d.title}</div>
    {d.messages.map((msg,i)=>{
      const side=i%2===1,a=p(t,i*16,i*16+18)
      return <div key={i} style={{alignSelf:side?'flex-end':'flex-start',padding:'30px 48px',borderRadius:side?'50px 50px 0 50px':'50px 50px 50px 0',
-       ...text(msg,46,width*.8-96),background:side?accent:'#343a49',color:side?contrast(accent):paper,scale:.84+.16*a,
+       ...copy(msg,46,width*.8-96),background:side?accent:(surface||'#343a49'),color:side?contrast(accent):paper,scale:.84+.16*a,
        transformOrigin:side?'right bottom':'left bottom',...lift(a,58)}}>{msg}</div>
    })}
   </div>
@@ -176,22 +176,22 @@ export default function Scene(d){
 }
 // @shot story-timeline
 export default function Scene(d){
- return <Frame {...d} dark={false}>{({w,h,t})=>{
+ return <Frame {...d} dark={false}>{({w,h,t,ink,paper,accent,surface,line,colors,contrast,title:titleText,text})=>{
   const width=Math.min(1180,w*.84)
   const stepHeight=Math.min(183,h*.55/d.steps.length)
   const n=d.steps.length
   const progress=interpolate(t,[7,85],[0,1],{...clamp,easing:smooth})
   return <div style={{width}}>
-   <div style={{...text(d.title,91,width),marginBottom:70}}>{d.title}</div>
+   <div style={{...titleText(d.title,91,width),marginBottom:70}}>{d.title}</div>
    <div style={{position:'relative'}}>
-    <div style={{position:'absolute',left:27,top:stepHeight/2,width:8,height:(n-1)*stepHeight,background:'#c8c9c2'}}>
-     <div style={{height:(progress*100)+'%',background:ink}}/>
+    <div style={{position:'absolute',left:27,top:stepHeight/2,width:8,height:(n-1)*stepHeight,background:line||'#c8c9c2'}}>
+     <div style={{height:(progress*100)+'%',background:colors?accent:ink}}/>
     </div>
     {d.steps.map((label,i)=>{
      const active=n===1?p(t,1,27):p(progress*(n-1)-i,-.08,.03)
      return <div key={i} style={{height:stepHeight,display:'flex',gap:47,alignItems:'center',position:'relative'}}>
-      <div style={{...center,fontSize:26,fontWeight:800,background:active>.4?ink:'#d7d6cb',width:62,height:62,borderRadius:60,
-       color:active>.4?paper:ink,scale:.8+.2*active}}>{i+1}</div>
+      <div style={{...center,fontSize:26,fontWeight:800,background:active>.4?(colors?accent:ink):(surface||'#d7d6cb'),width:62,height:62,borderRadius:60,
+       color:active>.4?(colors?contrast(accent):paper):ink,scale:.8+.2*active}}>{i+1}</div>
       <div style={{...text(label,55,width-154),opacity:.29+active*.71,translate:((1-active)*28)+'px 0'}}>{label}</div>
      </div>
     })}
@@ -201,17 +201,17 @@ export default function Scene(d){
 }
 // @shot chapter-ruler
 export default function Scene(d){
- return <Frame {...d}>{({w,t,accent})=>{
+ return <Frame {...d}>{({w,t,accent,paper,muted,accentText,line,title:titleText,text})=>{
   const width=w*.8
   const progress=interpolate(t,[0,100],[.04,.96],{...clamp,easing:Easing.inOut(Easing.quad)})
   const ix=Math.floor(progress*d.chapters.length)
   return <div style={{width}}>
-   <div style={{...text(d.title,42,width),color:muted,marginBottom:42}}>{d.title}</div>
-   <div style={{...text(d.chapters[ix],113,width*.73),display:'flex',alignItems:'baseline',gap:33}}>
-    <span style={{fontSize:63,color:accent}}>{String(ix+1).padStart(2,'0')}</span>{d.chapters[ix]}
+   <div style={{...titleText(d.title,42,width),color:muted,marginBottom:42}}>{d.title}</div>
+   <div style={{...titleText(d.chapters[ix],113,width*.73),display:'flex',alignItems:'baseline',gap:33}}>
+    <span style={{fontSize:63,color:accentText}}>{String(ix+1).padStart(2,'0')}</span>{d.chapters[ix]}
    </div>
    <div style={{marginTop:120,display:'flex',alignItems:'end',justifyContent:'space-between',position:'relative'}}>
-    {Array.from({length:41},(_,i)=><div key={i} style={{width:6,borderRadius:10,background:i/40<=progress?accent:'#414655',height:i%5===0?120:58}}/>)}
+    {Array.from({length:41},(_,i)=><div key={i} style={{width:6,borderRadius:10,background:i/40<=progress?accent:(line||'#414655'),height:i%5===0?120:58}}/>)}
     <div style={{position:'absolute',left:width*progress-5,width:10,height:153,background:paper,borderRadius:10}}/>
    </div>
    <div style={{display:'flex',marginTop:38}}>
@@ -222,19 +222,19 @@ export default function Scene(d){
 }
 // @shot process-pills
 export default function Scene(d){
- return <Frame {...d} dark={false}>{({w,h,t,accent})=>{
+ return <Frame {...d} dark={false}>{({w,t,accent,ink,paper,surface,contrast,title:titleText,copy})=>{
   const width=Math.min(w*.85,1460)
   const progress=p(t,4,40)
   return <div style={{width}}>
-   <div style={{...text(d.title,79,width),marginBottom:66}}>{d.title}</div>
+   <div style={{...titleText(d.title,79,width),marginBottom:66}}>{d.title}</div>
    <div style={{background:ink,color:paper,padding:'42px 45px',borderRadius:38,clipPath:'inset(0 '+(1-progress)*77+'% 0 0 round 38px)'}}>
-    <div style={text(d.prompt,46,width-95)}>{d.prompt}</div>
+    <div style={copy(d.prompt,46,width-95)}>{d.prompt}</div>
    </div>
    <div style={{marginTop:49,display:'flex',flexWrap:'wrap',gap:21}}>
     {d.steps.map((s,i)=>{
      const a=p(t,29+i*10,51+i*10)
-     return <div key={i} style={{padding:'22px 33px',borderRadius:70,background:i===d.steps.length-1?accent:'#e3dfd2',
-       color:i===d.steps.length-1?contrast(accent):ink,...text(s,38,width-95),scale:.65+.35*a,...lift(a,91)}}>{s}</div>
+     return <div key={i} style={{padding:'22px 33px',borderRadius:70,background:i===d.steps.length-1?accent:(surface||'#e3dfd2'),
+       color:i===d.steps.length-1?contrast(accent):ink,...copy(s,38,width-95),scale:.65+.35*a,...lift(a,91)}}>{s}</div>
     })}
    </div>
   </div>
@@ -242,45 +242,45 @@ export default function Scene(d){
 }
 // @shot tutorial-spotlight
 export default function Scene(d){
- return <Frame {...d}>{({w,h,t,accent})=>{
+ return <Frame {...d}>{({w,h,t,accent,ink,paper,accentText,surface,line,colors,contrast,title:titleText,text,copy})=>{
   const width=Math.min(w*.81,1140),n=d.options.length
   const stride=Math.min(154,h*.51/n),start=h*.5-stride*n*.5
   const enter=p(t,10,36),hit=p(t,49,63),cursor=p(t,16,52,smooth),ring=p(t,47,72,smooth)
   const y=start+stride*(d.target-.5)
   return <>
-   <div style={{width,position:'absolute',top:start-128,...text(d.title,69,width)}}>{d.title}</div>
+   <div style={{width,position:'absolute',bottom:h-start+35,...titleText(d.title,69,width)}}>{d.title}</div>
    {d.options.map((v,i)=>{
     const on=i+1===d.target
     return <div key={i} style={{position:'absolute',width,top:start+i*stride,height:stride*.82,boxSizing:'border-box',
-       padding:'0 43px',background:on&&hit>.45?accent:'#292e3c',color:on&&hit>.45?contrast(accent):paper,
-       border:'4px solid '+(on?accent:'#414655'),borderRadius:29,display:'flex',alignItems:'center',
+       padding:'0 43px',background:on&&hit>.45?accent:(surface||'#292e3c'),color:on&&hit>.45?contrast(accent):paper,
+       border:'4px solid '+(on?accent:(line||'#414655')),borderRadius:29,display:'flex',alignItems:'center',
        opacity:on?1:1-.72*enter,scale:on?1+.025*enter-.045*Math.sin(hit*Math.PI):1,...text(v,41,width*.7)}}>{v}</div>
    })}
-   <div style={{position:'absolute',top:start+n*stride+31,width,textAlign:'center',color:accent,...text(d.callout,41,width),...lift(hit)}}>{d.callout}</div>
+   <div style={{position:'absolute',top:start+n*stride+31,width,textAlign:'center',color:accentText,...copy(d.callout,41,width),...lift(hit)}}>{d.callout}</div>
    <div style={{position:'absolute',top:y-96,left:w*.5+width*.25-88,width:170,height:170,border:'6px solid '+paper,borderRadius:'50%',scale:ring*1.5,opacity:ring?(1-ring):0}}/>
    <svg viewBox="0 0 60 75" style={{position:'absolute',left:w*.5+width*(.43-.18*cursor),top:h*.74+(y-8-h*.74)*cursor,width:60,height:75,filter:'drop-shadow(0 6px 12px #0006)'}}>
-    <path d="M4 4 L53 39 L32 42 L46 63 L34 70 L21 47 L5 64 Z" fill="white" stroke="#11141b" strokeWidth="4" strokeLinejoin="round"/>
+    <path d="M4 4 L53 39 L32 42 L46 63 L34 70 L21 47 L5 64 Z" fill={colors?paper:"white"} stroke={colors?ink:"#11141b"} strokeWidth="4" strokeLinejoin="round"/>
    </svg>
   </>
  }}</Frame>
 }
 // @shot prompt-flow
 export default function Scene(d){
- return <Frame {...d}>{({w,h,t,accent})=>{
+ return <Frame {...d}>{({w,t,accent,accentText,surface,line,contrast,title:titleText,copy})=>{
   const width=Math.min(w*.83,1260)
   const commit=p(t,28,54,smooth),typed=Math.ceil(p(t,0,32,Easing.linear)*Array.from(d.prompt).length)
   return <div style={{width}}>
-   <div style={{...text(d.agentName,56,width),marginBottom:38,color:accent}}>{d.agentName}</div>
-   <div style={{border:'2px solid #717987',background:'#232938',borderRadius:42,padding:'40px',display:'flex',alignItems:'center',
+   <div style={{...titleText(d.agentName,56,width),marginBottom:38,color:accentText}}>{d.agentName}</div>
+   <div style={{border:'2px solid '+(line||'#717987'),background:surface||'#232938',borderRadius:42,padding:'40px',display:'flex',alignItems:'center',
     gap:24,scale:1-.035*Math.sin(commit*Math.PI)}}>
-    <div style={{...text(d.prompt,44,width-208),flex:1}}>{Array.from(d.prompt).slice(0,typed).join('')}{t<29?'▎':''}</div>
+    <div style={{...copy(d.prompt,44,width-208),flex:1}}>{Array.from(d.prompt).slice(0,typed).join('')}{t<29?'▎':''}</div>
     <div style={{...center,width:74,height:74,borderRadius:44,fontSize:44,background:accent,color:contrast(accent)}}>{commit>.7?'✓':'↑'}</div>
    </div>
    <div style={{marginTop:55}}>
     {d.features.map((v,i)=>{
      const a=p(t,40+i*10,59+i*10)
-     return <div key={i} style={{display:'flex',gap:24,marginBottom:16,...text(v,42,width-124),...lift(a)}}>
-      <div style={{color:accent}}>✓</div>{v}
+     return <div key={i} style={{display:'flex',gap:24,marginBottom:16,...copy(v,42,width-124),...lift(a)}}>
+      <div style={{color:accentText}}>✓</div>{v}
      </div>
     })}
    </div>
@@ -289,32 +289,32 @@ export default function Scene(d){
 }
 // @shot causal-map
 export default function Scene(d){
- return <Frame {...d}>{({w,h,t,accent})=>{
+ return <Frame {...d}>{({w,t,accent,accentText,surface,line,contrast,title:titleText,copy})=>{
   const width=Math.min(w*.84,1380),n=d.pairs.length
   return <div style={{width}}>
    {d.pairs.map(({origin,result},i)=>{
     const at=i*12
     return <div key={i} style={{display:'grid',gridTemplateColumns:'42% 16% 42%',alignItems:'center',textAlign:'center',marginBottom:25}}>
-     <div style={{padding:'30px 5px',borderRadius:34,background:'#30384c',...text(origin,48,width*.37),...lift(p(t,at,at+15))}}>{origin}</div>
-     <div style={{color:accent,fontSize:66,...lift(p(t,at+7,at+19),16)}}>→</div>
-     <div style={{padding:'30px 5px',borderRadius:34,background:accent,color:contrast(accent),...text(result,48,width*.37),...lift(p(t,at+16,at+32))}}>{result}</div>
+     <div style={{padding:'30px 5px',borderRadius:34,background:surface||'#30384c',...copy(origin,48,width*.37),...lift(p(t,at,at+15))}}>{origin}</div>
+     <div style={{color:accentText,fontSize:66,...lift(p(t,at+7,at+19),16)}}>→</div>
+     <div style={{padding:'30px 5px',borderRadius:34,background:accent,color:contrast(accent),...copy(result,48,width*.37),...lift(p(t,at+16,at+32))}}>{result}</div>
     </div>
    })}
-   <div style={{textAlign:'center',borderTop:'2px solid #43485a',paddingTop:55,marginTop:64,...text(d.outcome,69,width),...lift(p(t,n*12+24,n*12+48))}}>{d.outcome}</div>
+   <div style={{textAlign:'center',borderTop:'2px solid '+(line||'#43485a'),paddingTop:55,marginTop:64,...titleText(d.outcome,69,width),...lift(p(t,n*12+24,n*12+48))}}>{d.outcome}</div>
   </div>
  }}</Frame>
 }
 // @shot spotlight-reveal
 export default function Scene(d){
- return <Frame {...d}>{({w,h,t,accent})=>{
+ return <Frame {...d}>{({w,h,t,accent,accentText,colors,title:titleText,copy})=>{
   const sweep=interpolate(t,[0,74],[-28,112],{...clamp,easing:ease})
   const reveal=p(t,4,57)
   return <>
    <div style={{position:'absolute',left:sweep+'%',top:-h*.15,width:w*.34,height:h*1.3,
-    background:'linear-gradient(100deg,transparent 5%,rgba(255,249,214,.30) 49%,transparent 93%)',filter:'blur(20px)',transform:'skewX(-10deg)'}}/>
+    background:'linear-gradient(100deg,transparent 5%,'+(colors?accent+'4d':'rgba(255,249,214,.30)')+' 49%,transparent 93%)',filter:'blur(20px)',transform:'skewX(-10deg)'}}/>
    <div style={{width:w*.8}}>
-    <div style={{...text(d.eyebrow,41,w*.8),color:accent,marginBottom:35}}>{d.eyebrow}</div>
-    <div style={{...text(d.title,136,w*.8),clipPath:'inset(0 '+(100-reveal*100)+'% 0 0)'}}>{d.title}</div>
+    <div style={{...copy(d.eyebrow,41,w*.8),color:accentText,marginBottom:35}}>{d.eyebrow}</div>
+    <div style={{...titleText(d.title,136,w*.8),clipPath:'inset(0 '+(100-reveal*100)+'% 0 0)'}}>{d.title}</div>
     <div style={{width:w*.55*p(t,30,77),height:13,background:accent,borderRadius:10,marginTop:56}}/>
    </div>
   </>
@@ -322,12 +322,12 @@ export default function Scene(d){
 }
 // @shot whip-pan
 export default function Scene(d){
- return <Frame {...d}>{({w,h,t,accent})=>{
+ return <Frame {...d}>{({w,h,t,accent,paper,contrast,title:titleText})=>{
   const at=p(t,29,68,Easing.bezier(.7,0,.3,1))
   return <>{[d.fromTitle,d.toTitle].map((s,i)=>
-    <div key={i} style={{...center,position:'absolute',width:w,height:h,translate:((i-at)*w)+'px 0',
+    <div key={i} data-rex-clip='' style={{...center,position:'absolute',width:w,height:h,translate:((i-at)*w)+'px 0',
        background:i===1?accent:'transparent',color:i===1?contrast(accent):paper}}>
-     <div style={{...text(s,119,w*.8),filter:'blur('+Math.sin(at*Math.PI)*15+'px)'}}>{s}</div>
+     <div style={{...titleText(s,119,w*.8),filter:'blur('+Math.sin(at*Math.PI)*15+'px)'}}>{s}</div>
     </div>
   )}</>
  }}</Frame>

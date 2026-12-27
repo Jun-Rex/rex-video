@@ -6,7 +6,7 @@ STUDIO=ROOT.parents[1]/'studio'/'driver.py'
 MODES=('studio','auto','generate','edit','revise','forge','replay')
 FILE_ARGS={'audio':'--audio','media':'--media','previous':'--revise','plan':'--replay','texture':'--texture','approved_script':'--approved-script','reuse_transcript':'--reuse-transcript','illustrate':'--illustrate'}
 BOOL_ARGS=('split_scenes','source_captions','talk','transcribe','blender','match_mix')
-FIELDS={'director','decision','prompt','out','mode','word_captions',*FILE_ARGS,*BOOL_ARGS}
+FIELDS={'brand','audit_frames','director','decision','prompt','out','mode','word_captions',*FILE_ARGS,*BOOL_ARGS}
 VERSION='rex-video/1'
 def read(path):
     return json.loads(path.read_text(encoding='utf-8'))
@@ -22,6 +22,8 @@ def schema():
     s={'type':'string','minLength':1}
     props=dict(director={'const':'host'},decision={'type':'object','description':'Host scenes, shots, changes or a restricted drawing source. Omit to request a brief.'},prompt={**s,'maxLength':4000},out={**s,'description':'New local output directory'},mode={'enum':MODES},
                word_captions={'enum':['highlight','karaoke','simple']})
+    props.update(brand={'type':'object','description':'Optional Studio identity, no file paths'},
+                 audit_frames={'type':'array','items':{'type':'integer','minimum':0}})
     props.update({k:s for k in FILE_ARGS})
     props.update({k:{'type':'boolean'}for k in BOOL_ARGS})
     return dict(protocol=VERSION,studio=runpy.run_path(str(STUDIO))['describe'](),tool='rex_video',description='Create a local video or edit authorized footage with one prompt. Does not publish.',
@@ -39,12 +41,17 @@ def normalize(r):
         if key=='decision':
             if not isinstance(r[key],dict) or not r[key]:raise ValueError('decision 应为非空 JSON 对象')
             json.dumps(r[key],allow_nan=False)
+        elif key=='brand':
+            if not isinstance(r[key],dict):raise ValueError('brand 需要对象')
+        elif key=='audit_frames':
+            if not isinstance(r[key],list) or any(type(i)!=int or i<0 for i in r[key]):
+                raise ValueError('audit_frames 需要从 0 开始的整数数组')
         elif key=='director':
             if r[key]!='host':raise ValueError('请求只能选择 host，其他导演由本机设置决定')
         elif key in BOOL_ARGS:
             if type(r[key]) is not bool:raise ValueError(key+' 需要布尔值')
         elif not nonempty(r,key):raise ValueError(key+' 需要非空字符串')
-    mode=r.get('mode') or ('revise' if 'previous' in r else 'edit' if 'media' in r else 'generate' if 'texture' in r else 'auto')
+    mode=r.get('mode') or ('studio' if {'brand','audit_frames'} & r.keys() else 'revise' if 'previous' in r else 'edit' if 'media' in r else 'generate' if 'texture' in r else 'auto')
     if mode not in MODES:raise ValueError('不支持的调用类型')
     if mode in ('auto','generate','forge') and re.search(r'(?:从|只用|只剪|请把|把|拿|使用)(?:我(?:的|给的)?|这段|这条|给定的|所给的|已拍好的)?(?:原片|原视频|拍摄素材|素材文件夹|原素材|已有素材)(?:中|里|剪|的镜头|拼|选|截|取|切)',r.get('prompt','')):
         raise ValueError('要求从原片选段，请在 edit 模式明确指定 media，不能用新生成画面代替')
@@ -54,7 +61,7 @@ def normalize(r):
     if 'word_captions'in r and r['word_captions'] not in ('highlight','simple','karaoke'):raise ValueError('逐词字幕模式无效')
     required={'revise':'previous','edit':'media','replay':'plan'}.get(mode)
     if required and required not in r:raise ValueError(mode+' 需要 '+required)
-    allowed=dict(studio={'audio','previous'},auto=set(),forge=set(),generate={'texture','blender','match_mix'},edit={'media','illustrate','word_captions','approved_script','reuse_transcript',*BOOL_ARGS},revise={'previous','blender','match_mix'},replay={'plan','media','blender','source_captions','match_mix'})
+    allowed=dict(studio={'audio','previous','brand','audit_frames'},auto=set(),forge=set(),generate={'texture','blender','match_mix'},edit={'media','illustrate','word_captions','approved_script','reuse_transcript',*BOOL_ARGS},revise={'previous','blender','match_mix'},replay={'plan','media','blender','source_captions','match_mix'})
     extra=set(r)-{'mode','out','prompt','director','decision'}-allowed[mode]
     if extra:raise ValueError(mode+' 不适用 '+', '.join(sorted(extra)))
     if mode=='replay' and {'prompt','decision','director'} & r.keys():raise ValueError('重放只读计划，改片使用 revise')
@@ -147,9 +154,19 @@ def run(r, pending=None):
         if pending and (job/'decision.json').exists():raise ValueError('本作业已提交，请先查询 result')
         try:
             driver=runpy.run_path(str(STUDIO))
+            if r.get('decision'):
+                d=dict(r['decision'])
+                if 'brand' in r:
+                    d['brand']=driver['BRAND']['merge'](d.get('brand',{}),r['brand'])
+                if 'audit_frames' in r:d['audit_frames']=r['audit_frames']
+                r=dict(r,decision=d)
             if not r.get('decision'):
                 state=response(True,'awaiting_decision',job=str(job),mode=mode,director='host',
-                    brief=dict(driver['describe'](),prompt=r['prompt']),next=['rex-video','submit',str(job),'--json-stdin'])
+                    brief=dict(driver['describe'](r['prompt']),prompt=r['prompt']),next=['rex-video','submit',str(job),'--json-stdin'])
+                if 'brand' in r:
+                    api=driver['BRAND']
+                    state['identity']=api['visible_summary'](api['resolved'](r['brand']))
+                if 'audit_frames' in r:state['audit_frames']=r['audit_frames']
                 if r.get('audio'):
                     state['audio_brief']=driver['audio_brief'](job,r['audio'])
                 if r.get('previous'):
@@ -177,6 +194,8 @@ def run(r, pending=None):
             try:
                 with (job/'prepare.log').open('x') as log,contextlib.redirect_stdout(log):
                     guide=api['brief'](r,job)
+                    suggestions=runpy.run_path(str(STUDIO.with_name('directions.py')))['suggest'](r['prompt'])
+                    if suggestions:guide['suggestions']=suggestions
             except (OSError,ValueError,TypeError,KeyError,RuntimeError,OverflowError,subprocess.SubprocessError) as exc:
                 state=response(False,'failed',job=str(job),mode=mode,director=provider,error=str(exc))
                 write(status,state)
@@ -246,6 +265,33 @@ def strict(pairs):
     return d
 class Parser(argparse.ArgumentParser):
     def error(self,msg):raise ValueError(msg)
+def brand_flags(parser):
+    parser.add_argument('--brand',type=Path,help='本地品牌 JSON 或设计令牌文件')
+    parser.add_argument('--logo',type=Path,help='已经授权的 PNG、WebP 或 JPEG 文件')
+    parser.add_argument('--audit-frames',help='额外检查的帧号，英文逗号分隔')
+
+
+def apply_brand(args,decision):
+    brand=args.pop('brand',None)
+    logo=args.pop('logo',None)
+    audit=args.pop('audit_frames',None)
+    if brand or logo:
+        import base64
+        data=json.loads(brand.read_text(encoding='utf-8-sig'),object_pairs_hook=strict) if brand else {}
+        if not isinstance(data,dict):raise ValueError('--brand 应为 JSON 对象')
+        if '$schema' in data or 'color' in data or 'semantic' in data:
+            data={'tokens':data}
+        if logo:
+            ext={'.png':'png','.jpg':'jpeg','.jpeg':'jpeg','.webp':'webp'}.get(logo.suffix.lower())
+            if not ext or logo.stat().st_size>2250000:raise ValueError('标志需要不超过 2.25 MB 的 PNG、JPEG 或 WebP')
+            prev=data.get('logo') or {}
+            data['logo']=dict(prev,src='data:image/'+ext+';base64,'+base64.b64encode(logo.read_bytes()).decode('ascii'))
+        merge=runpy.run_path(str(STUDIO))['BRAND']['merge']
+        decision['brand']=merge(decision.get('brand',{}),data)
+    if audit:
+        decision['audit_frames']=[int(f) for f in audit.split(',')]
+
+
 def render_args(args):
     p=Parser(prog='rex-video render',description='渲染本地自包含场景或参数化预设')
     group=p.add_mutually_exclusive_group(required=True)
@@ -258,6 +304,7 @@ def render_args(args):
     p.add_argument('--format',choices=['mp4','png','webm','mov'],default='mp4')
     p.add_argument('--background',default='#10131a')
     p.add_argument('--audio',type=Path)
+    brand_flags(p)
     p.add_argument('--props',type=Path)
     p.add_argument('--preview',action='store_true')
     p.add_argument('--out',required=True)
@@ -281,6 +328,10 @@ def render_args(args):
         scene['props']=json.loads(a.props.read_text(encoding='utf-8'),object_pairs_hook=strict)
     decision=dict(width=width,height=height,fps=a.fps,format=a.format,preview=a.preview,
                   background=a.background,scenes=[dict(scene,seconds=a.seconds)])
+    if a.preset and not a.props and (a.brand or a.logo):
+        for k in ('accent','colors','highlight'):
+            scene['props'].pop(k,None)
+    apply_brand(vars(a).copy(),decision)
     spec=dict(mode='studio',director='host',prompt='本地预设 '+a.preset if a.preset else '本地场景 '+a.source.name,
               decision=decision,out=a.out)
     if a.audio:spec['audio']=str(a.audio)
@@ -298,7 +349,22 @@ def main():
         data=runpy.run_path(str(ROOT/'doctor.py'))['doctor'](ROOT)
         emit(data);return 0 if data.get('ok',False) else 1
     p=Parser(prog='rex-video '+cmd)
-    if cmd=='render':
+    if cmd=='directions':
+        p.add_argument('prompt',nargs='?')
+        p.add_argument('--id')
+        arg=p.parse_args(args)
+        guide=runpy.run_path(str(STUDIO))['GUIDES']
+        info=guide['detail'](arg.id) if arg.id else {}
+        if arg.id and not info:raise ValueError('未找到该行业，运行 directions 查看编号')
+        emit(dict(protocol=VERSION,directions=guide['catalog'](),suggestions=guide['suggest'](arg.prompt or ''),detail=info))
+        return 0
+    if cmd=='proof':
+        p.add_argument('job',type=Path)
+        p.add_argument('--out',type=Path,required=True)
+        p.add_argument('--sizes',default='1280x720,720x960,540x960')
+        a=p.parse_args(args)
+        state=runpy.run_path(str(STUDIO.with_name('proof.py')))['proof'](a.job,a.sizes,a.out)
+    elif cmd=='render':
         state=run(render_args(args))
     elif cmd=='submit':
         p.add_argument('job',type=Path)
@@ -313,6 +379,7 @@ def main():
     else:
         p.add_argument('prompt',nargs='?')
         p.add_argument('--json-stdin',action='store_true')
+        brand_flags(p)
         p.add_argument('--mode',choices=MODES)
         p.add_argument('--director',choices=['host'])
         p.add_argument('--decision',type=Path,help='当前 AI 给出的分镜或剪辑表 JSON 文件')
@@ -329,6 +396,12 @@ def main():
                 a['mode']=mode
         elif 'decision' in a:
             a['decision']=json.loads(a['decision'].read_text(encoding='utf-8'),object_pairs_hook=strict)
+        if not use_json and any(k in a for k in ('brand','logo','audit_frames')):
+            if a.setdefault('mode','studio')!='studio':
+                raise ValueError('用 --mode studio 搭配品牌或额外抽帧')
+            settings={}
+            apply_brand(a,settings)
+            a.update(settings)
         state=run(a)
     emit(state)
     return 0 if state['ok'] else 3 if state['state']=='running' else 1

@@ -89,7 +89,7 @@ def main(args):
         return 0
     python = sys.executable
     module = 'director_main.py'
-    if cmd in ('catalog', 'schema', 'doctor', 'run', 'submit', 'result', 'render'):
+    if cmd in ('catalog', 'schema', 'doctor', 'run', 'submit', 'result', 'render', 'proof', 'directions'):
         module = 'agent_cli.py'
     elif cmd == 'mcp':
         python = os.getenv('MCP_PY') or python
@@ -104,6 +104,8 @@ def main(args):
               '  rex-video submit 作业 --json-stdin    # 标准输入为宿主给出的决策对象\n'
               '  rex-video render shot.html --size 1080x1440 --fps 60 --format mov --out 新目录\n'
               '  rex-video render --preset glass-dashboard --out 新目录\n'
+              '  rex-video directions "品牌或创作需求" [--id 行业编号]\n'
+              '  rex-video proof 旧作业 --sizes 1280x720,720x960,540x960 --out 新目录\n'
               '  rex-video result 作业\n'
               '  rex-video catalog | schema | config | doctor | mcp --help | run --help\n'
               '默认由当前 AI 规划。已配置的独立命令或 Glimmer 可选。详见 SKILL.md。')

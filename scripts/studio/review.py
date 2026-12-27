@@ -44,7 +44,7 @@ def delta(a, b):
 
 def inspect(variant, spec, size):
     rows = {}
-    issues = []
+    issues = list(variant.get("layout_issues",[]))
     thumbs = {}
     fps = spec['fps']
     samples = sorted(variant['frames'], key=lambda s: s['frame'])
@@ -225,7 +225,7 @@ def review(spec, out):
     files = boards(results, thumbs, spec, out, size)
     data = dict(width=w, height=h, fps=fps, variants=results, files=files,
                 issues=[issue for v in results for issue in v['issues']],
-                scope='仅对所列帧进行像素测量。请另看原片核对动作、穿模、主体与文字。')
+                scope='像素测量只覆盖抽帧。布局检查覆盖实际渲染帧中的可读 DOM 文字框，不含画布内字形。需看图核实遮挡与设计意图。')
     (out/'report.json').write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False)+'\n',
                                    encoding='utf-8')
     return data

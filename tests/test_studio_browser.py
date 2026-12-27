@@ -116,3 +116,79 @@ class BrowserFrames(unittest.TestCase):
         self.assertIn('帧号',p.stderr)
         self.assertNotEqual(p.returncode,0)
         self.assertFalse(list(dest.glob('*.png')))
+
+    def test_text_collisions_group_contiguous_frames(self):
+        # Include a repeated seek, reverse order and intentionally missing samples.
+        source = """<style>div{position:absolute;left:30px;font:32px sans-serif}</style>
+          <div style="top:18px">Headline</div><div id="subtitle">Subheading</div>
+          <script>function render({frame}) {
+            document.getElementById('subtitle').style.top=frame>=43&&frame<=49?'22px':'98px'
+          }</script>"""
+        dest,p=self.scene('html',source,seconds=6,frames=[49,0,42,43,44,45,46,47,48,50,179,49])
+        self.assertEqual(p.returncode,0,p.stderr)
+        data=json.loads((dest/'layout.json').read_text())
+        self.assertEqual(data['checked'],11)
+        self.assertEqual([(e['code'],e['frame'],e['end']) for e in data['issues']],
+                         [('text_overlap',43,49)])
+        dest,p=self.scene('html',source,seconds=6,frames=[43,49])
+        self.assertEqual(p.returncode,0,p.stderr)
+        self.assertEqual([(e['frame'],e['end']) for e in json.loads((dest/'layout.json').read_text())['issues']],
+                         [(43,43),(49,49)])
+
+    def test_geometry_exemptions_and_clips(self):
+        source="""<style>div{position:absolute;font:28px sans-serif}</style>
+        <div style="left:-30px">Headline</div>
+        <div style="left:10px" data-rex-overlap>Highlight</div>
+        <div style="left:10px;opacity:0">Hidden</div>
+        <div style="right:-15px;bottom:0" data-rex-clip>Animate</div>"""
+        for data,expected in [(source,['text_overflow']),
+                              (source.replace('left:-30px','left:0px'),[])]:
+            dest,p=self.scene('html',data,frames=[0])
+            self.assertEqual(p.returncode,0,p.stderr)
+            issues=json.loads((dest/'layout.json').read_text())['issues']
+            self.assertEqual([r['code'] for r in issues],expected)
+
+    def test_brand_context_and_logo(self):
+        # Construct a small, non-square logo fixture without network or extra dependencies.
+        import zlib,struct,base64
+        def chunk(tag,data):
+            return struct.pack('>I',len(data))+tag+data+struct.pack('>I',zlib.crc32(tag+data))
+        png=(b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>2I5B',4,2,8,2,0,0,0))
+             + chunk(b'IDAT',zlib.compress((b'\0'+b'\0\xff\0'*4)*2))+chunk(b'IEND',b''))
+        logo=dict(src='data:image/png;base64,'+base64.b64encode(png).decode(),
+                  position='top-left',width=.25,opacity=.5)
+        brand=dict(colors={'accent':'#ff0000'},fonts={'heading':'Arial'},logo=logo)
+        src="""<style>body {background:var(--rex-accent);font:22px var(--rex-heading)}</style>
+        <div>Headline</div>
+        <script>function render({brand}) {
+            if (brand.colors.accent!=='#ff0000'||getComputedStyle(document.body).fontFamily!=='Arial')
+                throw Error('brand');
+        }</script>"""
+        dest,p=self.scene('html',src,brand=brand,frames=[0])
+        self.assertEqual(p.returncode,0,p.stderr)
+        self.assertIn('logo_overlap',[d['code'] for d in json.loads((dest/'layout.json').read_text())['issues']])
+        self.assertEqual(self.pixel(dest/'000000.png',200,100),(255,0,0,255))
+        dest,p=self.scene('canvas','function render(){}',brand=brand,frames=[0])
+        self.assertEqual(p.returncode,0,p.stderr)
+        self.assertIn(self.pixel(dest/'000000.png',84,44)[3],(127,128))
+        self.assertEqual(self.pixel(dest/'000000.png',84,48)[3],0)
+        self.assertEqual(self.pixel(dest/'000000.png',88,44)[3],0)
+        brand['logo']['src']='file:///unavailable.png'
+        dest,p=self.scene('canvas','function render(){}',brand=brand,frames=[0])
+        self.assertNotEqual(p.returncode,0)
+        self.assertIn('角标',p.stderr)
+
+    def test_canvas_fit_and_deliberate_squash(self):
+        src="""function render({g,width,height,fit}){
+          g.scale(width/320,height/320);g.fillRect(0,0,320,320);
+          g.beginPath();g.arc(100,100,20,0,Math.PI*2);g.fill()
+        }"""
+        for cmd,expected in [('g.scale(width/320,height/320)',['canvas_stretch']),
+                             ('fit(320,320)',[]),('fit(320,320,"cover")',[]),
+                             ('g.fillRect(0,0,width,height);g.translate(10,30);g.scale(.2,1)',[])]:
+            dest,p=self.scene('canvas',src.replace('g.scale(width/320,height/320)',cmd),frames=[0,1,5])
+            self.assertEqual(p.returncode,0,p.stderr)
+            issues=json.loads((dest/'layout.json').read_text())['issues']
+            self.assertEqual([item['code'] for item in issues],expected)
+            if expected:
+                self.assertEqual(issues[0]['severity'],'note')
